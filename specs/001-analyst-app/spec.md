@@ -2,7 +2,7 @@
 
 **Feature branch**: `claude/project-thread-ofnqev`
 **Created**: 2026-11-18
-**Status**: Draft. D1 to D6 and D8 to D9 decided (section 5); hosting (D7) open
+**Status**: Draft. D1 to D6 and D8 to D9 decided (section 5); hosting (D7) deferred. Built inside the harness in `specs/002-agent-harness` (ADR-0012, ADR-0013)
 **Input**: Bryan, Nov 18: "build this pipeline with RAG and everything with a
 website that I can use end to end as an analyst for this made up company. I
 will be able to ask it a question and it will show me the answer, then where
@@ -182,7 +182,7 @@ All nine were explained with options and trade-offs on the decision page
 | D4 | Retrieval and citations | Shape-aware passages, hybrid search merged by rank, exact passage checked by the server | ADR-0007 |
 | D5 | What to ingest | Text, OCR text and legacy tables, plus images read by a vision model | ADR-0008 |
 | D6 | Visitor access | Invite link per employer plus bot check | ADR-0009 |
-| D7 | Hosting | **[NEEDS CLARIFICATION]** Bryan has no VPS yet; choice and cost open | pending |
+| D7 | Hosting | Deferred by Bryan on Dec 1 ("skip the server question for now") | later |
 | D8 | App stack | Python FastAPI + React (TypeScript) | ADR-0010 |
 | D9 | Eval plan | Free checks on every change, full eval before merge, held-out set | ADR-0011 |
 

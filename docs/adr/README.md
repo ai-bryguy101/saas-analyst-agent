@@ -20,9 +20,11 @@ Status values: **Proposed** (written, waiting on Bryan), **Accepted**,
 | [0009](0009-invite-link-per-employer.md) | Invite link per employer plus bot check | Accepted |
 | [0010](0010-fastapi-react-stack.md) | FastAPI + React (TypeScript) | Accepted |
 | [0011](0011-eval-plan.md) | Free checks on every change, full eval before merge | Accepted |
+| [0012](0012-swappable-agent-harness.md) | Swappable agent harness: 10 slots, fixed rails | Accepted (O1, O2 open) |
+| [0013](0013-build-order-frame-first.md) | Build order: frame and scorecard first | Accepted |
 
-Hosting (D7) is the one open decision. It is listed in `specs/001-analyst-app/spec.md`,
-section 5, and becomes ADR-0012 once chosen.
+Hosting (D7) is deferred by Bryan (Dec 1) and gets the next free number once chosen.
+The harness has two open choices, O1 and O2, in `specs/002-agent-harness/spec.md`.
 
 ## Template
 

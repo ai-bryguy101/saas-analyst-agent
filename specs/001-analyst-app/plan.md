@@ -1,8 +1,8 @@
 # Implementation Plan: Brindlecove Analyst
 
 **Branch**: `claude/project-thread-ofnqev` | **Date**: 2026-11-19 | **Spec**: [spec.md](spec.md)
-**Status**: Draft for Bryan's review. Hosting (D7) is open, so deployment is
-the one phase not planned in detail.
+**Status**: Draft for Bryan's review. Hosting (D7) is deferred. Phases revised
+Dec 1 so each one plugs parts into the harness (ADR-0013).
 
 ## Summary
 An analyst asks a question in plain English about the fictional SaaS company
@@ -89,19 +89,23 @@ See [data-model.md](data-model.md).
 
 ## Phases
 
-| Phase | Delivers | Needs from Bryan |
-|---|---|---|
-| 1. Setup | Repo layout, Compose with Postgres + pgvector, CI with tests and secret scanning | Nothing |
-| 2. Ingest and search | Every format parsed, passages and analytics tables loaded with lineage, keyword search, then vector search and the first free retrieval score | Voyage AI key for the vector half (account is his step) |
-| 3. Agent | Tools, loop, SQL guard, citation checker, spend meter; ask from the command line | Anthropic API key with a spend limit (his step) |
-| 4. API and site | Streaming answers, clickable citations, document viewer, trace panel, How it works page | Nothing |
-| 5. Security | Invites, quotas, Turnstile, CSP, logging, admin view, red-team set | Cloudflare account at deploy time |
-| 6. Eval | Full eval with held-out split, committed scorecard, Haiku vs Sonnet vs Opus comparison | His yes on each paid run budget |
-| 7. Deploy | Public site behind Cloudflare | **D7 decision**, host account |
-| 8. Scaling benchmark | Data grown with `--scale`, timed queries, DuckDB engine if Postgres misses budget | Nothing |
+Revised Dec 1 (ADR-0013): the swappable harness in `specs/002-agent-harness`
+is built first, and every phase below adds real parts to setup #1 in it.
 
-Phases 1 to 4 run fully on a laptop. Nothing is deployed, published or paid for
-without Bryan's yes.
+| Phase | Delivers | Plugs into the harness as | Needs from Bryan |
+|---|---|---|---|
+| 0. Harness | Frame, rails, stand-ins, exam, scorecard, real-use log (002 phases H1 to H3) | the frame itself | Answers to O1 and O2 |
+| 1. Setup | Compose with Postgres + pgvector on his machine or here, data load with lineage, CI | **data store** part `postgres_pgvector` | Nothing |
+| 2. Ingest and search | Parsers, shape-aware chunker, keyword then vector search, vision descriptions | **tokenizer**, **chunker**, **embedder**, **retriever** parts | Voyage AI key; Anthropic key for vision |
+| 3. Agent | Tools, our own loop, prompt pack v1, Haiku adapter | **tools**, **prompts**, **agent loop**, **answering model** parts | Anthropic API key with a spend limit |
+| 4. API and site | Streaming answers, citations, viewer, trace panel; calls the same frame | uses the frame | Nothing |
+| 5. Security | Invites, quotas, Turnstile, CSP, logging, red-team set | rails and site | Cloudflare account at deploy time |
+| 6. Eval | Paid exam of setup #1, held-out score, Haiku vs Sonnet vs Opus as three setups | exam runs | His yes on each paid run budget |
+| 7. Deploy | Public site behind Cloudflare | none | **D7, deferred** |
+| 8. Scaling benchmark | Data grown with `--scale`; DuckDB as a second **data store** part if Postgres misses budget | **data store** part `duckdb` | Nothing |
+
+Phases 0 to 4 run fully without a server. Nothing is deployed, published or
+paid for without Bryan's yes.
 
 ## Risks
 - **Haiku on hard facts**: weakest at multi-step traps; if the eval lands below

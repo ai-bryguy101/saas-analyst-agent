@@ -2,7 +2,12 @@
 
 Input: [plan.md](plan.md), [spec.md](spec.md), [data-model.md](data-model.md).
 `[P]` = can run in parallel with the task before it. `[USn]` = user story.
-Phase 7 (deploy) waits on the hosting decision (D7).
+Phase 7 (deploy) waits on the hosting decision (D7), which Bryan deferred.
+
+**Dec 1:** the harness in `specs/002-agent-harness/tasks.md` (H001 to H024)
+comes first. Each part built below is registered as a harness part for its
+slot and added to `setups/setup-001-baseline.yaml`; the paid eval in phase 6
+runs through `harness exam`.
 
 ## Phase 1: Setup
 - [ ] T001 Create `backend/`, `frontend/`, `Makefile` and the layout in plan.md
