@@ -45,10 +45,15 @@ pip install pydantic PyYAML              # the harness needs only these two
 ./harness exam setups/stand-in-perfect.yaml
 ./harness grade                          # mark written answers right or wrong
 ./harness compare stand-in-perfect stand-in-perfect-one-shot stand-in-empty
+./harness setups                         # setup IDs and labels, with their parts
+./harness log                            # run-log summary per setup
 PYTHONPATH=backend python3 -m unittest discover -s backend/tests
 ```
 
-Run folders, the leaderboard and grading marks live in `results/`.
+Run folders, the leaderboard and grading marks live in `results/`. Every
+answered question also gets a row in `results/agent_log.sqlite` (tables
+`answers` and `setups`, view `setup_summary`), tied to its setup's ID; the key
+from each ID to its parts is in `results/setups/` and `results/setup-key.csv`.
 
 ## Status
 

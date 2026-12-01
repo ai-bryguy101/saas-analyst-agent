@@ -7,6 +7,9 @@
   harness grade                      mark written answers right or wrong
   harness compare RUN_OR_SETUP ...   side by side, with the slots that differ
   harness leaderboard                rebuild and print results/leaderboard.csv
+  harness setups                     the key: each setup ID and label, with its parts
+  harness log                        summary of the run log (results/agent_log.sqlite)
+  harness log rebuild                recreate the run log from the run folders
 """
 from __future__ import annotations
 
@@ -20,10 +23,11 @@ from harness import registry
 from harness.exam.facts import load_facts, pick
 from harness.exam.gradebook import GradeBook, answer_sha
 from harness.exam.runner import new_run_dir, run_exam, write_meta
-from harness.frame import Frame
+from harness.frame import Frame, code_version
 from harness.paths import results_dir
 from harness.rails.spend import BudgetExceeded, SpendMeter, UnknownPrice, cost_of, load_prices
 from harness import results as res
+from harness import runlog
 from harness.setup import SetupError, load_setup
 from harness.slots import SLOTS
 from harness.types import Usage
@@ -43,7 +47,8 @@ def cmd_parts(a) -> int:
 
 def cmd_check(a) -> int:
     s = load_setup(a.setup)
-    print(f"{s.name}: ok, index fingerprint {s.fingerprint()}")
+    sid, label = runlog.register(results_dir(), s)
+    print(f"{s.name}: ok, setup {label} ({sid}), index fingerprint {s.fingerprint()}")
     for slot, line in s.slot_lines().items():
         print(f"  {SLOTS[slot].number:>2} {slot:<10} {line}")
     return 0
@@ -95,19 +100,25 @@ def cmd_ask(a) -> int:
         rating = {"u": "up", "up": "up", "y": "up", "d": "down", "down": "down", "n": "down"}.get(r)
     elif a.rate:
         rating = a.rate
-    stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    now = dt.datetime.now()
+    stamp = now.strftime("%Y%m%d-%H%M%S-%f")
     tpath = results_dir() / "real-use-traces" / f"{stamp}.json"
     trace.save(tpath)
-    row = {"at": dt.datetime.now().isoformat(timespec="seconds"), "setup": setup.name,
-           "fingerprint": info.fingerprint, "slots": setup.slot_lines(), "question": a.question,
+    sid, label = runlog.register(results_dir(), setup)
+    row = {"at": now.isoformat(timespec="seconds"), "answer_id": f"ask/{stamp}",
+           "setup": setup.name, "setup_id": sid, "fingerprint": info.fingerprint, "slots": setup.slot_lines(), "question": a.question,
            "answer": answer.text, "citations": [c.__dict__ for c in answer.citations],
            "dropped_citations": answer.dropped_citations, "usage": answer.usage.__dict__,
            "cost_usd": round(answer.cost_usd, 6), "seconds": round(answer.seconds, 4),
-           "steps": answer.steps, "model_id": answer.model_id, "rating": rating,
+           "steps": answer.steps, "tool_calls": answer.tool_calls,
+           "stop_reason": answer.stop_reason, "model_id": answer.model_id, "rating": rating,
+           "code_version": code_version(frame.root),
            "trace": str(tpath.relative_to(results_dir()))}
     results_dir().mkdir(parents=True, exist_ok=True)
     with (results_dir() / "real-use.jsonl").open("a") as f:
         f.write(json.dumps(row) + "\n")
+    runlog.log_ask(results_dir(), row)
+    print(f"  Logged as setup {label} ({sid}).")
     return 0
 
 
@@ -120,14 +131,19 @@ def cmd_exam(a) -> int:
     run_dir = res.find_run(results_dir(), a.resume) if a.resume else new_run_dir(results_dir(), setup.name)
     write_meta(run_dir, frame, a.split, a.budget)
     print(f"Exam: {len(facts)} questions, setup {setup.name}, run {run_dir.name}")
+    sid, label = runlog.register(results_dir(), setup)
     try:
         run_exam(frame, facts, run_dir)
     except BudgetExceeded as e:
-        print(f"Stopped: {e}. Finished answers are saved; continue with --resume {run_dir.name}")
+        n = runlog.log_exam_run(results_dir(), run_dir, _book())
+        print(f"Stopped: {e}. Finished answers are saved and {n} logged; "
+              f"continue with --resume {run_dir.name}")
         return 3
     book = _book()
+    n = runlog.log_exam_run(results_dir(), run_dir, book)
     res.rebuild_leaderboard(results_dir(), book)
     print("\n" + res.scorecard_text(res.score_run(run_dir, book)))
+    print(f"  Logged         {n} rows for setup {label} ({sid}) in results/{runlog.DB_NAME}")
     return 0
 
 
@@ -156,6 +172,7 @@ def cmd_grade(a) -> int:
             print(f"{a.fact} is not in run {d.name}")
             return 2
         book.mark(rows[0]["fact_id"], rows[0]["answer_sha"], a.mark, a.note or "", d.name)
+        runlog.apply_mark(results_dir(), rows[0]["fact_id"], rows[0]["answer_sha"], a.mark)
         res.rebuild_leaderboard(results_dir(), book)
         print(f"Marked {rows[0]['fact_id']} in {d.name} as {a.mark}.")
         return 0
@@ -184,7 +201,9 @@ def cmd_grade(a) -> int:
             break
         if r[:1] in ("r", "w"):
             note = input("Note (optional): ")
-            book.mark(row["fact_id"], row["answer_sha"], "right" if r[0] == "r" else "wrong", note, d.name)
+            m = "right" if r[0] == "r" else "wrong"
+            book.mark(row["fact_id"], row["answer_sha"], m, note, d.name)
+            runlog.apply_mark(results_dir(), row["fact_id"], row["answer_sha"], m)
     res.rebuild_leaderboard(results_dir(), book)
     print("Saved. Scorecards and the leaderboard are updated.")
     return 0
@@ -201,6 +220,20 @@ def cmd_leaderboard(a) -> int:
         print(f"{r['run_id']:<40} right {r['right']}/{r['answered']}"
               f"{' +' + str(r['pending']) + ' to mark' if r['pending'] else '':<14} "
               f"sources {r['sources_ok_pct']}%  ${r['cost_per_question_usd']:.4f}/q  {r['median_s']} s")
+    return 0
+
+
+def cmd_setups(a) -> int:
+    print(runlog.key_text(results_dir()))
+    return 0
+
+
+def cmd_log(a) -> int:
+    if a.action == "rebuild":
+        c = runlog.rebuild(results_dir(), _book())
+        print(f"Rebuilt: {c['exam_rows']} exam rows, {c['ask_rows']} ask rows"
+              + (f", {c['ask_skipped']} early ask rows skipped (no setup ID)" if c["ask_skipped"] else ""))
+    print(runlog.summary_text(results_dir()))
     return 0
 
 
@@ -226,9 +259,12 @@ def main(argv: list[str] | None = None) -> int:
     c.set_defaults(fn=cmd_grade)
     c = sub.add_parser("compare"); c.add_argument("runs", nargs="+"); c.set_defaults(fn=cmd_compare)
     sub.add_parser("leaderboard").set_defaults(fn=cmd_leaderboard)
+    sub.add_parser("setups").set_defaults(fn=cmd_setups)
+    c = sub.add_parser("log"); c.add_argument("action", nargs="?", choices=["rebuild"])
+    c.set_defaults(fn=cmd_log)
     a = p.parse_args(argv)
     try:
         return a.fn(a)
-    except (SetupError, LookupError, UnknownPrice, BudgetExceeded) as e:
+    except (SetupError, LookupError, UnknownPrice, BudgetExceeded, runlog.SetupKeyError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

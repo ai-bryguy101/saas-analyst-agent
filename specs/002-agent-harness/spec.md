@@ -2,8 +2,8 @@
 
 **Feature branch**: `claude/project-thread-ofnqev`
 **Created**: 2026-12-01
-**Status**: O1 and O2 decided (Dec 1); frame built with stand-in parts.
-The run logger (user story 7) has three open choices in section 5.
+**Status**: O1, O2 and L1 to L3 decided (Dec 1); frame and run logger
+built with stand-in parts.
 **Input**: Bryan, Dec 1: "I want to build out the AI Agent harness that is
 modular so we can swap out things like tokenization model, tools, databases,
 etc I want to make the frame of the Agent that we can plug different parts into
@@ -79,6 +79,9 @@ framework's version is a plug-in that can be scored like any other part.
    gets its own ID, and the same setup always gets the same ID.
 3. The database can be rebuilt from the run folders and the real-use log, so
    the files stay the record and the database is the fast way to query it.
+4. There is always a key from each setup ID back to the exact parts and
+   settings it stands for (Bryan, L2).
+5. Each row says whether the answer was satisfactory (Bryan, L3).
 
 ### Edge cases
 - A part that needs a different index (new chunker, tokenizer or embedder) must
@@ -132,7 +135,8 @@ The answering model's own tokenizer comes with the model and is not a slot.
 - **HR-010** After every completed run, one row per answered question goes to
   the run-log database, with the setup ID (user story 7).
 - **HR-011** Every unique setup gets an ID when first created or used; the
-  same setup always maps to the same ID.
+  same setup always maps to the same ID, and a key maps each ID back to its
+  parts. A hash that would point at two different setups stops the write.
 
 ## 4. Metrics
 
@@ -159,13 +163,32 @@ none goes to Bryan; a "why" question with values needs both. An answer with no
 surviving citation is wrong whatever it says (constitution I). Values whose
 key marks them as the trap (naive, stale, draft, old, decoy) are optional.
 
-### Open: run logger [NEEDS CLARIFICATION]
+> Bryan, 2026-12-01, on L1 to L3: "L1. A L2. C we should always have a key for the hashes L3. I want the metrics and if the answer was satisfactory"
 
-| ID | Choice | Options | My pick |
-|---|---|---|---|
-| L1 | Where the run log lives | (a) a SQLite file, `results/agent_log.sqlite`; (b) a `harness_log` schema in the project Postgres; (c) SQLite now behind one writer interface, Postgres writer added in 001 phase 1 | (c): works today with no database server, and moves into Postgres when that exists without changing the rows |
-| L2 | How a setup ID is made | (a) hash of the parts and settings, e.g. `s-3f9a2c1b`; (b) counter plus name, e.g. `S003-baseline`; (c) the hash is the ID, plus a readable label (`S003`) given in order of first use | (c): same parts always get the same ID even if renamed, and you still get short labels to say out loud |
-| L3 | Which metrics go in each row | (a) lean: verdict, sources ok, cost, seconds, tokens; (b) full: lean plus steps, tool calls, citations kept and dropped, cache tokens, stop reason, model ID, index fingerprint, code version; (c) full plus the question, the answer text and the trace path | (c): one table answers "show me every wrong answer from setup S003" without opening files |
+| ID | Choice | Decision |
+|---|---|---|
+| L1 | Where the run log lives | (a) one SQLite file, `results/agent_log.sqlite` (he chose this over my pick of a writer that later also targets Postgres) |
+| L2 | How a setup ID is made | (c) the hash is the ID (`s-49e26672`), plus a label (`S001`) in order of first use, and always a key from each hash to its setup |
+| L3 | What each row holds | The metrics plus whether the answer was satisfactory; no question text, answer text or trace path (he changed my pick of c) |
+
+How L1 to L3 work in code (`backend/harness/runlog.py`):
+- **ID.** sha256 of every part with its settings filled in from defaults, plus
+  the corpus and run limits; first 8 hex characters. The name, description
+  and budget are left out, so a renamed file keeps its ID and a changed
+  setting gets a new one.
+- **Key.** One file per setup in `results/setups/<id>.yaml` holds the label
+  and the exact parts the hash was made from, so labels never move, even on a
+  rebuild. The database's `setups` table mirrors it, `results/setup-key.csv`
+  shows it on GitHub, and `harness setups` prints it. Every answer row must
+  name a setup in the key (foreign key).
+- **Satisfactory.** `yes`, `no` or `pending`, with what decided it: the code
+  check, Bryan's mark, no citations (always `no`), or his thumb on an `ask`.
+  A mark he adds later updates the row.
+- **Metrics.** I read "the metrics" as the full list (option b): sources ok,
+  citations kept and dropped, steps, tool calls, input, output and cached
+  tokens, cost, seconds, stop reason, model, index fingerprint, code version.
+  Exam rows also keep the question's ID (GF01) and a hash of the answer's
+  words, which is how his marks find the row; neither is the text.
 
 ## 6. Success criteria
 

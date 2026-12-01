@@ -23,7 +23,7 @@ check, SQL guard, spend meter, trace, grader) sit outside the slots.
 | Index cache | One index per fingerprint of tokenizer + chunker + embedder + store settings |
 | Model access | O1 (Bryan, Dec 1): our own interface, native Claude adapter plus OpenAI-compatible adapter |
 | Grader | O2 (Bryan, Dec 1): code checks for exact values; Bryan marks written answers with `harness grade`; marks stored in `results/grades.jsonl` |
-| Run log | User story 7; storage, setup ID and row contents wait on L1 to L3 |
+| Run log | User story 7: one SQLite file (L1 a), hash ID plus label with a key (L2 c), metrics plus satisfactory (L3) |
 | Cost | Price table per model in the repo, copied into every run record |
 
 ## How a question flows
@@ -51,7 +51,7 @@ rebuild. Query-side slots (1, 5, 6, 8, 9, 10) swap instantly.
 | II. Documents are data | Tools slot can only list read-only tools; the SQL guard is a rail |
 | III. Secure by default | Spend meter and caps are rails; keys read from the environment only |
 | IV. Measured | The exam is built first and every run is recorded |
-| V. Bryan decides | O1 and O2 are his calls; L1 to L3 wait on him; paid runs need a budget flag; he grades written answers |
+| V. Bryan decides | O1, O2 and L1 to L3 are his calls; paid runs need a budget flag; he grades written answers |
 | VI. Simple parts | Each part is one small class behind one interface |
 | VII. Reproducible | Run records pin setup, code version, model IDs and prices |
 
@@ -91,7 +91,7 @@ and the exam always run the same code.
 | H1. Frame | Interfaces, registry, setup files, `parts` command | $0 |
 | H2. Stand-ins and exam | Empty and perfect stand-ins, exam, scorecard, results folders, `compare` | $0 |
 | H3. Real-use log | `ask` with thumbs up or down, rating in `compare` | $0 |
-| H4. Run logger | One row per answered question in the run-log database, setup IDs | $0; waits on L1 to L3 |
+| H4. Run logger | One row per answered question in the run-log database, setup IDs | $0; built Dec 1 |
 | Then 001 phases plug real parts in | See `specs/001-analyst-app/plan.md` | as there |
 
 ## Risks
@@ -103,7 +103,7 @@ and the exam always run the same code.
   every difference between two runs.
 
 ## Status (Dec 1)
-H1 to H3 are built and tested with stand-in parts (`backend/`, 13 tests).
+H1 to H4 are built and tested with stand-in parts (`backend/`, 17 tests).
 Run from the repo root:
 
 ```bash
@@ -111,4 +111,6 @@ Run from the repo root:
 ./harness exam setups/stand-in-perfect.yaml
 ./harness grade
 ./harness compare stand-in-perfect stand-in-perfect-one-shot stand-in-empty
+./harness setups        # the key: each setup ID and label with its parts
+./harness log           # run-log summary; `./harness log rebuild` refills it
 ```

@@ -42,7 +42,8 @@ def write_meta(run_dir: Path, frame: Frame, split: str, budget: float, extra: di
     meta_path = run_dir / "meta.json"
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
     meta.update({
-        "kind": "exam", "setup": frame.setup.name, "split": split,
+        "kind": "exam", "setup": frame.setup.name, "setup_id": frame.setup.setup_id(),
+        "split": split,
         "fingerprint": frame.setup.fingerprint(),
         "slots": frame.setup.slot_lines(),
         "model_ids": sorted({frame.model_id}),
@@ -92,7 +93,7 @@ def run_exam(frame: Frame, facts: list[Fact], run_dir: Path, log=print) -> Path:
                    "dropped_citations": answer.dropped_citations,
                    "usage": answer.usage.__dict__, "cost_usd": round(answer.cost_usd, 6),
                    "seconds": round(answer.seconds, 4), "steps": answer.steps,
-                   "stop_reason": answer.stop_reason, "model_id": answer.model_id,
+                   "tool_calls": answer.tool_calls, "stop_reason": answer.stop_reason, "model_id": answer.model_id,
                    "grade": grade_answer(fact, answer)}
             out.write(json.dumps(row) + "\n")
             out.flush()

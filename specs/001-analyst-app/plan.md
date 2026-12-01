@@ -94,7 +94,7 @@ is built first, and every phase below adds real parts to setup #1 in it.
 
 | Phase | Delivers | Plugs into the harness as | Needs from Bryan |
 |---|---|---|---|
-| 0. Harness | Frame, rails, stand-ins, exam, scorecard, real-use log (002 phases H1 to H3) | the frame itself | Built Dec 1 with stand-ins; run logger waits on L1 to L3 |
+| 0. Harness | Frame, rails, stand-ins, exam, scorecard, real-use log (002 phases H1 to H3) | the frame itself | Built Dec 1 with stand-ins, run logger included |
 | 1. Setup | Compose with Postgres + pgvector on his machine or here, data load with lineage, CI | **data store** part `postgres_pgvector` | Nothing |
 | 2. Ingest and search | Parsers, shape-aware chunker, keyword then vector search, vision descriptions | **tokenizer**, **chunker**, **embedder**, **retriever** parts | Voyage AI key; Anthropic key for vision |
 | 3. Agent | Tools, our own loop, prompt pack v1, Haiku adapter | **tools**, **prompts**, **agent loop**, **answering model** parts | Anthropic API key with a spend limit |

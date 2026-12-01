@@ -118,6 +118,7 @@ class Answer:
     model_id: str
     steps: int
     stop_reason: str
+    tool_calls: int = 0
 
     def to_dict(self) -> dict:
         return asdict(self)

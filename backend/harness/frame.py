@@ -118,7 +118,8 @@ class Frame:
         answer = Answer(question=question, text=clean, raw_text=result.text, citations=cites,
                         dropped_citations=dropped, usage=result.usage, cost_usd=cost,
                         seconds=seconds, model_id=result.model_id, steps=result.steps,
-                        stop_reason=result.stop_reason)
+                        stop_reason=result.stop_reason,
+                        tool_calls=sum(1 for st in trace.steps if st["kind"] == "tool"))
         return answer, trace
 
 

@@ -191,5 +191,112 @@ class ExamTests(Env):
         self.assertEqual(row["setup"], "stand-in-perfect")
 
 
+class RunLogTests(Env):
+    """US7 / HR-010 / HR-011: Bryan's run logger (L1 A, L2 C, L3 metrics plus satisfactory)."""
+
+    def base(self):
+        import yaml
+        return yaml.safe_load((ROOT / "setups/stand-in-perfect.yaml").read_text())
+
+    def db(self):
+        import sqlite3
+        con = sqlite3.connect(Path(os.environ["HARNESS_RESULTS"]) / "agent_log.sqlite")
+        con.row_factory = sqlite3.Row
+        return con
+
+    def test_setup_id_follows_parts_not_name(self):
+        from harness.setup import parse_setup
+        a = parse_setup(self.base())
+        d = self.base(); d["name"] = "renamed"; d["description"] = "other words"
+        self.assertEqual(a.setup_id(), parse_setup(d).setup_id())
+        d = self.base(); d["parts"]["chunker"] = {"part": "whole_file", "max_tokens": 2000}
+        self.assertEqual(a.setup_id(), parse_setup(d).setup_id())     # writing out a default
+        d = self.base(); d["parts"]["chunker"] = {"part": "whole_file", "max_tokens": 1000}
+        self.assertNotEqual(a.setup_id(), parse_setup(d).setup_id())
+        d = self.base(); d["run"] = {"max_steps": 3}
+        self.assertNotEqual(a.setup_id(), parse_setup(d).setup_id())
+        self.assertRegex(a.setup_id(), r"^s-[0-9a-f]{8}$")
+
+    def test_key_gives_labels_in_order_and_catches_a_clash(self):
+        import yaml
+        from harness import runlog
+        from harness.paths import results_dir
+        from harness.setup import parse_setup
+        a = parse_setup(self.base())
+        d = self.base(); d["parts"]["loop"] = "one_shot"
+        b = parse_setup(d)
+        self.assertEqual(runlog.register(results_dir(), a)[1], "S001")
+        self.assertEqual(runlog.register(results_dir(), b)[1], "S002")
+        self.assertEqual(runlog.register(results_dir(), a)[1], "S001")    # same parts, same label
+        key = results_dir() / "setups" / f"{a.setup_id()}.yaml"
+        k = yaml.safe_load(key.read_text())
+        self.assertEqual(k["canonical"]["parts"]["llm"]["part"], "stand_in_perfect")
+        k["canonical"]["parts"]["llm"]["part"] = "something_else"      # a hash pointing at other parts
+        key.write_text(yaml.safe_dump(k))
+        with self.assertRaises(runlog.SetupKeyError):
+            runlog.register(results_dir(), a)
+        csv_text = (results_dir() / "setup-key.csv").read_text()
+        self.assertIn("S002", csv_text)
+
+    def test_exam_writes_a_row_per_answer_and_marks_update_it(self):
+        code, out = self.cli("exam", str(ROOT / "setups/stand-in-perfect.yaml"), "--only", "GF01,GF12")
+        self.assertEqual(code, 0, out)
+        self.assertIn("Logged", out)
+        con = self.db()
+        rows = {r["fact_id"]: r for r in con.execute("SELECT * FROM answers")}
+        self.assertEqual(set(rows), {"GF01", "GF12"})
+        self.assertEqual((rows["GF12"]["satisfactory"], rows["GF12"]["satisfactory_by"]), ("yes", "code check"))
+        self.assertEqual(rows["GF01"]["satisfactory"], "pending")
+        self.assertEqual(rows["GF01"]["sources_ok"], 1)
+        self.assertGreaterEqual(rows["GF01"]["tool_calls"], 1)
+        cols = {c[1] for c in con.execute("PRAGMA table_info(answers)")}
+        self.assertFalse({"question", "answer", "trace"} & cols)           # L3: metrics, not text
+        label = con.execute("SELECT label FROM setups WHERE setup_id = ?",
+                            (rows["GF01"]["setup_id"],)).fetchone()[0]
+        self.assertEqual(label, "S001")
+        con.close()
+        self.cli("grade", "--run", "stand-in-perfect", "--fact", "GF01", "--mark", "wrong")
+        con = self.db()
+        r = con.execute("SELECT satisfactory, satisfactory_by FROM answers WHERE fact_id='GF01'").fetchone()
+        self.assertEqual(tuple(r), ("no", "your mark"))
+        con.close()
+        # resume rewrites the run's rows instead of adding copies
+        self.cli("exam", str(ROOT / "setups/stand-in-perfect.yaml"), "--only", "GF01,GF12",
+                 "--resume", "stand-in-perfect")
+        con = self.db()
+        self.assertEqual(con.execute("SELECT count(*) FROM answers").fetchone()[0], 2)
+        con.close()
+
+    def test_ask_rows_rebuild_and_foreign_key(self):
+        import sqlite3
+        self.cli("exam", str(ROOT / "setups/stand-in-empty.yaml"), "--only", "GF03")
+        self.cli("ask", str(ROOT / "setups/stand-in-perfect.yaml"),
+                 "What unit are billing v3 invoice amounts in?", "--rate", "down")
+        con = self.db()
+        a = con.execute("SELECT * FROM answers WHERE kind='ask'").fetchone()
+        self.assertEqual((a["satisfactory"], a["satisfactory_by"]), ("no", "your thumb"))
+        before = {r["setup_id"]: r["label"] for r in con.execute("SELECT * FROM setups")}
+        con.close()
+        from harness import runlog
+        from harness.paths import results_dir
+        con = runlog.connect(results_dir())          # the writer turns foreign keys on
+        with self.assertRaises(sqlite3.IntegrityError):
+            con.execute("INSERT INTO answers (answer_id, setup_id, kind, answered_at, satisfactory,"
+                        " satisfactory_by, citations_kept, citations_dropped, steps, tool_calls,"
+                        " input_tokens, output_tokens, cache_read_tokens, cache_write_tokens,"
+                        " cost_usd, seconds, stop_reason, model_id, index_fingerprint, code_version)"
+                        " VALUES ('x', 's-00000000', 'ask', 'now', 'yes', 'x', 0,0,0,0,0,0,0,0,0,0,'','','','')")
+        con.close()
+        code, out = self.cli("log", "rebuild")
+        self.assertEqual(code, 0, out)
+        self.assertIn("1 exam rows, 1 ask rows", out)
+        con = self.db()
+        self.assertEqual({r["setup_id"]: r["label"] for r in con.execute("SELECT * FROM setups")}, before)
+        self.assertEqual(con.execute("SELECT count(*) FROM answers").fetchone()[0], 2)
+        con.close()
+        code, out = self.cli("setups")
+        self.assertIn("S002", out)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -91,7 +91,7 @@ def find_run(results: Path, ref: str) -> Path:
     raise LookupError(f"no run or setup called {ref!r} under {results / 'runs'}")
 
 
-LEADER_COLS = ["run_id", "setup", "code_version", "answered", "right", "pending",
+LEADER_COLS = ["run_id", "setup_label", "setup_id", "setup", "code_version", "answered", "right", "pending",
                "tuning_right", "tuning_n", "heldout_right", "heldout_n",
                "sources_ok_pct", "cost_per_question_usd", "median_s", "p95_s",
                "thumbs_up", "thumbs_n"]
@@ -112,14 +112,25 @@ def real_use_ratings(results: Path) -> dict[str, tuple[int, int]]:
     return {k: (v[0], v[1]) for k, v in out.items()}
 
 
+def run_setup_id(run_dir: Path) -> str:
+    meta = json.loads((run_dir / "meta.json").read_text())
+    if meta.get("setup_id"):
+        return meta["setup_id"]
+    from harness.runlog import setup_for_run      # runs from before setup IDs
+    return setup_for_run(run_dir).setup_id()
+
+
 def rebuild_leaderboard(results: Path, book: GradeBook) -> list[dict]:
+    from harness.runlog import label_of
     ratings = real_use_ratings(results)
     rows = []
     for d in run_dirs(results):
         s = score_run(d, book)
         (d / "scores.json").write_text(json.dumps(s, indent=1))
         up, n = ratings.get(s["setup"], (0, 0))
-        rows.append({"run_id": s["run_id"], "setup": s["setup"], "code_version": s["code_version"],
+        sid = run_setup_id(d)
+        rows.append({"run_id": s["run_id"], "setup_label": label_of(results, sid),
+                     "setup_id": sid, "setup": s["setup"], "code_version": s["code_version"],
                      "answered": s["answered"], "right": s["right"], "pending": s["pending"],
                      "tuning_right": s["tuning"]["right"], "tuning_n": s["tuning"]["n"],
                      "heldout_right": s["heldout"]["right"], "heldout_n": s["heldout"]["n"],
@@ -159,7 +170,9 @@ def compare_text(results: Path, refs: list[str], book: GradeBook) -> str:
     head = "".ljust(22) + "".join(s["setup"][: width - 2].ljust(width) for s in scores)
     def row(label, vals):
         return label.ljust(22) + "".join(str(v).ljust(width) for v in vals)
+    from harness.runlog import label_of
     out = [head, row("run", [s["run_id"][:17] for s in scores])]
+    out.append(row("setup id", [f"{label_of(results, run_setup_id(d))} {run_setup_id(d)}" for d in dirs]))
     out.append(row("right answers", [f"{s['right']}/{s['answered']}" + (f" (+{s['pending']} to mark)" if s["pending"] else "") for s in scores]))
     out.append(row("  tuning", [f"{s['tuning']['right']}/{s['tuning']['n']}" for s in scores]))
     out.append(row("  held-out", [f"{s['heldout']['right']}/{s['heldout']['n']}" for s in scores]))

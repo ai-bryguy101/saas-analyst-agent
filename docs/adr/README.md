@@ -20,11 +20,11 @@ Status values: **Proposed** (written, waiting on Bryan), **Accepted**,
 | [0009](0009-invite-link-per-employer.md) | Invite link per employer plus bot check | Accepted |
 | [0010](0010-fastapi-react-stack.md) | FastAPI + React (TypeScript) | Accepted |
 | [0011](0011-eval-plan.md) | Free checks on every change, full eval before merge | Accepted |
-| [0012](0012-swappable-agent-harness.md) | Swappable agent harness: 10 slots, fixed rails | Accepted (O1, O2 decided; L1 to L3 open) |
+| [0012](0012-swappable-agent-harness.md) | Swappable agent harness: 10 slots, fixed rails | Accepted (O1, O2, L1 to L3 decided) |
 | [0013](0013-build-order-frame-first.md) | Build order: frame and scorecard first | Accepted |
 
 Hosting (D7) is deferred by Bryan (Dec 1) and gets the next free number once chosen.
-The harness's run logger has three open choices, L1 to L3, in `specs/002-agent-harness/spec.md`.
+The harness's run-logger choices L1 to L3 are recorded in ADR-0012 and `specs/002-agent-harness/spec.md`.
 
 ## Template
 

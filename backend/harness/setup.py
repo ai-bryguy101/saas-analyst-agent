@@ -65,6 +65,25 @@ class Setup(BaseModel):
         blob = json.dumps(basis, sort_keys=True).encode()
         return hashlib.sha256(blob).hexdigest()[:12]
 
+    def canonical(self) -> dict:
+        """What makes two setups the same (HR-010): every part with its
+        settings filled in from defaults, the corpus and the run limits. The
+        name, description and budget are left out, so renaming a file keeps
+        its ID and changing a part's setting gives a new one."""
+        parts = {}
+        for slot in SLOTS:
+            c = self.parts[slot]
+            cls = registry.get(slot, c.part)
+            parts[slot] = {"part": c.part,
+                           "settings": registry.settings_model(cls)(**c.settings).model_dump()}
+        return {"parts": parts, "corpus": self.corpus.model_dump(), "run": self.run.model_dump()}
+
+    def setup_id(self) -> str:
+        """Hash ID, e.g. s-3f9a2c1b (L2 option C). The readable label S001 and
+        the key back to these parts live in the run log's setups table."""
+        blob = json.dumps(self.canonical(), sort_keys=True).encode()
+        return "s-" + hashlib.sha256(blob).hexdigest()[:8]
+
     def slot_lines(self) -> dict[str, str]:
         out = {}
         for slot in SLOTS:
@@ -81,6 +100,8 @@ def _normalise(raw_parts: Any) -> dict[str, dict]:
     for slot, val in raw_parts.items():
         if isinstance(val, str):
             out[slot] = {"part": val}
+        elif isinstance(val, dict) and set(val) == {"part", "settings"} and isinstance(val["settings"], dict):
+            out[slot] = {"part": val["part"], "settings": dict(val["settings"])}   # saved form
         elif isinstance(val, dict) and "part" in val:
             v = dict(val)
             out[slot] = {"part": v.pop("part"), "settings": v}

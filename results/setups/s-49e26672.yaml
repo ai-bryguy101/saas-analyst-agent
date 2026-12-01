@@ -1,0 +1,52 @@
+# Setup key: this hash ID and label always mean exactly these parts.
+setup_id: s-49e26672
+label: S001
+name: stand-in-empty
+first_used: '2026-12-01T19:16:19'
+index_fingerprint: 217672bfa6af
+canonical:
+  parts:
+    llm:
+      part: stand_in_empty
+      settings: {}
+    embedder:
+      part: hashed_words
+      settings:
+        dims: 256
+    tokenizer:
+      part: whitespace
+      settings: {}
+    chunker:
+      part: whole_file
+      settings:
+        max_tokens: 2000
+    retriever:
+      part: keyword
+      settings: {}
+    reranker:
+      part: none
+      settings: {}
+    store:
+      part: memory
+      settings: {}
+    tools:
+      part: doc_tools
+      settings:
+        snippet_chars: 600
+        open_chars: 4000
+        open_max_passages: 6
+    prompts:
+      part: minimal_v1
+      settings: {}
+    loop:
+      part: tool_loop
+      settings: {}
+  corpus:
+    root: data/raw
+    files: trails
+    max_files: null
+    max_bytes_per_file: 200000
+  run:
+    max_steps: 8
+    max_tokens: 1500
+    search_k: 8

@@ -1,6 +1,6 @@
 # ADR-0012: A swappable agent harness with 10 slots and fixed rails
 
-- Status: Accepted (O1 and O2 decided Dec 1; run-logger choices L1 to L3 open)
+- Status: Accepted (O1, O2 and run-logger choices L1 to L3 decided Dec 1)
 - Date: 2026-12-01
 - Decider: Bryan
 
@@ -64,6 +64,22 @@ swapped part and every comparison uses the same ruler.
 > Bryan, 2026-12-01: "I also want to add something to the agent harness. A logger so after every completed run a write is done to a database that contains the most important AI agent metrics for every question it answers with a setup ID every unique setup created/used needs an ID"
 
 Every completed run writes one row per answered question to a database,
-with the setup's ID. Where the database lives, how a setup ID is made and
-which metrics go in a row are open choices L1 to L3 in the spec, waiting on
-Bryan.
+with the setup's ID.
+
+> Bryan, 2026-12-01, on L1 to L3: "L1. A L2. C we should always have a key for the hashes L3. I want the metrics and if the answer was satisfactory"
+
+- **L1: one SQLite file**, `results/agent_log.sqlite`. Bryan chose the plain
+  file over my pick (a writer that also targets Postgres later). Trade-off:
+  nothing to install and one file anyone can open, but it lives beside the
+  harness rather than in the app's Postgres. If it ever moves, `harness log
+  rebuild` refills a database from the run folders.
+- **L2: hash ID plus label, with a key.** The ID is a hash of the parts and
+  settings (`s-49e26672`), so the same parts always get the same ID; `S001`
+  labels are handed out in order of first use. Bryan added that there must
+  always be a key for the hashes: `results/setups/<id>.yaml` per setup (the
+  source of truth, so labels never move), mirrored in the `setups` table and
+  `results/setup-key.csv`. A hash that would point at two setups stops the
+  write.
+- **L3: the metrics plus satisfactory.** Bryan dropped the question text,
+  answer text and trace path from my pick. Each row holds the full metric list
+  and `satisfactory` (yes, no or pending) with what decided it.
