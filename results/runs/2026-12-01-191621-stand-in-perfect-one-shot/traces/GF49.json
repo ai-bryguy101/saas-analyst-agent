@@ -1,0 +1,62 @@
+{
+ "question": "What is the approved 2025 list price for a Pro seat?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "one_shot"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0031,
+   "kind": "retrieve",
+   "slot": "retriever",
+   "hits": [
+    "data/raw/compliance/approvals/pricing_committee_2024.json#whole",
+    "data/raw/wiki_confluence_export/SALES/Pricing-and-Discount-Policy_2012.html#whole",
+    "data/raw/crm_salesforce_export_2026-10/Task.csv#whole",
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt#whole",
+    "data/raw/wiki_confluence_export/DATA/Data-Dictionary-Billing.html#whole",
+    "data/raw/email_archive/finance_idelacroix_2013-2026.mbox#whole",
+    "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html#whole",
+    "data/raw/marketing/qualtrics/Customer_NPS_2024-2026.csv#whole"
+   ]
+  },
+  {
+   "t": 0.0033,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0033,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/compliance/approvals/pricing_committee_2024.json#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

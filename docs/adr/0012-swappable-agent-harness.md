@@ -1,6 +1,6 @@
 # ADR-0012: A swappable agent harness with 10 slots and fixed rails
 
-- Status: Accepted (open choices O1 and O2 in `specs/002-agent-harness/spec.md` still pending)
+- Status: Accepted (O1 and O2 decided Dec 1; run-logger choices L1 to L3 open)
 - Date: 2026-12-01
 - Decider: Bryan
 
@@ -44,3 +44,26 @@ swapped part and every comparison uses the same ruler.
   frame is proven with stand-ins first.
 - Supersedes nothing; D1 to D9 (ADR-0004 to ADR-0011) become the parts of
   setup #1.
+
+## Decisions on the open choices (2026-12-01)
+> Bryan, 2026-12-01, on O1 and O2: "1. My pick: B. Same "local-ready" result, and the cloud setup keeps its cheaper cached calls. 2. Code checks plus a human grader"
+
+- **O1, model socket: (b).** One interface of our own (`AnsweringModel` in
+  `backend/harness/slots.py`, messages in our own format) with two adapters:
+  the native Claude API, which keeps prompt caching, and the
+  OpenAI-compatible format for Ollama and other local or cloud models.
+- **O2, exam grader: code checks plus Bryan.** Bryan changed my pick (a
+  pinned Sonnet grader). Code checks score exact values (numbers, IDs, dates,
+  names). Answers with no exact values, and "why" answers, wait in a queue
+  that Bryan marks right or wrong with `harness grade`. A mark is stored
+  against the exact words of the answer, so an identical answer in a later
+  run keeps his mark. No model grades another model, so the ruler costs $0
+  and cannot drift.
+
+## Addition: run logger (2026-12-01)
+> Bryan, 2026-12-01: "I also want to add something to the agent harness. A logger so after every completed run a write is done to a database that contains the most important AI agent metrics for every question it answers with a setup ID every unique setup created/used needs an ID"
+
+Every completed run writes one row per answered question to a database,
+with the setup's ID. Where the database lives, how a setup ID is made and
+which metrics go in a row are open choices L1 to L3 in the spec, waiting on
+Bryan.

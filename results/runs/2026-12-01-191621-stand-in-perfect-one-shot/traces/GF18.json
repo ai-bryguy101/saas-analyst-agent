@@ -1,0 +1,60 @@
+{
+ "question": "Why is Ridgeline Transit Authority billed 12% below list price?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "one_shot"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0038,
+   "kind": "retrieve",
+   "slot": "retriever",
+   "hits": [
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt#whole",
+    "data/raw/product_usage_exports/usage_2022-12.csv#whole",
+    "data/raw/product_events/tenants.csv#whole",
+    "data/raw/product_usage_exports/usage_2023-12.csv#whole",
+    "data/raw/marketing/qualtrics/Customer_NPS_2024-2026.csv#whole",
+    "data/raw/billing_ledger_mysql_2011-2017/ledger_dump_2017-03-31.sql#whole",
+    "data/raw/kestrel_uk_ops/Renewals_Register_FY23_US-copy.csv#whole",
+    "data/raw/kestrel_uk_ops/Renewals_Register_FY23.csv#whole"
+   ]
+  },
+  {
+   "t": 0.0041,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0042,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [],
+   "dropped": []
+  }
+ ]
+}

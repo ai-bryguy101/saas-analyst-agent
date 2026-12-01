@@ -1,0 +1,218 @@
+{
+ "question": "How many subscriptions were canceled in 2025, according to the billing change log?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/billing_v3_2017-now/subscriptions.csv",
+   "passages": [
+    "data/raw/billing_v3_2017-now/subscriptions.csv#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/cdc/billing.public.subscriptions/2025-01.avro",
+   "passages": [
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-01.avro#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/cdc/billing.public.subscriptions/2025-02.avro",
+   "passages": [
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-02.avro#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/cdc/billing.public.subscriptions/2025-03.avro",
+   "passages": [
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-03.avro#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/cdc/billing.public.subscriptions/2025-04.avro",
+   "passages": [
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-04.avro#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/cdc/billing.public.subscriptions/2025-05.avro",
+   "passages": [
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-05.avro#whole"
+   ]
+  },
+  {
+   "t": 0.0004,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/cdc/billing.public.subscriptions/2025-06.avro",
+   "passages": [
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-06.avro#whole"
+   ]
+  },
+  {
+   "t": 0.0004,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/cdc/billing.public.subscriptions/2025-07.avro",
+   "passages": [
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-07.avro#whole"
+   ]
+  },
+  {
+   "t": 0.0004,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/cdc/billing.public.subscriptions/2025-08.avro",
+   "passages": [
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-08.avro#whole"
+   ]
+  },
+  {
+   "t": 0.0004,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/cdc/billing.public.subscriptions/2025-09.avro",
+   "passages": [
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-09.avro#whole"
+   ]
+  },
+  {
+   "t": 0.0004,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/cdc/billing.public.subscriptions/2025-10.avro",
+   "passages": [
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-10.avro#whole"
+   ]
+  },
+  {
+   "t": 0.0004,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/cdc/billing.public.subscriptions/2025-11.avro",
+   "passages": [
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-11.avro#whole"
+   ]
+  },
+  {
+   "t": 0.0005,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/cdc/billing.public.subscriptions/2025-12.avro",
+   "passages": [
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-12.avro#whole"
+   ]
+  },
+  {
+   "t": 0.0008,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0009,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/billing_v3_2017-now/subscriptions.csv#whole",
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-01.avro#whole",
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-02.avro#whole",
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-03.avro#whole",
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-04.avro#whole",
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-05.avro#whole",
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-06.avro#whole",
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-07.avro#whole",
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-08.avro#whole",
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-09.avro#whole",
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-10.avro#whole",
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-11.avro#whole",
+    "data/raw/datalake/cdc/billing.public.subscriptions/2025-12.avro#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

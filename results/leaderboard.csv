@@ -1,0 +1,4 @@
+run_id,setup,code_version,answered,right,pending,tuning_right,tuning_n,heldout_right,heldout_n,sources_ok_pct,cost_per_question_usd,median_s,p95_s,thumbs_up,thumbs_n
+2026-12-01-191619-stand-in-empty,stand-in-empty,4ca9be6+dirty,52,0,0,0,37,0,15,0.0,0.0,0.0,0.0,0,0
+2026-12-01-191620-stand-in-perfect,stand-in-perfect,4ca9be6+dirty,52,39,13,30,37,9,15,100.0,0.0,0.0,0.0,0,0
+2026-12-01-191621-stand-in-perfect-one-shot,stand-in-perfect-one-shot,4ca9be6+dirty,52,20,9,17,37,3,15,55.8,0.0,0.004,0.005,0,0

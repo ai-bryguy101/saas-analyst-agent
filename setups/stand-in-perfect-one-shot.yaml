@@ -1,0 +1,17 @@
+# One-line swap from stand-in-perfect: the loop. One search, one model call,
+# no tools, so the model can only cite what keyword search happened to find.
+# Shows what the loop slot does to "right sources".
+name: stand-in-perfect-one-shot
+description: Same as stand-in-perfect, but the one_shot loop instead of tool_loop.
+corpus: {files: trails}
+parts:
+  llm: stand_in_perfect
+  embedder: hashed_words
+  tokenizer: whitespace
+  chunker: whole_file
+  retriever: keyword
+  reranker: none
+  store: memory
+  tools: doc_tools
+  prompts: minimal_v1
+  loop: one_shot

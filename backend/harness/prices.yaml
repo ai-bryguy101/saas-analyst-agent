@@ -1,0 +1,12 @@
+# Price table (USD per million tokens). Pinned into every run record (HR-006).
+# A model with no row here cannot run. Add a row only with its source and the
+# date it was checked; the model adapters (task H020) add the Claude rows.
+models:
+  stand-in-empty:
+    input: 0
+    output: 0
+    source: stand-in, no calls
+  stand-in-perfect:
+    input: 0
+    output: 0
+    source: stand-in, no calls

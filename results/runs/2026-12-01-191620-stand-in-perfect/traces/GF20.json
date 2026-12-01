@@ -1,0 +1,110 @@
+{
+ "question": "Which purchase order number must Tri-County Public Works' invoices quote from July 2020?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/fax_server/fax_log.txt",
+   "passages": [
+    "data/raw/fax_server/fax_log.txt#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/fax_server/inbound/FAX_20200706_103315_TRICOPW.tif",
+   "passages": [
+    "data/raw/fax_server/inbound/FAX_20200706_103315_TRICOPW.tif#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/integrations/edi/850_10016_20200512.edi",
+   "passages": [
+    "data/raw/integrations/edi/850_10016_20200512.edi#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/integrations/edi/850_10032_20171212.edi",
+   "passages": [
+    "data/raw/integrations/edi/850_10032_20171212.edi#whole"
+   ]
+  },
+  {
+   "t": 0.0002,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0002,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/fax_server/fax_log.txt#whole",
+    "data/raw/fax_server/inbound/FAX_20200706_103315_TRICOPW.tif#whole",
+    "data/raw/integrations/edi/850_10016_20200512.edi#whole",
+    "data/raw/integrations/edi/850_10032_20171212.edi#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "question": "Before the February 2023 AWS move, where did the billing v3 database run?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "one_shot"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0038,
+   "kind": "retrieve",
+   "slot": "retriever",
+   "hits": [
+    "data/raw/architecture/platform_2023_aws.drawio#whole",
+    "data/raw/meetings/2019-11-14_exec-staff.vtt#whole",
+    "data/raw/phone_backups/sms_renata_esposito_2023-01.xml#whole",
+    "data/raw/wiki_confluence_export/ENG/Postmortem-2017-11-05-DB-pool-exhaustion.html#whole",
+    "data/raw/wiki_confluence_export/DATA/Data-Dictionary-Billing.html#whole",
+    "data/raw/jira_export_2026-10/DATA.json#whole",
+    "data/raw/hris/Workday_Worker_Roster_asof_2024-12-31.csv#whole",
+    "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html#whole"
+   ]
+  },
+  {
+   "t": 0.0041,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0042,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/architecture/platform_2023_aws.drawio#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

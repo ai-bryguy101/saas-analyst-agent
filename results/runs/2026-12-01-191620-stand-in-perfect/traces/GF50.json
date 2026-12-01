@@ -1,0 +1,86 @@
+{
+ "question": "How many Enterprise contracts were in force on October 31, 2026, and how many named seats did they cover?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/contracts_db/README_data_dictionary.txt",
+   "passages": [
+    "data/raw/contracts_db/README_data_dictionary.txt#whole"
+   ]
+  },
+  {
+   "t": 0.0,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/contracts_db/contract_terms_extract_2026-10-31.csv",
+   "passages": [
+    "data/raw/contracts_db/contract_terms_extract_2026-10-31.csv#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0001,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/contracts_db/README_data_dictionary.txt#whole",
+    "data/raw/contracts_db/contract_terms_extract_2026-10-31.csv#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

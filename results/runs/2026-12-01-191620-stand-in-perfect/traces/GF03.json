@@ -1,0 +1,110 @@
+{
+ "question": "Which CRM account is legacy BRIX customer 004417?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/brix_mainframe/BRXCUST.TXT",
+   "passages": [
+    "data/raw/brix_mainframe/BRXCUST.TXT#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/crm_migration_2016/Sugar_to_SFDC_crosswalk_FINAL_v3.xlsx",
+   "passages": [
+    "data/raw/crm_migration_2016/Sugar_to_SFDC_crosswalk_FINAL_v3.xlsx#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+   "passages": [
+    "data/raw/crm_salesforce_export_2026-10/Account.csv#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html",
+   "passages": [
+    "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html#whole"
+   ]
+  },
+  {
+   "t": 0.0002,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0002,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/brix_mainframe/BRXCUST.TXT#whole",
+    "data/raw/crm_migration_2016/Sugar_to_SFDC_crosswalk_FINAL_v3.xlsx#whole",
+    "data/raw/crm_salesforce_export_2026-10/Account.csv#whole",
+    "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

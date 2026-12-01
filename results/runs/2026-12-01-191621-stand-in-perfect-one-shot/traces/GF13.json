@@ -1,0 +1,60 @@
+{
+ "question": "Which customers were deleted in the CRM but kept being invoiced afterward?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "one_shot"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0031,
+   "kind": "retrieve",
+   "slot": "retriever",
+   "hits": [
+    "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html#whole",
+    "data/raw/kestrel_uk_ops/README.txt#whole",
+    "data/raw/voicemail_transcripts/VM_2865_20210416-174812.txt#whole",
+    "data/raw/wiki_confluence_export/DATA/Data-Dictionary-Billing.html#whole",
+    "data/raw/wiki_confluence_export/ENG/Postmortem-2017-11-05-DB-pool-exhaustion.html#whole",
+    "data/raw/memos/Classic_EOL_memo_DRAFT_v2.rtf#whole",
+    "data/raw/slack_export_2019-2026/users.json#whole",
+    "data/raw/phone_backups/sms_renata_esposito_2023-01.xml#whole"
+   ]
+  },
+  {
+   "t": 0.0034,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0035,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [],
+   "dropped": []
+  }
+ ]
+}

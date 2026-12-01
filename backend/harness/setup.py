@@ -1,0 +1,130 @@
+"""Setup files (HR-002): YAML naming one part per slot, checked before any
+model call. A slot line can be a bare part name or a mapping with `part:`
+plus that part's settings, so a swap is a one-line change (HC-002)."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from typing import Any, Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from harness import registry
+from harness.slots import INGEST_SLOTS, SLOTS
+
+
+class SetupError(ValueError):
+    pass
+
+
+class PartChoice(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    part: str
+    settings: dict[str, Any] = Field(default_factory=dict)
+
+
+class Corpus(BaseModel):
+    """Which raw files get indexed. `trails` = only files named in the answer
+    key's trails (small, for stand-ins); `all` = everything under root."""
+    model_config = ConfigDict(extra="forbid")
+    root: str = "data/raw"
+    files: Literal["trails", "all"] = "trails"
+    max_files: int | None = None
+    max_bytes_per_file: int = 200_000
+
+
+class Budget(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    monthly_cap_usd: float = 10.0      # ADR-0005
+    est_input_tokens_per_question: int = 12_000
+    est_output_tokens_per_question: int = 1_500
+
+
+class Run(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    max_steps: int = 8
+    max_tokens: int = 1500
+    search_k: int = 8
+
+
+class Setup(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str
+    description: str = ""
+    corpus: Corpus = Field(default_factory=Corpus)
+    budget: Budget = Field(default_factory=Budget)
+    run: Run = Field(default_factory=Run)
+    parts: dict[str, PartChoice]
+
+    def fingerprint(self) -> str:
+        """Index label (HR-003): only what shapes the index goes in."""
+        basis = {"corpus": self.corpus.model_dump(),
+                 **{s: self.parts[s].model_dump() for s in INGEST_SLOTS}}
+        blob = json.dumps(basis, sort_keys=True).encode()
+        return hashlib.sha256(blob).hexdigest()[:12]
+
+    def slot_lines(self) -> dict[str, str]:
+        out = {}
+        for slot in SLOTS:
+            c = self.parts[slot]
+            extra = ", ".join(f"{k}={v}" for k, v in sorted(c.settings.items()))
+            out[slot] = c.part + (f" ({extra})" if extra else "")
+        return out
+
+
+def _normalise(raw_parts: Any) -> dict[str, dict]:
+    if not isinstance(raw_parts, dict):
+        raise SetupError("`parts` must be a mapping of slot: part")
+    out = {}
+    for slot, val in raw_parts.items():
+        if isinstance(val, str):
+            out[slot] = {"part": val}
+        elif isinstance(val, dict) and "part" in val:
+            v = dict(val)
+            out[slot] = {"part": v.pop("part"), "settings": v}
+        else:
+            raise SetupError(f"slot {slot!r}: write a part name, or a mapping "
+                             "with `part:` and its settings")
+    return out
+
+
+def parse_setup(data: dict, source: str = "<setup>") -> Setup:
+    problems: list[str] = []
+    if not isinstance(data, dict):
+        raise SetupError(f"{source}: not a YAML mapping")
+    data = dict(data)
+    data["parts"] = _normalise(data.get("parts"))
+    for slot in SLOTS:
+        if slot not in data["parts"]:
+            problems.append(f"slot {slot!r} is empty; every slot needs a part")
+    for slot in data["parts"]:
+        if slot not in SLOTS:
+            problems.append(f"unknown slot {slot!r}; slots are {', '.join(SLOTS)}")
+    if problems:
+        raise SetupError(f"{source}:\n  - " + "\n  - ".join(problems))
+    try:
+        setup = Setup(**data)
+    except ValidationError as e:
+        raise SetupError(f"{source}:\n{e}") from None
+    for slot, choice in setup.parts.items():
+        try:
+            cls = registry.get(slot, choice.part)
+            registry.settings_model(cls)(**choice.settings)
+        except registry.UnknownPart as e:
+            problems.append(str(e))
+        except ValidationError as e:
+            problems.append(f"{slot}/{choice.part} settings: "
+                            + "; ".join(f"{'.'.join(map(str, x['loc']))}: {x['msg']}"
+                                        for x in e.errors()))
+    if problems:
+        raise SetupError(f"{source}:\n  - " + "\n  - ".join(problems))
+    return setup
+
+
+def load_setup(path: str | Path) -> Setup:
+    p = Path(path)
+    if not p.exists():
+        raise SetupError(f"no setup file at {p}")
+    return parse_setup(yaml.safe_load(p.read_text()), str(p))

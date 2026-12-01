@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .venv/
+
+# harness index cache (rebuilt from data/raw)
+.harness/

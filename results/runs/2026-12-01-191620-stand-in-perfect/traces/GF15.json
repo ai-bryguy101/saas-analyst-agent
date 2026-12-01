@@ -1,0 +1,218 @@
+{
+ "question": "Which customer created the most work orders in 2024 (per product telemetry)?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/events_2024-01.jsonl.gz",
+   "passages": [
+    "data/raw/product_events/events_2024-01.jsonl.gz#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/events_2024-02.jsonl.gz",
+   "passages": [
+    "data/raw/product_events/events_2024-02.jsonl.gz#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/events_2024-03.jsonl.gz",
+   "passages": [
+    "data/raw/product_events/events_2024-03.jsonl.gz#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/events_2024-04.jsonl.gz",
+   "passages": [
+    "data/raw/product_events/events_2024-04.jsonl.gz#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/events_2024-05.jsonl.gz",
+   "passages": [
+    "data/raw/product_events/events_2024-05.jsonl.gz#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/events_2024-06.jsonl.gz",
+   "passages": [
+    "data/raw/product_events/events_2024-06.jsonl.gz#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/events_2024-07.jsonl.gz",
+   "passages": [
+    "data/raw/product_events/events_2024-07.jsonl.gz#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/events_2024-08.jsonl.gz",
+   "passages": [
+    "data/raw/product_events/events_2024-08.jsonl.gz#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/events_2024-09.jsonl.gz",
+   "passages": [
+    "data/raw/product_events/events_2024-09.jsonl.gz#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/events_2024-10.jsonl.gz",
+   "passages": [
+    "data/raw/product_events/events_2024-10.jsonl.gz#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/events_2024-11.jsonl.gz",
+   "passages": [
+    "data/raw/product_events/events_2024-11.jsonl.gz#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/events_2024-12.jsonl.gz",
+   "passages": [
+    "data/raw/product_events/events_2024-12.jsonl.gz#whole"
+   ]
+  },
+  {
+   "t": 0.0002,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/tenants.csv",
+   "passages": [
+    "data/raw/product_events/tenants.csv#whole"
+   ]
+  },
+  {
+   "t": 0.0005,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0005,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/product_events/events_2024-01.jsonl.gz#whole",
+    "data/raw/product_events/events_2024-02.jsonl.gz#whole",
+    "data/raw/product_events/events_2024-03.jsonl.gz#whole",
+    "data/raw/product_events/events_2024-04.jsonl.gz#whole",
+    "data/raw/product_events/events_2024-05.jsonl.gz#whole",
+    "data/raw/product_events/events_2024-06.jsonl.gz#whole",
+    "data/raw/product_events/events_2024-07.jsonl.gz#whole",
+    "data/raw/product_events/events_2024-08.jsonl.gz#whole",
+    "data/raw/product_events/events_2024-09.jsonl.gz#whole",
+    "data/raw/product_events/events_2024-10.jsonl.gz#whole",
+    "data/raw/product_events/events_2024-11.jsonl.gz#whole",
+    "data/raw/product_events/events_2024-12.jsonl.gz#whole",
+    "data/raw/product_events/tenants.csv#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+name: stand-in-perfect-one-shot
+description: Same as stand-in-perfect, but the one_shot loop instead of tool_loop.
+corpus:
+  root: data/raw
+  files: trails
+  max_files: null
+  max_bytes_per_file: 200000
+budget:
+  monthly_cap_usd: 10.0
+  est_input_tokens_per_question: 12000
+  est_output_tokens_per_question: 1500
+run:
+  max_steps: 8
+  max_tokens: 1500
+  search_k: 8
+parts:
+  llm:
+    part: stand_in_perfect
+    settings: {}
+  embedder:
+    part: hashed_words
+    settings: {}
+  tokenizer:
+    part: whitespace
+    settings: {}
+  chunker:
+    part: whole_file
+    settings: {}
+  retriever:
+    part: keyword
+    settings: {}
+  reranker:
+    part: none
+    settings: {}
+  store:
+    part: memory
+    settings: {}
+  tools:
+    part: doc_tools
+    settings: {}
+  prompts:
+    part: minimal_v1
+    settings: {}
+  loop:
+    part: one_shot
+    settings: {}

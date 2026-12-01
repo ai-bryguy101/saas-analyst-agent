@@ -1,0 +1,60 @@
+{
+ "question": "Was any supplier invoice paid twice in 2024?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "one_shot"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0027,
+   "kind": "retrieve",
+   "slot": "retriever",
+   "hits": [
+    "data/raw/support_zendesk_2020-2026/tickets_2024_part2_retry.jsonl#whole",
+    "data/raw/support_zendesk_2020-2026/tickets_2024_part1.jsonl#whole",
+    "data/raw/support_zendesk_2020-2026/tickets_2024_part2.jsonl#whole",
+    "data/raw/billing_v3_2017-now/invoices.csv#whole",
+    "data/raw/product_changelog/CHANGELOG.md#whole",
+    "data/raw/billing_tallyflow_2012-2014/invoices_export.xml#whole",
+    "data/raw/brix_mainframe/BRXINV.CPY#whole",
+    "data/raw/procurement/quotes/Q-2026-118_revB_Halvorsen.eml#whole"
+   ]
+  },
+  {
+   "t": 0.0029,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.003,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [],
+   "dropped": []
+  }
+ ]
+}

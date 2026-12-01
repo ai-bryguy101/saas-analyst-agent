@@ -1,0 +1,86 @@
+{
+ "question": "Before the February 2023 AWS move, where did the billing v3 database run?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/architecture/billing_architecture_2021.drawio",
+   "passages": [
+    "data/raw/architecture/billing_architecture_2021.drawio#whole"
+   ]
+  },
+  {
+   "t": 0.0,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/architecture/platform_2023_aws.drawio",
+   "passages": [
+    "data/raw/architecture/platform_2023_aws.drawio#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0001,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/architecture/billing_architecture_2021.drawio#whole",
+    "data/raw/architecture/platform_2023_aws.drawio#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

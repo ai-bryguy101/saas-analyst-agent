@@ -1,0 +1,234 @@
+"""harness: run one setup, score it, compare setups (spec 002).
+
+  harness parts                      list every slot and the parts it can take
+  harness check SETUP                check a setup file and show its fingerprint
+  harness ask SETUP "question"       answer one question, then ask for a thumb
+  harness exam SETUP                 run the 52-question exam, print the scorecard
+  harness grade                      mark written answers right or wrong
+  harness compare RUN_OR_SETUP ...   side by side, with the slots that differ
+  harness leaderboard                rebuild and print results/leaderboard.csv
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import sys
+import textwrap
+
+from harness import registry
+from harness.exam.facts import load_facts, pick
+from harness.exam.gradebook import GradeBook, answer_sha
+from harness.exam.runner import new_run_dir, run_exam, write_meta
+from harness.frame import Frame
+from harness.paths import results_dir
+from harness.rails.spend import BudgetExceeded, SpendMeter, UnknownPrice, cost_of, load_prices
+from harness import results as res
+from harness.setup import SetupError, load_setup
+from harness.slots import SLOTS
+from harness.types import Usage
+
+
+def _book():
+    return GradeBook(results_dir() / "grades.jsonl")
+
+
+def cmd_parts(a) -> int:
+    for slot, info in SLOTS.items():
+        print(f"{info.number:>2}. {info.title}  [{slot}, {info.side} side]")
+        for name, cls in registry.known(slot).items():
+            print(f"      {name:<18} {registry.describe(cls)}")
+    return 0
+
+
+def cmd_check(a) -> int:
+    s = load_setup(a.setup)
+    print(f"{s.name}: ok, index fingerprint {s.fingerprint()}")
+    for slot, line in s.slot_lines().items():
+        print(f"  {SLOTS[slot].number:>2} {slot:<10} {line}")
+    return 0
+
+
+def _frame(setup, budget: float) -> Frame:
+    spend = SpendMeter(load_prices(), run_cap_usd=budget,
+                       monthly_cap_usd=setup.budget.monthly_cap_usd,
+                       ledger=results_dir() / "spend-ledger.csv")
+    return Frame(setup, spend)
+
+
+def _estimate(frame: Frame, n: int) -> float:
+    b = frame.setup.budget
+    per = cost_of(frame.spend.price(frame.model_id),
+                  Usage(b.est_input_tokens_per_question, b.est_output_tokens_per_question))
+    return per * n
+
+
+def _gate(frame: Frame, n: int, budget: float) -> bool:
+    """HR-009: paid runs show an estimate and need a budget flag that covers it."""
+    est = _estimate(frame, n)
+    if est == 0:
+        return True
+    print(f"Estimated cost: ${est:.4f} for {n} question(s) on {frame.model_id} "
+          f"(my estimate from the setup's token guesses).")
+    if budget < est:
+        print(f"Not running. Pass --budget {est * 1.5:.2f} (or more) to allow it.")
+        return False
+    return True
+
+
+def cmd_ask(a) -> int:
+    setup = load_setup(a.setup)
+    frame = _frame(setup, a.budget)
+    if not _gate(frame, 1, a.budget):
+        return 2
+    info = frame.ensure_index()
+    answer, trace = frame.ask(a.question)
+    print("\n" + textwrap.fill(answer.text, 100, replace_whitespace=False) + "\n")
+    for c in answer.citations:
+        print(f"  [{c.n}] {c.source_file}  ({c.locator})")
+    if answer.dropped_citations:
+        print(f"  (removed {len(answer.dropped_citations)} citation(s) to passages it never fetched)")
+    print(f"\n  ${answer.cost_usd:.4f}, {answer.seconds:.2f} s, {answer.steps} step(s), setup {setup.name}")
+    rating = None
+    if not a.no_rate and sys.stdin.isatty():
+        r = input("  Was this a good answer? [u]p / [d]own / Enter to skip: ").strip().lower()
+        rating = {"u": "up", "up": "up", "y": "up", "d": "down", "down": "down", "n": "down"}.get(r)
+    elif a.rate:
+        rating = a.rate
+    stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    tpath = results_dir() / "real-use-traces" / f"{stamp}.json"
+    trace.save(tpath)
+    row = {"at": dt.datetime.now().isoformat(timespec="seconds"), "setup": setup.name,
+           "fingerprint": info.fingerprint, "slots": setup.slot_lines(), "question": a.question,
+           "answer": answer.text, "citations": [c.__dict__ for c in answer.citations],
+           "dropped_citations": answer.dropped_citations, "usage": answer.usage.__dict__,
+           "cost_usd": round(answer.cost_usd, 6), "seconds": round(answer.seconds, 4),
+           "steps": answer.steps, "model_id": answer.model_id, "rating": rating,
+           "trace": str(tpath.relative_to(results_dir()))}
+    results_dir().mkdir(parents=True, exist_ok=True)
+    with (results_dir() / "real-use.jsonl").open("a") as f:
+        f.write(json.dumps(row) + "\n")
+    return 0
+
+
+def cmd_exam(a) -> int:
+    setup = load_setup(a.setup)
+    facts = pick(load_facts(), a.split, a.only.split(",") if a.only else None)
+    frame = _frame(setup, a.budget)
+    if not _gate(frame, len(facts), a.budget):
+        return 2
+    run_dir = res.find_run(results_dir(), a.resume) if a.resume else new_run_dir(results_dir(), setup.name)
+    write_meta(run_dir, frame, a.split, a.budget)
+    print(f"Exam: {len(facts)} questions, setup {setup.name}, run {run_dir.name}")
+    try:
+        run_exam(frame, facts, run_dir)
+    except BudgetExceeded as e:
+        print(f"Stopped: {e}. Finished answers are saved; continue with --resume {run_dir.name}")
+        return 3
+    book = _book()
+    res.rebuild_leaderboard(results_dir(), book)
+    print("\n" + res.scorecard_text(res.score_run(run_dir, book)))
+    return 0
+
+
+def _pending(book: GradeBook, run_ref: str | None):
+    runs = [res.find_run(results_dir(), run_ref)] if run_ref else res.run_dirs(results_dir())
+    facts = {f.id: f for f in load_facts()}
+    seen = set()
+    for d in runs:
+        for row in res.load_rows(d):
+            v, _ = res.verdict(row, book)
+            key = (row["fact_id"], row["answer_sha"])
+            if v == "pending" and key not in seen:
+                seen.add(key)
+                yield d, row, facts[row["fact_id"]]
+
+
+def cmd_grade(a) -> int:
+    book = _book()
+    if a.mark:
+        if not (a.fact and a.run):
+            print("--mark needs --fact and --run")
+            return 2
+        d = res.find_run(results_dir(), a.run)
+        rows = [r for r in res.load_rows(d) if r["fact_id"] == a.fact.upper()]
+        if not rows:
+            print(f"{a.fact} is not in run {d.name}")
+            return 2
+        book.mark(rows[0]["fact_id"], rows[0]["answer_sha"], a.mark, a.note or "", d.name)
+        res.rebuild_leaderboard(results_dir(), book)
+        print(f"Marked {rows[0]['fact_id']} in {d.name} as {a.mark}.")
+        return 0
+    items = list(_pending(book, a.run))
+    if not items:
+        print("Nothing waiting for your mark.")
+        return 0
+    if a.list or not sys.stdin.isatty():
+        print(f"{len(items)} answer(s) waiting for your mark:")
+        for d, row, fact in items:
+            print(f"  {row['fact_id']:<5} {d.name}  {fact.question}")
+        print("Run `harness grade` in a terminal to mark them, or "
+              "`harness grade --run RUN --fact GF01 --mark right --note \"...\"`.")
+        return 0
+    for i, (d, row, fact) in enumerate(items, 1):
+        print("=" * 100)
+        print(f"[{i}/{len(items)}] {fact.id} ({d.name})\nQ: {fact.question}\n")
+        print("Answer key:\n" + textwrap.indent(textwrap.fill(fact.answer, 96), "  "))
+        print("\nAgent's answer:\n" + textwrap.indent(textwrap.fill(row["answer"], 96, replace_whitespace=False), "  "))
+        for c in row["citations"]:
+            print(f"    [{c['n']}] {c['source_file']} ({c['locator']})")
+        if "code" in row["grade"]:
+            print(f"\n  Code check passed (values found: {len(row['grade']['code']['found'])})")
+        r = input("\n[r]ight / [w]rong / [s]kip / [q]uit: ").strip().lower()
+        if r.startswith("q"):
+            break
+        if r[:1] in ("r", "w"):
+            note = input("Note (optional): ")
+            book.mark(row["fact_id"], row["answer_sha"], "right" if r[0] == "r" else "wrong", note, d.name)
+    res.rebuild_leaderboard(results_dir(), book)
+    print("Saved. Scorecards and the leaderboard are updated.")
+    return 0
+
+
+def cmd_compare(a) -> int:
+    print(res.compare_text(results_dir(), a.runs, _book()))
+    return 0
+
+
+def cmd_leaderboard(a) -> int:
+    rows = res.rebuild_leaderboard(results_dir(), _book())
+    for r in rows:
+        print(f"{r['run_id']:<40} right {r['right']}/{r['answered']}"
+              f"{' +' + str(r['pending']) + ' to mark' if r['pending'] else '':<14} "
+              f"sources {r['sources_ok_pct']}%  ${r['cost_per_question_usd']:.4f}/q  {r['median_s']} s")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="harness", description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("parts").set_defaults(fn=cmd_parts)
+    c = sub.add_parser("check"); c.add_argument("setup"); c.set_defaults(fn=cmd_check)
+    c = sub.add_parser("ask"); c.add_argument("setup"); c.add_argument("question")
+    c.add_argument("--budget", type=float, default=0.0)
+    c.add_argument("--no-rate", action="store_true")
+    c.add_argument("--rate", choices=["up", "down"], help=argparse.SUPPRESS)
+    c.set_defaults(fn=cmd_ask)
+    c = sub.add_parser("exam"); c.add_argument("setup")
+    c.add_argument("--split", choices=["all", "tuning", "heldout"], default="all")
+    c.add_argument("--only", help="comma list of fact ids, e.g. GF01,GF04")
+    c.add_argument("--budget", type=float, default=0.0, help="USD this run may spend")
+    c.add_argument("--resume", help="run id to continue")
+    c.set_defaults(fn=cmd_exam)
+    c = sub.add_parser("grade"); c.add_argument("--run"); c.add_argument("--list", action="store_true")
+    c.add_argument("--fact"); c.add_argument("--mark", choices=["right", "wrong"]); c.add_argument("--note")
+    c.set_defaults(fn=cmd_grade)
+    c = sub.add_parser("compare"); c.add_argument("runs", nargs="+"); c.set_defaults(fn=cmd_compare)
+    sub.add_parser("leaderboard").set_defaults(fn=cmd_leaderboard)
+    a = p.parse_args(argv)
+    try:
+        return a.fn(a)
+    except (SetupError, LookupError, UnknownPrice, BudgetExceeded) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2

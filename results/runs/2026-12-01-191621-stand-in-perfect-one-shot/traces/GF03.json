@@ -1,0 +1,63 @@
+{
+ "question": "Which CRM account is legacy BRIX customer 004417?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "one_shot"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.003,
+   "kind": "retrieve",
+   "slot": "retriever",
+   "hits": [
+    "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html#whole",
+    "data/raw/billing_ledger_mysql_2011-2017/ledger_dump_2017-03-31.sql#whole",
+    "data/raw/slack_export_2019-2026/users.json#whole",
+    "data/raw/crm_salesforce_export_2026-10/Account.csv#whole",
+    "data/raw/spreadsheets/BRIX_status_codes_2012.xls#whole",
+    "data/raw/marketing/qualtrics/Customer_NPS_2024-2026.csv#whole",
+    "data/raw/hris/Workday_Worker_Roster_asof_2024-12-31.csv#whole",
+    "data/raw/identity/okta_users_export_2026-10.csv#whole"
+   ]
+  },
+  {
+   "t": 0.0032,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0033,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html#whole",
+    "data/raw/crm_salesforce_export_2026-10/Account.csv#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

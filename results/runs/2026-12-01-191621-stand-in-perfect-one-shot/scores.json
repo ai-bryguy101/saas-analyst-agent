@@ -1,0 +1,287 @@
+{
+ "run_id": "2026-12-01-191621-stand-in-perfect-one-shot",
+ "setup": "stand-in-perfect-one-shot",
+ "started": "2026-12-01T19:16:21",
+ "code_version": "4ca9be6+dirty",
+ "fingerprint": "217672bfa6af",
+ "answered": 52,
+ "right": 20,
+ "pending": 9,
+ "tuning": {
+  "right": 17,
+  "pending": 4,
+  "n": 37
+ },
+ "heldout": {
+  "right": 3,
+  "pending": 5,
+  "n": 15
+ },
+ "sources_ok_pct": 55.8,
+ "cost_total_usd": 0.0,
+ "cost_per_question_usd": 0.0,
+ "median_s": 0.004,
+ "p95_s": 0.005,
+ "per_fact": {
+  "GF01": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF02": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF03": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF04": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF05": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF06": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF07": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF08": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF09": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF10": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF11": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF12": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF13": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF14": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF15": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF16": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF17": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF18": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF19": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF20": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF21": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF22": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF23": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF24": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF25": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF26": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF27": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF28": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF29": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF30": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF31": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF32": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF33": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF34": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF35": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF36": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF37": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF38": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF39": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF40": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF41": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF42": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF43": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF44": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF45": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF46": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF47": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  },
+  "GF48": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF49": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF50": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF51": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF52": {
+   "verdict": "wrong",
+   "why": "no citations",
+   "sources_ok": false
+  }
+ }
+}

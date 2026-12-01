@@ -1,0 +1,19 @@
+# The 15 held-out exam facts (ADR-0011). Fixed: never used for tuning, only
+# reported. Picked once by sorting fact ids by sha256("heldout-v1:<id>") and
+# taking the first 15, so the pick is repeatable and not hand-chosen.
+heldout:
+  - GF01
+  - GF02
+  - GF04
+  - GF06
+  - GF11
+  - GF14
+  - GF15
+  - GF20
+  - GF28
+  - GF34
+  - GF35
+  - GF36
+  - GF44
+  - GF46
+  - GF47

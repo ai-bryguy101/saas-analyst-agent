@@ -2,7 +2,8 @@
 
 **Feature branch**: `claude/project-thread-ofnqev`
 **Created**: 2026-12-01
-**Status**: Draft for Bryan's review. Two open choices in section 5.
+**Status**: O1 and O2 decided (Dec 1); frame built with stand-in parts.
+The run logger (user story 7) has three open choices in section 5.
 **Input**: Bryan, Dec 1: "I want to build out the AI Agent harness that is
 modular so we can swap out things like tokenization model, tools, databases,
 etc I want to make the frame of the Agent that we can plug different parts into
@@ -59,13 +60,25 @@ Before any real part exists, the frame runs end to end with stand-in parts.
 
 **Acceptance**
 1. An "empty" stand-in setup runs the full exam at $0 and scores near 0.
-2. A "perfect" stand-in setup that returns the answer key scores 52 of 52.
+2. A "perfect" stand-in setup that returns the answer key scores 52 of 52
+   once Bryan has marked its written answers (O2).
    Together they prove the scorecard can tell bad from perfect.
 
 ### User story 6: See what a framework would have done (P3)
 For each slot, a short note says how LangChain, LlamaIndex or LangGraph would
 do the same job and what that saves and costs. Where it is cheap, the
 framework's version is a plug-in that can be scored like any other part.
+
+### User story 7: Log every answered question to a database (P1)
+> Bryan, 2026-12-01: "I also want to add something to the agent harness. A logger so after every completed run a write is done to a database that contains the most important AI agent metrics for every question it answers with a setup ID every unique setup created/used needs an ID"
+
+**Acceptance**
+1. After every completed run (an exam run or a `harness ask`), one row per
+   answered question is written to the run-log database.
+2. Every row carries a setup ID. Every unique setup that is created or used
+   gets its own ID, and the same setup always gets the same ID.
+3. The database can be rebuilt from the run folders and the real-use log, so
+   the files stay the record and the database is the fast way to query it.
 
 ### Edge cases
 - A part that needs a different index (new chunker, tokenizer or embedder) must
@@ -104,16 +117,22 @@ The answering model's own tokenizer comes with the model and is not a slot.
   fingerprint has no index gets one built; a setup whose fingerprint matches
   reuses it.
 - **HR-004** The answering-model slot works with cloud models now and accepts
-  local models later without changes to the frame (open choice O1).
+  local models later without changes to the frame (O1: our own interface,
+  native Claude adapter plus OpenAI-compatible adapter).
 - **HR-005** These stay fixed in the frame, never swappable, so a comparison
   is fair and safety never depends on a swapped part: the citation checker,
   the SQL guard, the spend meter and caps, the trace logger and the exam
   grader.
 - **HR-006** Every run records the setup file, the code version, model IDs,
   prices used, every answer and every step, under `results/`.
-- **HR-007** The exam grader is the same for every setup (open choice O2).
+- **HR-007** The exam grader is the same for every setup (O2): code checks for
+  exact values, Bryan's own marks for written and "why" answers.
 - **HR-008** Each slot has a framework note in `docs/frameworks/`.
 - **HR-009** Paid runs show an estimated cost first and need a budget flag.
+- **HR-010** After every completed run, one row per answered question goes to
+  the run-log database, with the setup ID (user story 7).
+- **HR-011** Every unique setup gets an ID when first created or used; the
+  same setup always maps to the same ID.
 
 ## 4. Metrics
 
@@ -125,18 +144,37 @@ The answering model's own tokenizer comes with the model and is not a slot.
 | Speed | Seconds to first word and to the full answer (median and slowest 5%) |
 | Real-use rating | Thumbs-up share of logged real questions, per setup |
 
-## 5. Open choices [NEEDS CLARIFICATION]
+## 5. Choices
+
+### Decided
+> Bryan, 2026-12-01, on O1 and O2: "1. My pick: B. Same "local-ready" result, and the cloud setup keeps its cheaper cached calls. 2. Code checks plus a human grader"
+
+| ID | Choice | Decision |
+|---|---|---|
+| O1 | How the answering-model slot talks to models | (b) our own interface with two adapters: native Claude API (keeps prompt caching) and OpenAI-compatible (Ollama and others) |
+| O2 | Who grades answers on the exam | Code checks for exact values; Bryan marks written and "why" answers with `harness grade` (he changed my pick of a pinned Sonnet grader) |
+
+How O2 works in code: a fact with exact values is checked by code; a fact with
+none goes to Bryan; a "why" question with values needs both. An answer with no
+surviving citation is wrong whatever it says (constitution I). Values whose
+key marks them as the trap (naive, stale, draft, old, decoy) are optional.
+
+### Open: run logger [NEEDS CLARIFICATION]
 
 | ID | Choice | Options | My pick |
 |---|---|---|---|
-| O1 | How the answering-model slot talks to models | (a) OpenAI-compatible format for every model; (b) one interface of our own with two adapters: the native Claude API and the OpenAI-compatible format (Ollama and others) | (b): Claude's OpenAI-compatible layer drops prompt caching and is described by Anthropic as for testing, not production |
-| O2 | Who grades "why" answers on the exam | (a) Code checks only; (b) code checks for numbers, IDs and dates, plus one pinned Claude model with a rubric for written answers | (b) with Sonnet 5.5 pinned as grader, never the model being tested |
+| L1 | Where the run log lives | (a) a SQLite file, `results/agent_log.sqlite`; (b) a `harness_log` schema in the project Postgres; (c) SQLite now behind one writer interface, Postgres writer added in 001 phase 1 | (c): works today with no database server, and moves into Postgres when that exists without changing the rows |
+| L2 | How a setup ID is made | (a) hash of the parts and settings, e.g. `s-3f9a2c1b`; (b) counter plus name, e.g. `S003-baseline`; (c) the hash is the ID, plus a readable label (`S003`) given in order of first use | (c): same parts always get the same ID even if renamed, and you still get short labels to say out loud |
+| L3 | Which metrics go in each row | (a) lean: verdict, sources ok, cost, seconds, tokens; (b) full: lean plus steps, tool calls, citations kept and dropped, cache tokens, stop reason, model ID, index fingerprint, code version; (c) full plus the question, the answer text and the trace path | (c): one table answers "show me every wrong answer from setup S003" without opening files |
 
 ## 6. Success criteria
 
-- **HC-001** Empty stand-in setup: full exam at $0; perfect stand-in: 52 of 52.
+- **HC-001** Empty stand-in setup: full exam at $0; perfect stand-in: 52 of 52
+  once its written answers are marked. Met Dec 1 (tests in `backend/tests`).
 - **HC-002** Swapping any one slot is a one-line change in a setup file.
 - **HC-003** Setup #1 (the D1 to D9 picks) runs the exam end to end.
 - **HC-004** `harness compare` shows at least two setups side by side with all
   four metrics.
 - **HC-005** Every slot has its framework note.
+- **HC-006** After every exam run and every `ask`, the run-log database has one
+  row per answered question with its setup ID.

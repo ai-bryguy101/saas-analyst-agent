@@ -32,6 +32,24 @@ python -m generator.verify     # re-derives 31 golden answers and 2 patterns by 
 The same seed gives byte-identical files on every run. Options:
 `--seed N`, `--out DIR`, `--scale 0.25` (fewer customers), `--only crm billing`.
 
+## The agent harness
+
+The agent is built inside a swappable frame (spec `specs/002-agent-harness`,
+ADR-0012): 10 slots, each holding one part named in a YAML setup file, with
+fixed rails for citations, SQL, spend and grading. Today every slot holds
+free stand-in parts; real parts arrive with the `001-analyst-app` phases.
+
+```bash
+pip install pydantic PyYAML              # the harness needs only these two
+./harness parts                          # every slot and its parts
+./harness exam setups/stand-in-perfect.yaml
+./harness grade                          # mark written answers right or wrong
+./harness compare stand-in-perfect stand-in-perfect-one-shot stand-in-empty
+PYTHONPATH=backend python3 -m unittest discover -s backend/tests
+```
+
+Run folders, the leaderboard and grading marks live in `results/`.
+
 ## Status
 
 The data store and agent stack are not chosen yet. The raw data is

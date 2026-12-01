@@ -1,0 +1,65 @@
+{
+ "question": "What did St. Brigid's Health System pay Brindlecove in 2022, across all its accounts?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "one_shot"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0041,
+   "kind": "retrieve",
+   "slot": "retriever",
+   "hits": [
+    "data/raw/crm_salesforce_export_2026-10/Account.csv#whole",
+    "data/raw/jira_export_2026-10/DATA.json#whole",
+    "data/raw/product_usage_exports/usage_2022-12.csv#whole",
+    "data/raw/billing_meridian_2015-2019/factures_2017.csv#whole",
+    "data/raw/billing_meridian_2015-2019/factures_2018.csv#whole",
+    "data/raw/billing_meridian_2015-2019/factures_2019.csv#whole",
+    "data/raw/contracts_db/contract_terms_extract_2026-10-31.csv#whole",
+    "data/raw/phone_backups/sms_renata_esposito_2023-01.xml#whole"
+   ]
+  },
+  {
+   "t": 0.0044,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0044,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/crm_salesforce_export_2026-10/Account.csv#whole",
+    "data/raw/billing_meridian_2015-2019/factures_2017.csv#whole",
+    "data/raw/billing_meridian_2015-2019/factures_2018.csv#whole",
+    "data/raw/billing_meridian_2015-2019/factures_2019.csv#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

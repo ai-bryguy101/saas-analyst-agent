@@ -1,0 +1,86 @@
+{
+ "question": "Which customer made the most API calls in March 2026?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/datalake/usage_daily/year=2026/month=03/part-00000.snappy.parquet",
+   "passages": [
+    "data/raw/datalake/usage_daily/year=2026/month=03/part-00000.snappy.parquet#whole"
+   ]
+  },
+  {
+   "t": 0.0,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/product_events/tenants.csv",
+   "passages": [
+    "data/raw/product_events/tenants.csv#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0001,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/datalake/usage_daily/year=2026/month=03/part-00000.snappy.parquet#whole",
+    "data/raw/product_events/tenants.csv#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

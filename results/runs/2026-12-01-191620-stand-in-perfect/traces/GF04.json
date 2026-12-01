@@ -1,0 +1,110 @@
+{
+ "question": "Why does the Q4 2019 board deck ARR differ from finance's year-end ARR?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/board_and_finance/Board_Deck_Q4_2019_FINAL.pptx",
+   "passages": [
+    "data/raw/board_and_finance/Board_Deck_Q4_2019_FINAL.pptx#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/board_and_finance/FY2019_ARR_close_finance.xlsx",
+   "passages": [
+    "data/raw/board_and_finance/FY2019_ARR_close_finance.xlsx#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/crm_salesforce_export_2026-10/Opportunity.csv",
+   "passages": [
+    "data/raw/crm_salesforce_export_2026-10/Opportunity.csv#whole"
+   ]
+  },
+  {
+   "t": 0.0001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html",
+   "passages": [
+    "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html#whole"
+   ]
+  },
+  {
+   "t": 0.0002,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0002,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/board_and_finance/Board_Deck_Q4_2019_FINAL.pptx#whole",
+    "data/raw/board_and_finance/FY2019_ARR_close_finance.xlsx#whole",
+    "data/raw/crm_salesforce_export_2026-10/Opportunity.csv#whole",
+    "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

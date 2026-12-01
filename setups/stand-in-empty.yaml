@@ -1,0 +1,16 @@
+# Stand-in setup: every slot holds a free part, and the model answers
+# "I don't know." Proves the frame runs end to end at $0. Expect about 0 of 52.
+name: stand-in-empty
+description: Every slot a stand-in; the model knows nothing.
+corpus: {files: trails}
+parts:
+  llm: stand_in_empty
+  embedder: hashed_words
+  tokenizer: whitespace
+  chunker: whole_file
+  retriever: keyword
+  reranker: none
+  store: memory
+  tools: doc_tools
+  prompts: minimal_v1
+  loop: tool_loop

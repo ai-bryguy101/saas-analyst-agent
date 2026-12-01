@@ -1,0 +1,62 @@
+{
+ "question": "Why does the Q4 2019 board deck ARR differ from finance's year-end ARR?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "one_shot"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0034,
+   "kind": "retrieve",
+   "slot": "retriever",
+   "hits": [
+    "data/raw/crm_salesforce_export_2026-10/Task.csv#whole",
+    "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html#whole",
+    "data/raw/jira_export_2026-10/DATA.json#whole",
+    "data/raw/board_and_finance/Board_update_Q4_2024_people.md#whole",
+    "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml#whole",
+    "data/raw/teams_export_kestrel_2021-2023/Kestrel Analytics/Lantern Launch/messages.json#whole",
+    "data/raw/memos/Classic_EOL_memo_DRAFT_v2.rtf#whole",
+    "data/raw/meetings/2019-11-14_exec-staff.vtt#whole"
+   ]
+  },
+  {
+   "t": 0.0037,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0038,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}
