@@ -192,7 +192,7 @@ class ExamTests(Env):
 
 
 class RunLogTests(Env):
-    """US7 / HR-010 / HR-011: Bryan's run logger (L1 A, L2 C, L3 metrics plus satisfactory)."""
+    """US7 / HR-010 / HR-011: Bryan's run logger (L1 A, L2 C; L3 narrowed Dec 2 to right or not, cost, seconds)."""
 
     def base(self):
         import yaml
@@ -245,20 +245,20 @@ class RunLogTests(Env):
         con = self.db()
         rows = {r["fact_id"]: r for r in con.execute("SELECT * FROM answers")}
         self.assertEqual(set(rows), {"GF01", "GF12"})
-        self.assertEqual((rows["GF12"]["satisfactory"], rows["GF12"]["satisfactory_by"]), ("yes", "code check"))
-        self.assertEqual(rows["GF01"]["satisfactory"], "pending")
-        self.assertEqual(rows["GF01"]["sources_ok"], 1)
-        self.assertGreaterEqual(rows["GF01"]["tool_calls"], 1)
+        self.assertEqual(rows["GF12"]["satisfactory"], "yes")              # code check
+        self.assertEqual(rows["GF01"]["satisfactory"], "pending")          # waits for his mark
+        self.assertGreaterEqual(rows["GF01"]["seconds"], 0)
         cols = {c[1] for c in con.execute("PRAGMA table_info(answers)")}
-        self.assertFalse({"question", "answer", "trace"} & cols)           # L3: metrics, not text
+        self.assertEqual(cols, {"answer_id", "setup_id", "kind", "fact_id", "answered_at",
+                                "answer_sha", "satisfactory", "cost_usd", "seconds"})   # L3, Dec 2
         label = con.execute("SELECT label FROM setups WHERE setup_id = ?",
                             (rows["GF01"]["setup_id"],)).fetchone()[0]
         self.assertEqual(label, "S001")
         con.close()
         self.cli("grade", "--run", "stand-in-perfect", "--fact", "GF01", "--mark", "wrong")
         con = self.db()
-        r = con.execute("SELECT satisfactory, satisfactory_by FROM answers WHERE fact_id='GF01'").fetchone()
-        self.assertEqual(tuple(r), ("no", "your mark"))
+        r = con.execute("SELECT satisfactory FROM answers WHERE fact_id='GF01'").fetchone()
+        self.assertEqual(r[0], "no")
         con.close()
         # resume rewrites the run's rows instead of adding copies
         self.cli("exam", str(ROOT / "setups/stand-in-perfect.yaml"), "--only", "GF01,GF12",
@@ -274,7 +274,7 @@ class RunLogTests(Env):
                  "What unit are billing v3 invoice amounts in?", "--rate", "down")
         con = self.db()
         a = con.execute("SELECT * FROM answers WHERE kind='ask'").fetchone()
-        self.assertEqual((a["satisfactory"], a["satisfactory_by"]), ("no", "your thumb"))
+        self.assertEqual(a["satisfactory"], "no")                           # his thumb
         before = {r["setup_id"]: r["label"] for r in con.execute("SELECT * FROM setups")}
         con.close()
         from harness import runlog
@@ -282,10 +282,7 @@ class RunLogTests(Env):
         con = runlog.connect(results_dir())          # the writer turns foreign keys on
         with self.assertRaises(sqlite3.IntegrityError):
             con.execute("INSERT INTO answers (answer_id, setup_id, kind, answered_at, satisfactory,"
-                        " satisfactory_by, citations_kept, citations_dropped, steps, tool_calls,"
-                        " input_tokens, output_tokens, cache_read_tokens, cache_write_tokens,"
-                        " cost_usd, seconds, stop_reason, model_id, index_fingerprint, code_version)"
-                        " VALUES ('x', 's-00000000', 'ask', 'now', 'yes', 'x', 0,0,0,0,0,0,0,0,0,0,'','','','')")
+                        " cost_usd, seconds) VALUES ('x', 's-00000000', 'ask', 'now', 'yes', 0, 0)")
         con.close()
         code, out = self.cli("log", "rebuild")
         self.assertEqual(code, 0, out)

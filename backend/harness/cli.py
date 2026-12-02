@@ -172,7 +172,7 @@ def cmd_grade(a) -> int:
             print(f"{a.fact} is not in run {d.name}")
             return 2
         book.mark(rows[0]["fact_id"], rows[0]["answer_sha"], a.mark, a.note or "", d.name)
-        runlog.apply_mark(results_dir(), rows[0]["fact_id"], rows[0]["answer_sha"], a.mark)
+        runlog.apply_mark(results_dir(), rows[0]["fact_id"], rows[0]["answer_sha"], book)
         res.rebuild_leaderboard(results_dir(), book)
         print(f"Marked {rows[0]['fact_id']} in {d.name} as {a.mark}.")
         return 0
@@ -203,7 +203,7 @@ def cmd_grade(a) -> int:
             note = input("Note (optional): ")
             m = "right" if r[0] == "r" else "wrong"
             book.mark(row["fact_id"], row["answer_sha"], m, note, d.name)
-            runlog.apply_mark(results_dir(), row["fact_id"], row["answer_sha"], m)
+            runlog.apply_mark(results_dir(), row["fact_id"], row["answer_sha"], book)
     res.rebuild_leaderboard(results_dir(), book)
     print("Saved. Scorecards and the leaderboard are updated.")
     return 0

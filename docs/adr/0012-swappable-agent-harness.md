@@ -80,6 +80,15 @@ with the setup's ID.
   source of truth, so labels never move), mirrored in the `setups` table and
   `results/setup-key.csv`. A hash that would point at two setups stops the
   write.
-- **L3: the metrics plus satisfactory.** Bryan dropped the question text,
-  answer text and trace path from my pick. Each row holds the full metric list
-  and `satisfactory` (yes, no or pending) with what decided it.
+- **L3: right or not, cost and seconds.** On Dec 1 Bryan dropped the
+  question text, answer text and trace path from my pick. On Dec 2 he
+  narrowed it further:
+
+  > Bryan, 2026-12-02, on L3: "Make it leaner", then "actually I just want to keep if I say the answer is right and how much it cost in speed and spend"
+
+  A row is `satisfactory` (yes, no or pending, from the code check, his mark
+  or his thumb), `cost_usd` and `seconds`, plus the keys a row needs
+  (answer ID, setup ID, kind, question ID, time, and a hash of the answer's
+  words so his marks find the row). Trade-off: the log answers "which setup is
+  right most often, cheapest and fastest" in one query; deeper questions
+  (tokens, steps, sources) go to the run folders.

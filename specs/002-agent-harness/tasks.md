@@ -32,10 +32,10 @@ Input: [plan.md](plan.md), [spec.md](spec.md). `[P]` = can run in parallel.
 - [ ] H020 Answering-model adapters (O1: b): native Claude adapter with prompt caching, OpenAI-compatible adapter for Ollama; price rows with source and date. Lands with 001 phase 3
 - [x] H021 Written-answer grading by Bryan (O2): `harness grade` queue, marks reused for identical answers, scores and leaderboard recomputed from marks
 
-## Phase H4: Run logger (L1 a, L2 c, L3 decided Dec 1)
+## Phase H4: Run logger (L1 a, L2 c decided Dec 1; L3 narrowed Dec 2)
 - [x] H025 [US7] Setup IDs (L2 c): hash plus `S001` label, assigned on first `check`, `ask` or `exam`; key in `results/setups/`, the `setups` table and `results/setup-key.csv`
 - [x] H026 [US7] Run-log writer (L1 a): `results/agent_log.sqlite`, written after every exam run and every `ask`
-- [x] H027 [US7] Row contents (L3): metrics plus satisfactory, for exam answers and real-use asks; Bryan's later marks update the row
+- [x] H027 [US7] Row contents (L3, Dec 2): satisfactory, cost and seconds plus row keys, for exam answers and real-use asks; Bryan's later marks update the row
 - [x] H028 [US7] `harness log rebuild` refills the database from run folders and the real-use log, labels unchanged
 - [x] H029 [US7] Tests: one row per answered question; same setup, same ID; key clash caught; marks update rows
 

@@ -81,7 +81,8 @@ framework's version is a plug-in that can be scored like any other part.
    the files stay the record and the database is the fast way to query it.
 4. There is always a key from each setup ID back to the exact parts and
    settings it stands for (Bryan, L2).
-5. Each row says whether the answer was satisfactory (Bryan, L3).
+5. Each row says whether the answer was right (satisfactory) and what it cost
+   in money and seconds; nothing more (Bryan, L3, narrowed Dec 2).
 
 ### Edge cases
 - A part that needs a different index (new chunker, tokenizer or embedder) must
@@ -169,7 +170,7 @@ key marks them as the trap (naive, stale, draft, old, decoy) are optional.
 |---|---|---|
 | L1 | Where the run log lives | (a) one SQLite file, `results/agent_log.sqlite` (he chose this over my pick of a writer that later also targets Postgres) |
 | L2 | How a setup ID is made | (c) the hash is the ID (`s-49e26672`), plus a label (`S001`) in order of first use, and always a key from each hash to its setup |
-| L3 | What each row holds | The metrics plus whether the answer was satisfactory; no question text, answer text or trace path (he changed my pick of c) |
+| L3 | What each row holds | Dec 2: only whether the answer was right (satisfactory), cost and seconds, plus the keys a row needs (narrowed from "the metrics plus satisfactory" on Dec 1; my pick was c) |
 
 How L1 to L3 work in code (`backend/harness/runlog.py`):
 - **ID.** sha256 of every part with its settings filled in from defaults, plus
@@ -181,14 +182,17 @@ How L1 to L3 work in code (`backend/harness/runlog.py`):
   rebuild. The database's `setups` table mirrors it, `results/setup-key.csv`
   shows it on GitHub, and `harness setups` prints it. Every answer row must
   name a setup in the key (foreign key).
-- **Satisfactory.** `yes`, `no` or `pending`, with what decided it: the code
-  check, Bryan's mark, no citations (always `no`), or his thumb on an `ask`.
-  A mark he adds later updates the row.
-- **Metrics.** I read "the metrics" as the full list (option b): sources ok,
-  citations kept and dropped, steps, tool calls, input, output and cached
-  tokens, cost, seconds, stop reason, model, index fingerprint, code version.
-  Exam rows also keep the question's ID (GF01) and a hash of the answer's
-  words, which is how his marks find the row; neither is the text.
+- **Satisfactory.** `yes`, `no` or `pending`, from the same verdict as the
+  scorecard: the code check, Bryan's mark, or his thumb on an `ask`. An
+  answer with no surviving citation is always `no`. A mark he adds later
+  updates the row.
+- **Row.** Bryan, 2026-12-02, on L3: "Make it leaner", then "actually I just
+  want to keep if I say the answer is right and how much it cost in speed and
+  spend". Each row is `satisfactory`, `cost_usd` and `seconds`, plus the keys that
+  make it work: `answer_id`, `setup_id`, `kind` (exam or ask), `fact_id`
+  (GF01 on exam rows), `answered_at`, and `answer_sha`, a hash of the
+  answer's words that lets a later mark find its row. Everything else (tokens,
+  steps, sources, model, code version) stays in the run folders.
 
 ## 6. Success criteria
 

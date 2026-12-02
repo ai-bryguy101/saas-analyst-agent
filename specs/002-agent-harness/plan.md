@@ -23,7 +23,7 @@ check, SQL guard, spend meter, trace, grader) sit outside the slots.
 | Index cache | One index per fingerprint of tokenizer + chunker + embedder + store settings |
 | Model access | O1 (Bryan, Dec 1): our own interface, native Claude adapter plus OpenAI-compatible adapter |
 | Grader | O2 (Bryan, Dec 1): code checks for exact values; Bryan marks written answers with `harness grade`; marks stored in `results/grades.jsonl` |
-| Run log | User story 7: one SQLite file (L1 a), hash ID plus label with a key (L2 c), metrics plus satisfactory (L3) |
+| Run log | User story 7: one SQLite file (L1 a), hash ID plus label with a key (L2 c), right or not, cost and seconds (L3, Dec 2) |
 | Cost | Price table per model in the repo, copied into every run record |
 
 ## How a question flows

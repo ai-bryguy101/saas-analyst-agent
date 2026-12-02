@@ -7,7 +7,9 @@ Bryan's choices (Dec 1):
         (S001) in order of first use, and there is always a key from each
         hash back to its setup
   L3    each row holds the metrics and whether the answer was satisfactory;
-        no question text, answer text or trace path
+        Dec 2 he narrowed it: "I just want to keep if I say the answer is
+        right and how much it cost in speed and spend". So a row is: right
+        or not (satisfactory), cost_usd, seconds, plus the keys a row needs
 
 The key has two copies that always agree: a file per setup in
 results/setups/<setup_id>.yaml (the source of truth, so a label never moves)
@@ -41,53 +43,32 @@ CREATE TABLE IF NOT EXISTS setups (
   setup_json        TEXT NOT NULL               -- exactly what the hash was made from
 );
 CREATE TABLE IF NOT EXISTS answers (
-  answer_id          TEXT PRIMARY KEY,          -- <run_id>/<fact_id> or ask/<time>
-  setup_id           TEXT NOT NULL REFERENCES setups(setup_id),
-  kind               TEXT NOT NULL CHECK (kind IN ('exam', 'ask')),
-  run_id             TEXT,
-  fact_id            TEXT,                      -- exam question id (GF01 ...); null for ask
-  split              TEXT,                      -- tuning | heldout; null for ask
-  answer_sha         TEXT,                      -- links Bryan's marks; not the answer text
-  answered_at        TEXT NOT NULL,
-  satisfactory       TEXT NOT NULL CHECK (satisfactory IN ('yes', 'no', 'pending')),
-  satisfactory_by    TEXT NOT NULL,             -- code check | your mark | no citations | your thumb | waiting for your mark | not rated
-  sources_ok         INTEGER,                   -- cites a file in the fact's trail; null for ask
-  citations_kept     INTEGER NOT NULL,
-  citations_dropped  INTEGER NOT NULL,
-  steps              INTEGER NOT NULL,
-  tool_calls         INTEGER NOT NULL,
-  input_tokens       INTEGER NOT NULL,
-  output_tokens      INTEGER NOT NULL,
-  cache_read_tokens  INTEGER NOT NULL,
-  cache_write_tokens INTEGER NOT NULL,
-  cost_usd           REAL NOT NULL,
-  seconds            REAL NOT NULL,
-  stop_reason        TEXT NOT NULL,
-  model_id           TEXT NOT NULL,
-  index_fingerprint  TEXT NOT NULL,
-  code_version       TEXT NOT NULL
+  answer_id    TEXT PRIMARY KEY,                -- <run_id>/<fact_id> or ask/<time>
+  setup_id     TEXT NOT NULL REFERENCES setups(setup_id),
+  kind         TEXT NOT NULL CHECK (kind IN ('exam', 'ask')),
+  fact_id      TEXT,                            -- exam question id (GF01 ...); null for ask
+  answered_at  TEXT NOT NULL,
+  answer_sha   TEXT,                            -- lets a later mark find this row; not the answer text
+  satisfactory TEXT NOT NULL CHECK (satisfactory IN ('yes', 'no', 'pending')),
+  cost_usd     REAL NOT NULL,
+  seconds      REAL NOT NULL
 );
 CREATE INDEX IF NOT EXISTS answers_by_setup ON answers(setup_id);
 CREATE VIEW IF NOT EXISTS setup_summary AS
   SELECT s.label, s.setup_id, s.name, a.kind,
-         count(*)                                      AS answers,
-         sum(a.satisfactory = 'yes')                   AS satisfactory_yes,
-         sum(a.satisfactory = 'no')                    AS satisfactory_no,
-         sum(a.satisfactory = 'pending')               AS pending,
-         round(100.0 * avg(a.sources_ok), 1)           AS sources_ok_pct,
-         round(avg(a.cost_usd), 6)                     AS avg_cost_usd,
-         round(avg(a.seconds), 3)                      AS avg_seconds,
-         round(avg(a.steps), 2)                        AS avg_steps
+         count(*)                            AS answers,
+         sum(a.satisfactory = 'yes')         AS satisfactory_yes,
+         sum(a.satisfactory = 'no')          AS satisfactory_no,
+         sum(a.satisfactory = 'pending')     AS pending,
+         round(avg(a.cost_usd), 6)           AS avg_cost_usd,
+         round(sum(a.cost_usd), 6)           AS total_cost_usd,
+         round(avg(a.seconds), 3)            AS avg_seconds
   FROM answers a JOIN setups s USING (setup_id)
   GROUP BY s.setup_id, a.kind ORDER BY s.label, a.kind;
 """
 
-ANSWER_COLS = ["answer_id", "setup_id", "kind", "run_id", "fact_id", "split", "answer_sha",
-               "answered_at", "satisfactory", "satisfactory_by", "sources_ok",
-               "citations_kept", "citations_dropped", "steps", "tool_calls",
-               "input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens",
-               "cost_usd", "seconds", "stop_reason", "model_id", "index_fingerprint",
-               "code_version"]
+ANSWER_COLS = ["answer_id", "setup_id", "kind", "fact_id", "answered_at", "answer_sha",
+               "satisfactory", "cost_usd", "seconds"]
 KEY_COLS = ["label", "setup_id", "name", "first_used", "last_used", "index_fingerprint", *SLOTS]
 
 
@@ -196,28 +177,10 @@ def label_of(results: Path, setup_id: str) -> str:
 
 # ---- answer rows --------------------------------------------------------------
 
-def _usage_cols(u: dict) -> dict:
-    return {"input_tokens": u.get("input_tokens", 0), "output_tokens": u.get("output_tokens", 0),
-            "cache_read_tokens": u.get("cache_read_tokens", 0),
-            "cache_write_tokens": u.get("cache_write_tokens", 0)}
-
-
-def _exam_satisfactory(row: dict, book: GradeBook) -> tuple[str, str]:
+def _exam_satisfactory(row: dict, book: GradeBook) -> str:
+    """Same verdict as the scorecard: the code check, or Bryan's mark."""
     from harness.results import verdict
-    v, why = verdict(row, book)
-    by = ("no citations" if why == "no citations" else
-          "your mark" if why.startswith("your mark") else
-          "waiting for your mark" if v == "pending" else "code check")
-    return {"right": "yes", "wrong": "no", "pending": "pending"}[v], by
-
-
-def _tool_calls(row: dict, run_dir: Path) -> int:
-    if "tool_calls" in row:
-        return row["tool_calls"]
-    t = run_dir / "traces" / f"{row['fact_id']}.json"     # runs from before the count was kept
-    if t.exists():
-        return sum(1 for s in json.loads(t.read_text())["steps"] if s["kind"] == "tool")
-    return 0
+    return {"right": "yes", "wrong": "no", "pending": "pending"}[verdict(row, book)[0]]
 
 
 def setup_for_run(run_dir: Path) -> Setup:
@@ -228,40 +191,19 @@ def exam_rows(run_dir: Path, book: GradeBook, setup_id: str) -> list[dict]:
     from harness.results import load_rows
     meta = json.loads((run_dir / "meta.json").read_text())
     when = meta.get("finished") or meta.get("started") or _now()
-    out = []
-    for r in load_rows(run_dir):
-        sat, by = _exam_satisfactory(r, book)
-        out.append({
-            "answer_id": f"{run_dir.name}/{r['fact_id']}", "setup_id": setup_id, "kind": "exam",
-            "run_id": run_dir.name, "fact_id": r["fact_id"], "split": r["split"],
-            "answer_sha": r["answer_sha"], "answered_at": r.get("at", when),
-            "satisfactory": sat, "satisfactory_by": by,
-            "sources_ok": int(bool(r["grade"]["sources_ok"])),
-            "citations_kept": len(r["citations"]), "citations_dropped": len(r["dropped_citations"]),
-            "steps": r["steps"], "tool_calls": _tool_calls(r, run_dir), **_usage_cols(r["usage"]),
-            "cost_usd": r["cost_usd"], "seconds": r["seconds"], "stop_reason": r["stop_reason"],
-            "model_id": r["model_id"] or "none",
-            "index_fingerprint": meta.get("index", {}).get("fingerprint", meta.get("fingerprint", "")),
-            "code_version": meta.get("code_version", "unknown"),
-        })
-    return out
+    return [{"answer_id": f"{run_dir.name}/{r['fact_id']}", "setup_id": setup_id, "kind": "exam",
+             "fact_id": r["fact_id"], "answered_at": r.get("at", when),
+             "answer_sha": r["answer_sha"], "satisfactory": _exam_satisfactory(r, book),
+             "cost_usd": r["cost_usd"], "seconds": r["seconds"]}
+            for r in load_rows(run_dir)]
 
 
 def ask_row(r: dict) -> dict:
-    """From one results/real-use.jsonl line."""
-    rating = r.get("rating")
-    return {
-        "answer_id": r["answer_id"], "setup_id": r["setup_id"], "kind": "ask", "run_id": None,
-        "fact_id": None, "split": None, "answer_sha": None, "answered_at": r["at"],
-        "satisfactory": {"up": "yes", "down": "no"}.get(rating, "pending"),
-        "satisfactory_by": "your thumb" if rating in ("up", "down") else "not rated",
-        "sources_ok": None, "citations_kept": len(r["citations"]),
-        "citations_dropped": len(r["dropped_citations"]), "steps": r["steps"],
-        "tool_calls": r.get("tool_calls", 0), **_usage_cols(r["usage"]),
-        "cost_usd": r["cost_usd"], "seconds": r["seconds"], "stop_reason": r.get("stop_reason", ""),
-        "model_id": r["model_id"] or "none", "index_fingerprint": r["fingerprint"],
-        "code_version": r.get("code_version", "unknown"),
-    }
+    """From one results/real-use.jsonl line: his thumb decides."""
+    return {"answer_id": r["answer_id"], "setup_id": r["setup_id"], "kind": "ask",
+            "fact_id": None, "answered_at": r["at"], "answer_sha": None,
+            "satisfactory": {"up": "yes", "down": "no"}.get(r.get("rating"), "pending"),
+            "cost_usd": r["cost_usd"], "seconds": r["seconds"]}
 
 
 def _write(results: Path, rows: list[dict]) -> int:
@@ -292,18 +234,24 @@ def log_ask(results: Path, real_use_row: dict) -> int:
     return _write(results, [ask_row(real_use_row)])
 
 
-def apply_mark(results: Path, fact_id: str, sha: str, mark: str) -> int:
-    """A mark Bryan adds later updates every row with those exact words,
-    unless code already settled the row (no citations, or a failed value)."""
+def apply_mark(results: Path, fact_id: str, sha: str, book: GradeBook) -> int:
+    """A mark Bryan adds later updates every logged row with those exact
+    words. The run's rows are recomputed with the scorecard's own verdict, so
+    a row code already settled (no citations, a missing value) stays as it is."""
+    from harness.results import run_dirs
     if not db_path(results).exists():
         return 0
     with connect(results) as con:
-        cur = con.execute(
-            "UPDATE answers SET satisfactory = ?, satisfactory_by = 'your mark' "
-            "WHERE kind = 'exam' AND fact_id = ? AND answer_sha = ? "
-            "AND satisfactory_by IN ('waiting for your mark', 'your mark')",
-            ("yes" if mark == "right" else "no", fact_id, sha))
-        return cur.rowcount
+        ids = [r[0] for r in con.execute(
+            "SELECT answer_id FROM answers WHERE kind = 'exam' AND fact_id = ? AND answer_sha = ?",
+            (fact_id, sha))]
+    runs = {i.rsplit("/", 1)[0] for i in ids}
+    n = 0
+    for d in run_dirs(results):
+        if d.name in runs:
+            log_exam_run(results, d, book)
+            n += 1
+    return n
 
 
 def rebuild(results: Path, book: GradeBook) -> dict:
@@ -342,10 +290,10 @@ def summary_text(results: Path) -> str:
         n = con.execute("SELECT count(*) FROM answers").fetchone()[0]
     out = [f"Run log: {n} answer rows in {db_path(results).name}",
            f"  {'label':<6}{'setup id':<12}{'name':<28}{'kind':<6}{'rows':>5}"
-           f"{'yes':>5}{'no':>5}{'pend':>6}{'sources':>9}{'cost/q':>10}{'avg s':>8}"]
-    for label, sid, name, kind, ans, y, no, pend, src, cost, secs, _ in rows:
+           f"{'yes':>5}{'no':>5}{'pend':>6}{'cost/q':>10}{'total $':>10}{'avg s':>8}"]
+    for label, sid, name, kind, ans, y, no, pend, cost, total, secs in rows:
         out.append(f"  {label:<6}{sid:<12}{name[:27]:<28}{kind:<6}{ans:>5}{y:>5}{no:>5}{pend:>6}"
-                   f"{(str(src) + '%') if src is not None else '-':>9}{'$%.4f' % cost:>10}{secs:>8}")
+                   f"{'$%.4f' % cost:>10}{'$%.4f' % total:>10}{secs:>8}")
     return "\n".join(out)
 
 
