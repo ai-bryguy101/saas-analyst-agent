@@ -1,0 +1,17 @@
+# Stand-in setup with the SQL tools (US8): the model reads the answer key.
+# Ask it an SQL exam question and it runs the gold SQL with run_sql, so you
+# can see the "SQL used" block printed under the answer. Needs HARNESS_PG_DSN.
+name: stand-in-perfect-sql
+description: Perfect stand-in with describe_schema and run_sql; shows the SQL beside the answer.
+corpus: {files: trails}
+parts:
+  llm: stand_in_perfect
+  embedder: hashed_words
+  tokenizer: whitespace
+  chunker: whole_file
+  retriever: keyword
+  reranker: none
+  store: memory
+  tools: doc_sql_tools
+  prompts: minimal_v1
+  loop: tool_loop

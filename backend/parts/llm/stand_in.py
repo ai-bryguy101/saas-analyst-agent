@@ -27,11 +27,22 @@ def _render(values, key="") -> list[str]:
     return [f"{key}: {values}" if key else str(values)]
 
 
+def _plan_for(sql: str) -> str:
+    """The stand-in's plan (ADR-0017 format), made from the gold SQL."""
+    from harness.rails.sql_guard import _strip, referenced_tables
+    body = _strip(sql)
+    ctes = set(re.findall(r"(?:with|,)\s*([a-z_]\w*)\s+as\s*\(", body, re.I))
+    tables = sorted(referenced_tables(body) - {c.lower() for c in ctes})
+    return (f"PLAN:\nTables: {', '.join(tables)}\nJoin: as written in the SQL\n"
+            "One row: the answer shape the question asks for\nFilters: as the question says")
+
+
 @register("llm", "stand_in_perfect")
 class PerfectModel(Part):
     """Reads the answer key. Opens each trail file, then answers with the key
     and cites what it opened. Should score 52 of 52 once written answers are
-    marked; anything less means the frame or the scorecard is broken."""
+    marked, and 20 of 20 on the SQL exam (it answers with the gold SQL);
+    anything less means the frame or the scorecard is broken."""
     model_id = "stand-in-perfect"
 
     def __init__(self, settings=None):
@@ -41,7 +52,27 @@ class PerfectModel(Part):
         self.trails = {q: sorted({p for line in f.trail for p in resolve_trail(line, root)})
                        for q, f in self.facts.items()}
 
+    def _gold_sql(self, question: str) -> str | None:
+        if not hasattr(self, "_sql"):
+            from harness.sqlexam.questions import load_questions
+            self._sql = {q.question: q.gold_sql for q in load_questions(repo_root())}
+        return self._sql.get(question.strip())
+
     def complete(self, system, messages: list[Message], tools: list[ToolSpec], max_tokens) -> ModelReply:
+        first = messages[0].text
+        if "\n\nQuestion: " in first:             # SQL exam (US8): answer with the gold SQL
+            gold = self._gold_sql(first.rsplit("\n\nQuestion: ", 1)[1])
+            if gold is not None:
+                return ModelReply(f"{_plan_for(gold)}\n\n```sql\n{gold}\n```", [], Usage(),
+                                  "end", self.model_id)
+        gold = self._gold_sql(first)
+        if gold is not None and any(t.name == "run_sql" for t in tools):
+            seen = [m for m in messages if m.role == "tool"]
+            if not seen:                            # asked an SQL exam question with run_sql: use it
+                return ModelReply("", [ToolCall("q1", "run_sql", {"plan": _plan_for(gold), "sql": gold})], Usage(),
+                                  "tool_use", self.model_id)
+            return ModelReply("The query returned:\n" + seen[-1].tool_results[0].content, [],
+                              Usage(), "end", self.model_id)
         question = messages[0].text.split("\n\nPassages:")[0].strip()
         fact = self.facts.get(question)
         if fact is None:

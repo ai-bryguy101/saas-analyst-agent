@@ -56,7 +56,10 @@ class Frame:
                       for slot, c in setup.parts.items()}
         self.spend = spend or SpendMeter(load_prices(), run_cap_usd=0.0,
                                          monthly_cap_usd=setup.budget.monthly_cap_usd)
-        self.sql_guard = SqlGuard()
+        # Until step 1 (parsing) builds the analytics tables, the only tables
+        # are the SQL exam's (schema sqlexam), so run_sql may read those.
+        from harness.sqlexam.tables import TABLES
+        self.sql_guard = SqlGuard(allowed_tables=set(TABLES))
         self.index: IndexInfo | None = None
 
     @property
@@ -101,7 +104,9 @@ class Frame:
         p = self.parts
         tool_ctx = ToolContext(store=p["store"], embedder=p["embedder"], retriever=p["retriever"],
                                reranker=p["reranker"], sql_guard=self.sql_guard, trace=trace,
-                               search_k=self.setup.run.search_k)
+                               search_k=self.setup.run.search_k,
+                               sql_profiler=self.setup.sql.profiler,
+                               sql_profile_tables=self.setup.sql.profile_tables)
         ctx = LoopContext(model=p["llm"], tools=p["tools"], prompts=p["prompts"],
                           tool_ctx=tool_ctx, spend=self.spend, trace=trace,
                           max_steps=self.setup.run.max_steps, max_tokens=self.setup.run.max_tokens)
@@ -119,7 +124,8 @@ class Frame:
                         dropped_citations=dropped, usage=result.usage, cost_usd=cost,
                         seconds=seconds, model_id=result.model_id, steps=result.steps,
                         stop_reason=result.stop_reason,
-                        tool_calls=sum(1 for st in trace.steps if st["kind"] == "tool"))
+                        tool_calls=sum(1 for st in trace.steps if st["kind"] == "tool"),
+                        queries=list(tool_ctx.queries))
         return answer, trace
 
 

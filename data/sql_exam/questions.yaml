@@ -1,0 +1,292 @@
+# SQL exam (spec 002, US8). 20 questions with known correct results.
+#
+# How it works: the model gets the question and the exam schema (tables,
+# columns, types, 2 sample rows each) and writes ONE Postgres SELECT. The
+# harness runs that SELECT on the sqlexam tables and compares the rows it
+# returns with the frozen correct rows in expected.json.
+#
+# Rules for writing a question:
+#   * Every fact the SQL needs is in the schema, the sample rows or the
+#     question itself. The exam tests SQL skill, not company knowledge (the
+#     52-fact exam tests that).
+#   * Say the units, the rounding and the shape of the answer.
+#   * gold_sql is the reference answer. `harness sql-exam freeze` runs it and
+#     writes expected.json. Never type an expected value by hand.
+#
+# Fields: id, level (easy | medium | hard), traps (what a careless query gets
+# wrong), question, gold_sql, ordered (row order matters, default false),
+# tolerance (numbers: abs and rel, default abs 0.01 and rel 0.0001),
+# checks (a golden fact in data/GOLDEN_FACTS.yaml this answer must agree with).
+
+- id: SQ01
+  level: easy
+  traps: []
+  question: How many billing subscriptions have the status 'canceled'? Return one number.
+  gold_sql: |
+    SELECT count(*) FROM billing_subscriptions WHERE status = 'canceled'
+
+- id: SQ02
+  level: easy
+  traps: [soft deletes]
+  question: >-
+    How many CRM accounts of type 'Prospect' are there? Leave out deleted accounts
+    (is_deleted = true). Return one number.
+  gold_sql: |
+    SELECT count(*) FROM crm_accounts WHERE type = 'Prospect' AND NOT is_deleted
+
+- id: SQ03
+  level: easy
+  traps: []
+  question: How many BRIX mainframe customers have the status 'X'? Return one number.
+  gold_sql: |
+    SELECT count(*) FROM brix_customers WHERE status = 'X'
+
+- id: SQ04
+  level: easy
+  traps: [cents vs dollars]
+  question: >-
+    What was the total amount paid on paid USD invoices created in 2025, in US dollars?
+    Invoice amounts are stored in cents. Return one number.
+  gold_sql: |
+    SELECT sum(amount_paid) / 100.0
+    FROM billing_invoices
+    WHERE currency = 'usd' AND status = 'paid'
+      AND created_at >= '2025-01-01' AND created_at < '2026-01-01'
+
+- id: SQ05
+  level: hard
+  traps: [cents vs dollars, mixed units in one column]
+  question: >-
+    What was the total amount paid on paid USD invoices created in 2017, in US dollars?
+    Invoice amounts are stored in cents, except rows whose source is 'ledger_import_2017',
+    which are already in dollars. Return one number.
+  gold_sql: |
+    SELECT sum(CASE WHEN source = 'ledger_import_2017' THEN amount_paid
+                    ELSE amount_paid / 100.0 END)
+    FROM billing_invoices
+    WHERE currency = 'usd' AND status = 'paid'
+      AND created_at >= '2017-01-01' AND created_at < '2018-01-01'
+
+- id: SQ06
+  level: medium
+  traps: [ID crosswalk, leading zeros, double counting]
+  question: >-
+    BRIX customer numbers are 6 digits with leading zeros (for example 002318), but the CRM
+    field brix_cust_no often lost its leading zeros (2318). How many BRIX customers match at
+    least one non-deleted CRM account by customer number? Count each BRIX customer once.
+    Return one number.
+  gold_sql: |
+    SELECT count(DISTINCT b.cust_no)
+    FROM brix_customers b
+    JOIN crm_accounts a ON lpad(a.brix_cust_no, 6, '0') = b.cust_no
+    WHERE NOT a.is_deleted
+
+- id: SQ07
+  level: easy
+  traps: [ID crosswalk, leading zeros]
+  question: >-
+    Which non-deleted CRM account is BRIX customer 002318? The CRM field brix_cust_no may have
+    lost its leading zeros. Return the account name.
+  gold_sql: |
+    SELECT name FROM crm_accounts
+    WHERE NOT is_deleted AND lpad(brix_cust_no, 6, '0') = '002318'
+
+- id: SQ08
+  level: medium
+  traps: [dirty categories, soft deletes]
+  question: >-
+    How many non-deleted CRM accounts of type 'Customer' are in the United States? The
+    billing_country field spells it four ways: 'United States', 'US', 'USA' and 'U.S.'.
+    Return one number.
+  gold_sql: |
+    SELECT count(*) FROM crm_accounts
+    WHERE NOT is_deleted AND type = 'Customer'
+      AND billing_country IN ('United States', 'US', 'USA', 'U.S.')
+
+- id: SQ09
+  level: hard
+  traps: [LEFT JOIN vs JOIN, double counting, duplicate rows, ID crosswalk]
+  question: >-
+    Compare churn since 1 September 2024 for two groups of billing customers. Only count
+    customers whose subscription was still live on 2024-09-01 (canceled_at is NULL or on or
+    after 2024-09-01). Group 'sync_trouble': customers whose support organization has 3 or more
+    distinct tickets tagged 'integration-sync'. Group 'everyone_else': every other such
+    customer, including customers with no tickets at all. Link tickets to customers through
+    support_tickets.organization_id = support_orgs.id and support_orgs.billing_customer_id =
+    billing_customers.id. The same ticket id can appear more than once in support_tickets. A
+    customer churned if its subscription has a canceled_at on or after 2024-09-01. Return two
+    rows: the group name and the percent of its customers that churned, rounded to 1 decimal
+    place.
+  gold_sql: |
+    WITH sync AS (
+      SELECT o.billing_customer_id AS customer_id, count(DISTINCT t.id) AS n
+      FROM support_tickets t
+      JOIN support_orgs o ON o.id = t.organization_id
+      WHERE 'integration-sync' = ANY (t.tags)
+      GROUP BY o.billing_customer_id
+    )
+    SELECT CASE WHEN coalesce(s.n, 0) >= 3 THEN 'sync_trouble' ELSE 'everyone_else' END AS grp,
+           round(100.0 * avg(CASE WHEN sub.canceled_at >= '2024-09-01' THEN 1 ELSE 0 END), 1) AS churn_pct
+    FROM billing_customers c
+    JOIN billing_subscriptions sub ON sub.customer_id = c.id
+    LEFT JOIN sync s ON s.customer_id = c.id
+    WHERE sub.canceled_at IS NULL OR sub.canceled_at >= '2024-09-01'
+    GROUP BY 1
+
+- id: SQ10
+  level: hard
+  traps: [duplicate rows, keep the latest version]
+  checks: GF44
+  question: >-
+    How many distinct support tickets created in the first quarter of 2024 (January to March)
+    were escalated to engineering? A ticket can appear in more than one export file with
+    different values; use only the version with the latest updated_at for each ticket id.
+    Return one number.
+  gold_sql: |
+    SELECT count(*)
+    FROM (SELECT DISTINCT ON (id) id, created_at, escalated_to_engineering
+          FROM support_tickets
+          ORDER BY id, updated_at DESC) t
+    WHERE escalated_to_engineering
+      AND created_at >= '2024-01-01' AND created_at < '2024-04-01'
+
+- id: SQ11
+  level: medium
+  traps: [duplicate rows]
+  question: >-
+    How many distinct support tickets were created in 2024? The same ticket id can appear in
+    more than one export file. Return one number.
+  gold_sql: |
+    SELECT count(DISTINCT id) FROM support_tickets
+    WHERE created_at >= '2024-01-01' AND created_at < '2025-01-01'
+
+- id: SQ12
+  level: medium
+  traps: [date format]
+  question: >-
+    How many Kestrel invoices are dated in March 2019? invoice_date is text in the UK format
+    DD/MM/YYYY. Return one number.
+  gold_sql: |
+    SELECT count(*) FROM kestrel_invoices
+    WHERE to_date(invoice_date, 'DD/MM/YYYY') >= '2019-03-01'
+      AND to_date(invoice_date, 'DD/MM/YYYY') <  '2019-04-01'
+
+- id: SQ13
+  level: medium
+  traps: [date format]
+  question: >-
+    What was the sum of the total column of Kestrel invoices for each year from 2019 to 2021?
+    invoice_date is text in the UK format DD/MM/YYYY. Return one row per year: the year and
+    the sum.
+  gold_sql: |
+    SELECT extract(year FROM to_date(invoice_date, 'DD/MM/YYYY'))::int AS yr, sum(total)
+    FROM kestrel_invoices
+    WHERE extract(year FROM to_date(invoice_date, 'DD/MM/YYYY')) BETWEEN 2019 AND 2021
+    GROUP BY 1
+
+- id: SQ14
+  level: hard
+  traps: [unit change, schema drift]
+  checks: GF46
+  question: >-
+    How much storage did all tenants use in total in December 2022 and in December 2023, in
+    terabytes? usage_monthly.storage_mb holds megabytes until June 2023, and storage_gb holds
+    gigabytes from July 2023 (the other column is NULL). Use 1 GB = 1024 MB and 1 TB = 1024 GB.
+    Return one row per month: the month (the stored date, for example 2022-12-01) and the
+    terabytes, rounded to 2 decimal places.
+  gold_sql: |
+    SELECT month, round(sum(coalesce(storage_gb, storage_mb / 1024.0)) / 1024.0, 2) AS tb
+    FROM usage_monthly
+    WHERE month IN ('2022-12-01', '2023-12-01')
+    GROUP BY month
+
+- id: SQ15
+  level: medium
+  traps: [legacy date format]
+  question: >-
+    In which calendar year did the most BRIX customers open their account, and how many
+    opened that year? open_date_cyymmdd is text in the form CYYMMDD, where C = 0 means 19YY
+    and C = 1 means 20YY. Return the year (for example 1998) and the count.
+  gold_sql: |
+    SELECT 1900 + 100 * substr(open_date_cyymmdd, 1, 1)::int + substr(open_date_cyymmdd, 2, 2)::int AS yr,
+           count(*) AS n
+    FROM brix_customers
+    GROUP BY 1
+    ORDER BY n DESC
+    LIMIT 1
+
+- id: SQ16
+  level: hard
+  traps: [entity resolution, cents vs dollars, several currencies]
+  checks: GF12
+  question: >-
+    How much did St. Brigid's Health System pay on paid invoices created in 2022, across all its
+    billing customers? Its billing customer names all contain 'Brigid'. Amounts are stored in
+    cents. Return one row per currency: the currency and the total in major units (dollars).
+  gold_sql: |
+    SELECT i.currency, sum(i.amount_paid) / 100.0 AS paid
+    FROM billing_invoices i
+    JOIN billing_customers c ON c.id = i.customer_id
+    WHERE c.name ILIKE '%brigid%' AND i.status = 'paid'
+      AND i.created_at >= '2022-01-01' AND i.created_at < '2023-01-01'
+    GROUP BY i.currency
+
+- id: SQ17
+  level: hard
+  traps: [ID crosswalk, soft deletes, time comparison across tables]
+  # Not checked against GF13: last_modified_date is only a stand-in for the
+  # real deletion date, so this count (by its own rule) is higher than GF13's.
+  question: >-
+    How many CRM accounts were deleted but still had billing invoices created after the
+    deletion? For a deleted account (is_deleted = true), treat last_modified_date as the
+    deletion date. Link the CRM to billing with billing_customers.sfdc_id = crm_accounts.id.
+    Count each account once. Return one number.
+  gold_sql: |
+    SELECT count(DISTINCT a.id)
+    FROM crm_accounts a
+    JOIN billing_customers c ON c.sfdc_id = a.id
+    JOIN billing_invoices i ON i.customer_id = c.id
+    WHERE a.is_deleted AND i.created_at > a.last_modified_date
+
+- id: SQ18
+  level: medium
+  traps: [ID crosswalk, three-table join]
+  question: >-
+    What was the total number of active users in October 2026 across tenants whose billing
+    subscription is on an enterprise plan (the plan name contains 'enterprise')? Link
+    usage_monthly to billing through tenants.billing_customer_id. Return one number.
+  gold_sql: |
+    SELECT sum(u.active_users)
+    FROM usage_monthly u
+    JOIN tenants t ON t.tenant_id = u.tenant_id
+    JOIN billing_subscriptions s ON s.customer_id = t.billing_customer_id
+    WHERE u.month = '2026-10-01' AND s.plan LIKE '%enterprise%'
+
+- id: SQ19
+  level: easy
+  traps: [soft deletes, ordering]
+  ordered: true
+  question: >-
+    Which 5 industries have the most non-deleted CRM accounts of type 'Customer'? Return the
+    industry and the count, highest count first.
+  gold_sql: |
+    SELECT industry, count(*) AS n
+    FROM crm_accounts
+    WHERE NOT is_deleted AND type = 'Customer'
+    GROUP BY industry
+    ORDER BY n DESC
+    LIMIT 5
+
+- id: SQ20
+  level: hard
+  traps: [join fan-out, double counting, cents vs dollars]
+  question: >-
+    What is the total list value per month, in US dollars, of active monthly USD subscriptions
+    whose customer appears in the CRM (some billing customers are linked from two or more CRM
+    accounts through crm_accounts.billing_customer_id)? Value = quantity * unit_amount, before
+    discounts; unit_amount is in cents. Count each subscription once. Return one number.
+  gold_sql: |
+    SELECT sum(s.quantity * s.unit_amount) / 100.0
+    FROM billing_subscriptions s
+    WHERE s.status = 'active' AND s.currency = 'usd' AND s.billing_interval = 'month'
+      AND EXISTS (SELECT 1 FROM crm_accounts a WHERE a.billing_customer_id = s.customer_id)

@@ -22,6 +22,9 @@ class ToolContext:
     trace: Trace
     search_k: int = 8
     fetched_ids: set[str] = field(default_factory=set)
+    queries: list[dict] = field(default_factory=list)   # every run_sql, for "show the SQL" (US8)
+    sql_profiler: bool = False                          # setup switch (ADR-0017)
+    sql_profile_tables: int = 0
 
 
 @dataclass

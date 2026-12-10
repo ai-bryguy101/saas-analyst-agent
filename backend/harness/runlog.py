@@ -45,8 +45,8 @@ CREATE TABLE IF NOT EXISTS setups (
 CREATE TABLE IF NOT EXISTS answers (
   answer_id    TEXT PRIMARY KEY,                -- <run_id>/<fact_id> or ask/<time>
   setup_id     TEXT NOT NULL REFERENCES setups(setup_id),
-  kind         TEXT NOT NULL CHECK (kind IN ('exam', 'ask')),
-  fact_id      TEXT,                            -- exam question id (GF01 ...); null for ask
+  kind         TEXT NOT NULL CHECK (kind IN ('exam', 'sql', 'ask')),  -- sql = SQL exam (US8)
+  fact_id      TEXT,                            -- exam question id (GF01 ..., SQ01 ...); null for ask
   answered_at  TEXT NOT NULL,
   answer_sha   TEXT,                            -- lets a later mark find this row; not the answer text
   satisfactory TEXT NOT NULL CHECK (satisfactory IN ('yes', 'no', 'pending')),
@@ -88,8 +88,30 @@ def connect(results: Path) -> sqlite3.Connection:
     results.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(db_path(results))
     con.execute("PRAGMA foreign_keys = ON")
+    _migrate(con)
     con.executescript(SCHEMA)
     return con
+
+
+def _migrate(con: sqlite3.Connection) -> None:
+    """Logs made before the SQL exam only allow kind exam or ask. SQLite cannot
+    change a CHECK, so copy the rows into a new answers table, once."""
+    row = con.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'answers'").fetchone()
+    if not row or "'sql'" in row[0]:
+        return
+    body = SCHEMA.split("CREATE TABLE IF NOT EXISTS answers", 1)[1].split("\n);", 1)[0] + "\n);"
+    cols = ", ".join(ANSWER_COLS)
+    con.executescript(f"""
+      PRAGMA foreign_keys = OFF;
+      BEGIN;
+      DROP VIEW IF EXISTS setup_summary;
+      ALTER TABLE answers RENAME TO answers_before_sql_exam;
+      CREATE TABLE answers{body}
+      INSERT INTO answers ({cols}) SELECT {cols} FROM answers_before_sql_exam;
+      DROP TABLE answers_before_sql_exam;
+      COMMIT;
+      PRAGMA foreign_keys = ON;
+    """)
 
 
 # ---- the key: setup ID -> setup ---------------------------------------------
@@ -230,6 +252,25 @@ def log_exam_run(results: Path, run_dir: Path, book: GradeBook) -> int:
     return _write(results, exam_rows(run_dir, book, sid))
 
 
+def sql_rows(run_dir: Path, setup_id: str) -> list[dict]:
+    """From one SQL exam run (results/sql_runs/<run>): the code decides right
+    or wrong, so a row is never pending."""
+    from harness.sqlexam.runner import load_rows
+    return [{"answer_id": f"{run_dir.name}/{r['question_id']}", "setup_id": setup_id, "kind": "sql",
+             "fact_id": r["question_id"], "answered_at": r["at"], "answer_sha": None,
+             "satisfactory": "yes" if r["right"] else "no",
+             "cost_usd": r["cost_usd"], "seconds": r["seconds"]}
+            for r in load_rows(run_dir)]
+
+
+def log_sql_run(results: Path, run_dir: Path) -> int:
+    """Called after every SQL exam run. Rewrites that run's rows."""
+    setup = setup_for_run(run_dir)
+    meta = json.loads((run_dir / "meta.json").read_text())
+    sid, _ = register(results, setup, meta.get("started"))
+    return _write(results, sql_rows(run_dir, sid))
+
+
 def log_ask(results: Path, real_use_row: dict) -> int:
     return _write(results, [ask_row(real_use_row)])
 
@@ -261,12 +302,15 @@ def rebuild(results: Path, book: GradeBook) -> dict:
     p = db_path(results)
     if p.exists():
         p.unlink()
-    counts = {"exam_rows": 0, "ask_rows": 0, "ask_skipped": 0}
+    from harness.sqlexam.runner import run_dirs as sql_run_dirs
+    counts = {"exam_rows": 0, "sql_rows": 0, "ask_rows": 0, "ask_skipped": 0}
     for k in _read_key(results).values():
         with connect(results) as con:
             _upsert_setup(con, k, _slot_lines_from_canonical(k["canonical"]), k["first_used"])
     for d in run_dirs(results):
         counts["exam_rows"] += log_exam_run(results, d, book)
+    for d in sql_run_dirs(results):
+        counts["sql_rows"] += log_sql_run(results, d)
     keys = _read_key(results)
     f = results / "real-use.jsonl"
     if f.exists():
@@ -294,7 +338,35 @@ def summary_text(results: Path) -> str:
     for label, sid, name, kind, ans, y, no, pend, cost, total, secs in rows:
         out.append(f"  {label:<6}{sid:<12}{name[:27]:<28}{kind:<6}{ans:>5}{y:>5}{no:>5}{pend:>6}"
                    f"{'$%.4f' % cost:>10}{'$%.4f' % total:>10}{secs:>8}")
+    scores = latest_scores(results)
+    if scores:
+        out += ["", "Latest score per setup:",
+                f"  {'label':<6}{'setup id':<12}{'name':<28}{'52-fact exam':<26}SQL exam"]
+        for label, sid, name, exam, sql in scores:
+            out.append(f"  {label:<6}{sid:<12}{name[:27]:<28}{exam:<26}{sql}")
     return "\n".join(out)
+
+
+def latest_scores(results: Path) -> list[tuple]:
+    """Each setup's newest exam run and newest SQL exam run, side by side.
+    A run is the part of answer_id before the slash."""
+    with connect(results) as con:
+        rows = con.execute("""
+          WITH runs AS (
+            SELECT setup_id, kind, substr(answer_id, 1, instr(answer_id, '/') - 1) AS run,
+                   max(answered_at) AS at, count(*) AS n,
+                   sum(satisfactory = 'yes') AS yes, sum(satisfactory = 'pending') AS pend
+            FROM answers WHERE kind IN ('exam', 'sql') GROUP BY setup_id, kind, run),
+          newest AS (
+            SELECT *, row_number() OVER (PARTITION BY setup_id, kind ORDER BY at DESC, run DESC) AS k
+            FROM runs)
+          SELECT s.label, s.setup_id, s.name, n.kind, n.n, n.yes, n.pend
+          FROM newest n JOIN setups s USING (setup_id) WHERE n.k = 1 ORDER BY s.label""").fetchall()
+    by = {}
+    for label, sid, name, kind, n, yes, pend in rows:
+        cell = f"{yes}/{n} right" + (f" +{pend} to mark" if pend else "")
+        by.setdefault((label, sid, name), {"exam": "-", "sql": "-"})[kind] = cell
+    return [(l, s, nm, v["exam"], v["sql"]) for (l, s, nm), v in by.items()]
 
 
 def key_text(results: Path) -> str:
@@ -306,4 +378,6 @@ def key_text(results: Path) -> str:
         out.append(f"{k['label']}  {k['setup_id']}  {k['name']}  (first used {k['first_used']})")
         for slot, line in _slot_lines_from_canonical(k["canonical"]).items():
             out.append(f"      {slot:<10} {line}")
+        if "sql" in k["canonical"]:
+            out.append(f"      {'sql':<10} " + ", ".join(f"{a}={b}" for a, b in k["canonical"]["sql"].items()))
     return "\n".join(out)

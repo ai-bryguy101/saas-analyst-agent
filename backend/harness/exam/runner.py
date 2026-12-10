@@ -94,6 +94,7 @@ def run_exam(frame: Frame, facts: list[Fact], run_dir: Path, log=print) -> Path:
                    "usage": answer.usage.__dict__, "cost_usd": round(answer.cost_usd, 6),
                    "seconds": round(answer.seconds, 4), "steps": answer.steps,
                    "tool_calls": answer.tool_calls, "stop_reason": answer.stop_reason, "model_id": answer.model_id,
+                   "queries": answer.queries,
                    "grade": grade_answer(fact, answer)}
             out.write(json.dumps(row) + "\n")
             out.flush()

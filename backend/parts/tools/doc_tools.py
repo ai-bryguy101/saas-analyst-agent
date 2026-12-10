@@ -1,5 +1,5 @@
 """Read-only document tools. describe_schema and run_sql (through the SQL
-guard) join in 001 phase 3 once a store has tables."""
+guard) are in sql_tools.py (`doc_sql_tools`), which adds them to these."""
 from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict

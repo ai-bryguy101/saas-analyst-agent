@@ -135,6 +135,12 @@ data, index and eval scorecard on their own machine.
   and labelled as a machine description (ADR-0008).
 - **FR-010** Bryan has an admin view: questions asked, cost per question and
   per visitor, cap status, and the ability to revoke a visitor link.
+- **FR-014** Beside each answer the website shows the SQL that produced it:
+  the model's plan, the query, whether it ran, the row count, the first rows
+  and any error, so an analyst or an interviewer can check it by eye (Bryan,
+  2026-12-10: "Show the SQL: the website shows the query beside the answer,
+  so an analyst or an interviewer can check it by eye."). The data is saved
+  with every answer now (`Answer.queries`); the panel waits on the website.
 
 ## 3. Security requirements
 

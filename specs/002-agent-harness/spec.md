@@ -84,6 +84,23 @@ framework's version is a plug-in that can be scored like any other part.
 5. Each row says whether the answer was right (satisfactory) and what it cost
    in money and seconds; nothing more (Bryan, L3, narrowed Dec 2).
 
+### User story 8: Score a setup's SQL on a 20-question SQL exam (P1)
+> Bryan, 2026-12-10: "Do this: A SQL exam: about 20 questions, each with a known correct result. The harness runs the model's SQL and compares its result to the correct result. The score goes in your log for each setup, next to the 52-fact exam."
+
+> Bryan, 2026-12-10: "Definitely add the reasoning then let's have a switch to turn off and on the Automatic table profiler for testing"
+
+**Acceptance**
+1. `harness sql-exam run SETUP` asks the model 20 questions with known correct
+   results, runs each query read-only and compares result rows (ADR-0016).
+2. Each answer is a run-log row (kind `sql`) under the setup's ID, and
+   `harness log` shows the SQL score next to the 52-fact exam score.
+3. The model writes a plan before its SQL; code checks the plan's tables
+   and saves any warning beside the query (ADR-0017).
+4. `sql: {profiler: true}` in a setup file turns the automatic table profiler
+   on. It changes the setup ID; setups that leave it off keep their old ID.
+5. The perfect stand-in scores 20 of 20 and the empty stand-in 0 of 20.
+6. No exam question appears in any prompt, profiler or tool text (a test checks).
+
 ### Edge cases
 - A part that needs a different index (new chunker, tokenizer or embedder) must
   not silently reuse an index built by other parts.
@@ -138,6 +155,13 @@ The answering model's own tokenizer comes with the model and is not a slot.
 - **HR-011** Every unique setup gets an ID when first created or used; the
   same setup always maps to the same ID, and a key maps each ID back to its
   parts. A hash that would point at two different setups stops the write.
+
+- **HR-012** The SQL exam's answer key is frozen with the loader version and
+  a hash of each reference query; grading stops if either changed (US8).
+- **HR-013** Every answer keeps the SQL it ran, with the plan, row count, the
+  first 20 rows and any error, so a person can check it (spec 001 FR-014).
+- **HR-014** SQL helpers given to the model are built by code from the
+  database it is given, never hand-written from the answer key (ADR-0017).
 
 ## 4. Metrics
 

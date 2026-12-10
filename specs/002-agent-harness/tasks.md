@@ -39,6 +39,18 @@ Input: [plan.md](plan.md), [spec.md](spec.md). `[P]` = can run in parallel.
 - [x] H028 [US7] `harness log rebuild` refills the database from run folders and the real-use log, labels unchanged
 - [x] H029 [US7] Tests: one row per answered question; same setup, same ID; key clash caught; marks update rows
 
+## Phase H5: SQL exam, SQL shown, plan first, profiler switch (decided Dec 10)
+- [x] H030 [US8] `harness sql-exam load`: 10 lightly loaded tables from `data/raw` in schema `sqlexam`, read by a SELECT-only role
+- [x] H031 [US8] 20 questions (6 easy, 7 medium, 7 hard) with traps listed; `harness sql-exam freeze` saves the answer key and schema text
+- [x] H032 [US8] Grader: same rows in any order (unless ordered), columns matched by value, numbers within 0.01 or 0.01%
+- [x] H033 [US8] SQL score in the run log (kind `sql`); `harness log` shows it next to the 52-fact exam
+- [x] H034 [US8] Every answer keeps its queries (plan, SQL, rows, errors); `harness ask` prints them
+- [x] H035 [US8] Plan first, always on: exam prompt and `run_sql(plan, sql)`; plan check warns, never blocks
+- [x] H036 [US8] Automatic table profiler (`sql: {profiler: true}`), cached per database version, k nearest tables by embedder
+- [x] H037 [US8] Tests: grader catches common mistakes; stand-ins 20/20 and 0/20; switch changes the ID only when on; exam text never in prompts
+- [ ] H038 [US8] Real scores: Llama with the profiler on and off (waits on H020 and the DeepInfra key)
+- [ ] H039 SQL panel beside the answer on the website (spec 001 FR-014; waits on the website)
+
 ## Framework notes
 - [ ] H022 [P] [US6] One note per slot in `docs/frameworks/`: how LangChain, LlamaIndex or LangGraph does it, what it saves, what it costs
 - [ ] H023 [US6] Framework plug-ins where cheap (first candidates: a LangChain text splitter as a chunker, LangGraph as an agent loop)

@@ -1,0 +1,30 @@
+TABLE billing_customers (id text, created_at timestamptz, name text, description text, currency text, sfdc_id text, netsuite_id text, deleted boolean, country text)
+  e.g. cus_kB4WVJYwiV2WDF | 2017-12-01T15:17:00+00:00 | Elmhurst Realty Management | migrated from ledger | usd | 001HL8PbIcioW4LlzX | 10303 | False | US
+  e.g. cus_3l2LwEn6aJFlaw | 2017-04-01T12:13:00+00:00 | Pioneer Builders |  | usd | 0018lgJWyyiMfetfbl | 10306 | False | US
+TABLE billing_subscriptions (id text, customer_id text, status text, plan text, quantity integer, unit_amount integer, currency text, billing_interval text, current_period_start timestamptz, current_period_end timestamptz, cancel_at timestamptz, canceled_at timestamptz, created_at timestamptz, discount_percent numeric, notes text)
+  e.g. sub_mHw2TuW4xGUfGw | cus_LpMT2ieDmdiBlT | active | ops_pro_monthly | 253 | 2900 | usd | month | 2026-09-01T00:00:00+00:00 | 2026-10-01T00:00:00+00:00 | NULL | NULL | 2017-04-01T08:38:00+00:00 | NULL | NULL
+  e.g. sub_HIlBKbMPz4Zwku | cus_b5vLLHOodYP190 | active | ops_starter_monthly | 6 | 1700 | usd | month | 2026-09-01T00:00:00+00:00 | 2026-10-01T00:00:00+00:00 | NULL | NULL | 2018-01-01T11:30:00+00:00 | 15 | NULL
+TABLE billing_invoices (id text, number text, customer_id text, created_at timestamptz, period_start timestamptz, period_end timestamptz, status text, currency text, subtotal numeric, tax numeric, amount_due numeric, amount_paid numeric, paid_at timestamptz, collection_method text, legacy_ledger_id text, source text)
+  e.g. in_03c1WMKno1B7eIVF | 8FC4C1E7-0081 | cus_bakAgwowfhhq0V | 2016-01-01T14:31:00+00:00 | 2016-01-01T00:00:00+00:00 | 2016-03-31T23:00:00+00:00 | paid | usd | 1585.08 | 0 | 1585.08 | 1585.08 | 2016-01-12T10:20:00+00:00 | charge_automatically | 527127 | ledger_import_2017
+  e.g. in_1eatmP0RcaXLoDk1 | 890BD76B-0082 | cus_TRYzIw1xAVrwvX | 2016-01-01T02:29:00+00:00 | 2016-01-01T00:00:00+00:00 | 2016-03-31T23:00:00+00:00 | paid | usd | 2629.57 | 0 | 2629.57 | 2629.57 | 2016-01-23T11:54:00+00:00 | charge_automatically | 527128 | ledger_import_2017
+TABLE crm_accounts (id text, is_deleted boolean, name text, type text, industry text, billing_city text, billing_state text, billing_country text, created_date timestamptz, last_modified_date timestamptz, brix_cust_no text, billing_customer_id text, netsuite_id text, customer_since date, churn_date date, churn_reason text, arr numeric, currency text, products text)
+  e.g. 001LSiKSkbb3TyRDNT | True | Lantern College Group | Customer | Education | San Diego | CA | US | 2016-05-14T23:28:41+00:00 | 2022-01-28T21:48:24+00:00 | 004513 | cus_z3mU0gwDugUuVz | 10105 | 1997-05-12 | 2023-01-31 | Support experience | 2272.86 | USD | Ops Cloud
+  e.g. 001UUqkDWu4pFIoji8 | False | Thomas Unified Schools | Former Customer | Education | Birmingham | AL | United States | 2016-05-14T21:20:29+00:00 | 2025-02-16T23:55:57+00:00 | 004523 | NULL | NULL | 2011-01-26 | 2020-06-30 | see notes | NULL | USD | Classic
+TABLE brix_customers (cust_no text, name text, city text, state text, status text, open_date_cyymmdd text)
+  e.g. 004959 | JESSOP COLLEGE CO. | DENVER | CO | A | 1091020
+  e.g. 004962 | WILLOW COURIERS HOLDINGS | COLUMBUS | OH | A | 1051214
+TABLE tenants (tenant_id text, display_name text, billing_customer_id text, region text, created date)
+  e.g. phillips-resorts | Phillips Resorts | cus_UxxTeWqj5b0oZY | us-east | 2019-01-01
+  e.g. tillamook-township | Tillamook Township | cus_uoz23XnPz8J8xf | us-east | 2019-01-01
+TABLE support_orgs (id bigint, name text, ops_tenant text, billing_customer_id text, tags text[])
+  e.g. 360000100882 | Pinecrest Logistics LLC | pinecrest-logistics-llc | cus_Q7Rgt0S1vWM4lr | ['pro']
+  e.g. 360000100891 | LANTERN MUNICIPAL SERVICES | lantern-municipal-services-c | cus_DZTb8mjTw9qRzu | ['pro']
+TABLE support_tickets (id bigint, export_file text, organization_id bigint, created_at timestamptz, updated_at timestamptz, subject text, priority text, status text, tags text[], channel text, escalated_to_engineering boolean)
+  e.g. 441904 | tickets_2020.jsonl.gz | 360000104935 | 2020-01-05T20:38:23+00:00 | 2020-01-12T20:38:23+00:00 | Need a W-9 | normal | closed | ['billing'] | api | False
+  e.g. 458173 | tickets_2020.jsonl.gz | 360000100446 | 2020-01-05T21:24:00+00:00 | 2020-01-10T17:24:00+00:00 | Can't figure out set up recurring jobs | normal | closed | ['how-to'] | web | False
+TABLE usage_monthly (tenant_id text, month date, seats integer, active_users integer, work_orders integer, storage_mb numeric, storage_gb numeric, api_calls bigint)
+  e.g. mitchell-supply-co-llc | 2022-01-01 | 11 | 10 | 68 | 1228.3 | NULL | NULL
+  e.g. stonebridge-mechanical-co | 2022-01-01 | 16 | 10 | 55 | 943.9 | NULL | NULL
+TABLE kestrel_invoices (contact_name text, invoice_number text, reference text, invoice_date text, due_date text, total numeric, tax_total numeric, amount_paid numeric, amount_due numeric, currency text, status text)
+  e.g. Three Academy | INV-092959 | KST/UK/0149 | 01/07/2018 | 31/07/2018 | 782.74 | 130.46 | 782.74 | 0.00 | GBP | PAID
+  e.g. Kestrel Resorts Inc. | INV-093003 | KST/UK/0150 | 01/07/2018 | 31/07/2018 | 1049.69 | 174.95 | 1049.69 | 0.00 | GBP | PAID

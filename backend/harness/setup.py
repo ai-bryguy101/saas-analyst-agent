@@ -49,6 +49,14 @@ class Run(BaseModel):
     search_k: int = 8
 
 
+class SqlOptions(BaseModel):
+    """SQL helpers (ADR-0017). Plan-first reasoning is always on, so it has no
+    switch. The profiler is a switch so the SQL exam can measure what it adds."""
+    model_config = ConfigDict(extra="forbid")
+    profiler: bool = False        # automatic table profiler: notes replace the plain schema
+    profile_tables: int = 0       # with the profiler on: notes for the k closest tables; 0 = all
+
+
 class Setup(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str
@@ -56,6 +64,7 @@ class Setup(BaseModel):
     corpus: Corpus = Field(default_factory=Corpus)
     budget: Budget = Field(default_factory=Budget)
     run: Run = Field(default_factory=Run)
+    sql: SqlOptions = Field(default_factory=SqlOptions)
     parts: dict[str, PartChoice]
 
     def fingerprint(self) -> str:
@@ -76,7 +85,12 @@ class Setup(BaseModel):
             cls = registry.get(slot, c.part)
             parts[slot] = {"part": c.part,
                            "settings": registry.settings_model(cls)(**c.settings).model_dump()}
-        return {"parts": parts, "corpus": self.corpus.model_dump(), "run": self.run.model_dump()}
+        out = {"parts": parts, "corpus": self.corpus.model_dump(), "run": self.run.model_dump()}
+        if self.sql != SqlOptions():
+            # only when a switch is moved, so every setup made before the
+            # switches existed keeps its ID; profiler on gives a new ID
+            out["sql"] = self.sql.model_dump()
+        return out
 
     def setup_id(self) -> str:
         """Hash ID, e.g. s-3f9a2c1b (L2 option C). The readable label S001 and
@@ -91,6 +105,11 @@ class Setup(BaseModel):
             extra = ", ".join(f"{k}={v}" for k, v in sorted(c.settings.items()))
             out[slot] = c.part + (f" ({extra})" if extra else "")
         return out
+
+    def sql_line(self) -> str:
+        s = self.sql
+        return ("profiler on" + (f", {s.profile_tables} tables" if s.profile_tables else ", all tables")
+                if s.profiler else "profiler off") + ", plan first"
 
 
 def _normalise(raw_parts: Any) -> dict[str, dict]:

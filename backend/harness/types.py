@@ -119,6 +119,10 @@ class Answer:
     steps: int
     stop_reason: str
     tool_calls: int = 0
+    # Every SQL query the agent ran for this answer, in order: sql, ok, columns,
+    # rows (first 20), row_count, truncated, error, ms. The website shows these
+    # beside the answer so a person can check the SQL by eye (spec 001 FR-014).
+    queries: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)

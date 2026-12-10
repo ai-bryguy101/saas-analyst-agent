@@ -1,0 +1,18 @@
+# Same as stand-in-perfect, with the automatic table profiler switched on
+# (ADR-0017). The switch is part of the setup, so this setup has its own ID
+# and the SQL exam can compare profiler on and off side by side.
+name: stand-in-perfect-profiler
+description: Perfect stand-in with the table profiler on; proves the switch and the notes.
+corpus: {files: trails}
+sql: {profiler: true}
+parts:
+  llm: stand_in_perfect
+  embedder: hashed_words
+  tokenizer: whitespace
+  chunker: whole_file
+  retriever: keyword
+  reranker: none
+  store: memory
+  tools: doc_tools
+  prompts: minimal_v1
+  loop: tool_loop

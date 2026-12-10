@@ -286,7 +286,7 @@ class RunLogTests(Env):
         con.close()
         code, out = self.cli("log", "rebuild")
         self.assertEqual(code, 0, out)
-        self.assertIn("1 exam rows, 1 ask rows", out)
+        self.assertIn("1 exam rows, 0 SQL exam rows, 1 ask rows", out)
         con = self.db()
         self.assertEqual({r["setup_id"]: r["label"] for r in con.execute("SELECT * FROM setups")}, before)
         self.assertEqual(con.execute("SELECT count(*) FROM answers").fetchone()[0], 2)

@@ -10,6 +10,9 @@
   harness setups                     the key: each setup ID and label, with its parts
   harness log                        summary of the run log (results/agent_log.sqlite)
   harness log rebuild                recreate the run log from the run folders
+  harness sql-exam load              load the 10 exam tables into Postgres (HARNESS_PG_DSN)
+  harness sql-exam freeze            run the gold SQL once and save the correct rows
+  harness sql-exam run SETUP         run the 20-question SQL exam, score it, log it
 """
 from __future__ import annotations
 
@@ -51,6 +54,7 @@ def cmd_check(a) -> int:
     print(f"{s.name}: ok, setup {label} ({sid}), index fingerprint {s.fingerprint()}")
     for slot, line in s.slot_lines().items():
         print(f"  {SLOTS[slot].number:>2} {slot:<10} {line}")
+    print(f"     sql        {s.sql_line()}")
     return 0
 
 
@@ -81,6 +85,27 @@ def _gate(frame: Frame, n: int, budget: float) -> bool:
     return True
 
 
+def sql_used_text(queries: list[dict]) -> str:
+    """The SQL behind an answer, printed under it so a person can check it."""
+    if not queries:
+        return ""
+    out = [f"\n  SQL used ({len(queries)} quer{'y' if len(queries) == 1 else 'ies'}):"]
+    for i, q in enumerate(queries, 1):
+        out.append(f"  --- query {i}: " + (f"{q['row_count']} row(s), {q['ms']} ms" if q["ok"]
+                                         else f"failed: {q['error']}"))
+        if q.get("plan"):
+            out.append(textwrap.indent(q["plan"].strip(), "    # "))
+        for w in q.get("plan_warnings") or []:
+            out.append(f"    ! {w}")
+        out.append(textwrap.indent(q["sql"].strip(), "    "))
+        if q["ok"] and q["rows"]:
+            out.append("    -> " + " | ".join(q["columns"]))
+            out += ["       " + " | ".join(str(v) for v in r) for r in q["rows"][:5]]
+            if q["row_count"] > 5:
+                out.append(f"       ... {q['row_count'] - 5} more")
+    return "\n".join(out)
+
+
 def cmd_ask(a) -> int:
     setup = load_setup(a.setup)
     frame = _frame(setup, a.budget)
@@ -93,6 +118,7 @@ def cmd_ask(a) -> int:
         print(f"  [{c.n}] {c.source_file}  ({c.locator})")
     if answer.dropped_citations:
         print(f"  (removed {len(answer.dropped_citations)} citation(s) to passages it never fetched)")
+    print(sql_used_text(answer.queries))
     print(f"\n  ${answer.cost_usd:.4f}, {answer.seconds:.2f} s, {answer.steps} step(s), setup {setup.name}")
     rating = None
     if not a.no_rate and sys.stdin.isatty():
@@ -110,7 +136,7 @@ def cmd_ask(a) -> int:
            "answer": answer.text, "citations": [c.__dict__ for c in answer.citations],
            "dropped_citations": answer.dropped_citations, "usage": answer.usage.__dict__,
            "cost_usd": round(answer.cost_usd, 6), "seconds": round(answer.seconds, 4),
-           "steps": answer.steps, "tool_calls": answer.tool_calls,
+           "steps": answer.steps, "tool_calls": answer.tool_calls, "queries": answer.queries,
            "stop_reason": answer.stop_reason, "model_id": answer.model_id, "rating": rating,
            "code_version": code_version(frame.root),
            "trace": str(tpath.relative_to(results_dir()))}
@@ -231,10 +257,51 @@ def cmd_setups(a) -> int:
 def cmd_log(a) -> int:
     if a.action == "rebuild":
         c = runlog.rebuild(results_dir(), _book())
-        print(f"Rebuilt: {c['exam_rows']} exam rows, {c['ask_rows']} ask rows"
+        print(f"Rebuilt: {c['exam_rows']} exam rows, {c['sql_rows']} SQL exam rows, {c['ask_rows']} ask rows"
               + (f", {c['ask_skipped']} early ask rows skipped (no setup ID)" if c["ask_skipped"] else ""))
     print(runlog.summary_text(results_dir()))
     return 0
+
+
+def cmd_sql_exam(a) -> int:
+    from harness.paths import repo_root
+    from harness.sqlexam import db, questions as sq, runner as sr, tables
+    try:
+        if a.action == "load":
+            counts = tables.load(repo_root())
+            print(f"Loaded {len(counts)} tables, {sum(counts.values()):,} rows, "
+                  f"version {tables.tables_version(repo_root())}")
+            return 0
+        if a.action == "freeze":
+            p = sq.freeze(repo_root())
+            print(f"Froze the correct rows in {p.relative_to(repo_root())}")
+            return 0
+        if not a.setup:
+            print("sql-exam run needs a setup file")
+            return 2
+        setup = load_setup(a.setup)
+        qs = sq.load_questions(repo_root(), a.only.split(",") if a.only else None)
+        expected = sq.load_expected(repo_root(), qs)
+        frame = _frame(setup, a.budget)
+        if not _gate(frame, len(qs), a.budget):
+            return 2
+        run_dir = sr.new_run_dir(results_dir(), setup.name)
+        sr.write_meta(run_dir, frame, expected, a.budget, len(qs))
+        sid, label = runlog.register(results_dir(), setup)
+        print(f"SQL exam: {len(qs)} questions, setup {setup.name}, run {run_dir.name}")
+        try:
+            sr.run_sql_exam(frame, qs, expected, run_dir)
+        except BudgetExceeded as e:
+            n = runlog.log_sql_run(results_dir(), run_dir)
+            print(f"Stopped: {e}. {n} finished answers are saved and logged.")
+            return 3
+        n = runlog.log_sql_run(results_dir(), run_dir)
+        print("\n" + sr.scorecard_text(run_dir))
+        print(f"  Logged         {n} rows for setup {label} ({sid}) in results/{runlog.DB_NAME}")
+        return 0
+    except (db.NoDatabase, sq.NotFrozen) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -262,6 +329,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("setups").set_defaults(fn=cmd_setups)
     c = sub.add_parser("log"); c.add_argument("action", nargs="?", choices=["rebuild"])
     c.set_defaults(fn=cmd_log)
+    c = sub.add_parser("sql-exam", help="SQL exam: load | freeze | run SETUP")
+    c.add_argument("action", choices=["load", "freeze", "run"])
+    c.add_argument("setup", nargs="?")
+    c.add_argument("--only", help="comma list of question ids, e.g. SQ01,SQ09")
+    c.add_argument("--budget", type=float, default=0.0, help="USD this run may spend")
+    c.set_defaults(fn=cmd_sql_exam)
     a = p.parse_args(argv)
     try:
         return a.fn(a)

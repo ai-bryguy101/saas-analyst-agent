@@ -1,0 +1,274 @@
+{
+ "tables_version": "bdc66b8200a8",
+ "frozen_at": "2026-12-10T16:08:12",
+ "answers": {
+  "SQ01": {
+   "gold_sha": "42c591db0fbf",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     1201
+    ]
+   ]
+  },
+  "SQ02": {
+   "gold_sha": "d58cc6467944",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     806
+    ]
+   ]
+  },
+  "SQ03": {
+   "gold_sha": "f1a92007c45b",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     6
+    ]
+   ]
+  },
+  "SQ04": {
+   "gold_sha": "1afd630b6108",
+   "columns": [
+    "?column?"
+   ],
+   "rows": [
+    [
+     51919585.21
+    ]
+   ]
+  },
+  "SQ05": {
+   "gold_sha": "e82e66efb7cc",
+   "columns": [
+    "sum"
+   ],
+   "rows": [
+    [
+     14701124.14
+    ]
+   ]
+  },
+  "SQ06": {
+   "gold_sha": "dddf92a296e5",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     403
+    ]
+   ]
+  },
+  "SQ07": {
+   "gold_sha": "f67c2fdd61b4",
+   "columns": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Calloway Facilities Management, Inc."
+    ]
+   ]
+  },
+  "SQ08": {
+   "gold_sha": "05fe9d0e3dd3",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     1407
+    ]
+   ]
+  },
+  "SQ09": {
+   "gold_sha": "7fe3faf3f45d",
+   "columns": [
+    "grp",
+    "churn_pct"
+   ],
+   "rows": [
+    [
+     "sync_trouble",
+     61.5
+    ],
+    [
+     "everyone_else",
+     12.6
+    ]
+   ]
+  },
+  "SQ10": {
+   "gold_sha": "361036cfa500",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     191
+    ]
+   ]
+  },
+  "SQ11": {
+   "gold_sha": "0e0e9b31ee68",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     9054
+    ]
+   ]
+  },
+  "SQ12": {
+   "gold_sha": "96448af2b0dd",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     56
+    ]
+   ]
+  },
+  "SQ13": {
+   "gold_sha": "f564e5abf0c0",
+   "columns": [
+    "yr",
+    "sum"
+   ],
+   "rows": [
+    [
+     2019,
+     1010152.71
+    ],
+    [
+     2020,
+     1836192.17
+    ],
+    [
+     2021,
+     2284685.29
+    ]
+   ]
+  },
+  "SQ14": {
+   "gold_sha": "7a4a8d55bda5",
+   "columns": [
+    "month",
+    "tb"
+   ],
+   "rows": [
+    [
+     "2023-12-01",
+     40.92
+    ],
+    [
+     "2022-12-01",
+     22.94
+    ]
+   ]
+  },
+  "SQ15": {
+   "gold_sha": "a0d5d3865c0a",
+   "columns": [
+    "yr",
+    "n"
+   ],
+   "rows": [
+    [
+     1999,
+     48
+    ]
+   ]
+  },
+  "SQ16": {
+   "gold_sha": "22415e55c13e",
+   "columns": [
+    "currency",
+    "paid"
+   ],
+   "rows": [
+    [
+     "cad",
+     32472
+    ],
+    [
+     "usd",
+     297891
+    ]
+   ]
+  },
+  "SQ17": {
+   "gold_sha": "c7cd9505750e",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     25
+    ]
+   ]
+  },
+  "SQ18": {
+   "gold_sha": "957a9b949c1b",
+   "columns": [
+    "sum"
+   ],
+   "rows": [
+    [
+     43180
+    ]
+   ]
+  },
+  "SQ19": {
+   "gold_sha": "e4e84db132b2",
+   "columns": [
+    "industry",
+    "n"
+   ],
+   "rows": [
+    [
+     "Facilities Services",
+     189
+    ],
+    [
+     "Healthcare",
+     181
+    ],
+    [
+     "Manufacturing",
+     178
+    ],
+    [
+     "Government",
+     175
+    ],
+    [
+     "Property Management",
+     170
+    ]
+   ]
+  },
+  "SQ20": {
+   "gold_sha": "7f53be3208d3",
+   "columns": [
+    "?column?"
+   ],
+   "rows": [
+    [
+     3394412
+    ]
+   ]
+  }
+ }
+}

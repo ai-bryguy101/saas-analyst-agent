@@ -24,6 +24,8 @@ Status values: **Proposed** (written, waiting on Bryan), **Accepted**,
 | [0013](0013-build-order-frame-first.md) | Build order: frame and scorecard first | Accepted |
 | [0014](0014-llama-3-1-8b-main-model-haiku-backup.md) | Llama 3.1 8B Instruct via DeepInfra is the main model; Haiku is a backup | Accepted |
 | [0015](0015-context-budget-4k.md) | Context window plan: 4,000-token budget (8,000 tested later), context builder part | Accepted |
+| [0016](0016-sql-exam-and-sql-shown.md) | 20-question SQL exam scored per setup; SQL shown beside the answer | Accepted |
+| [0017](0017-plan-first-sql-and-table-profiler.md) | Plan-first SQL always on; automatic table profiler as a setup switch | Accepted |
 
 Hosting (D7) is deferred by Bryan (Dec 1) and gets the next free number once chosen.
 The harness's run-logger choices L1 to L3 are recorded in ADR-0012 and `specs/002-agent-harness/spec.md`.

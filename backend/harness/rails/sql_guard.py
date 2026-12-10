@@ -22,10 +22,73 @@ class SqlRejected(ValueError):
     pass
 
 
+_SQL_FUNCS_WITH_FROM = re.compile(r"\b(extract|substring|trim|overlay|position)\s*\(", re.I)
+
+
+def _hide_function_from(body: str) -> str:
+    """extract(year FROM d), substring(s FROM 2 FOR 3), trim(x FROM s): this
+    FROM is not a table. Swap it for a comma inside those calls."""
+    out, i = [], 0
+    for m in _SQL_FUNCS_WITH_FROM.finditer(body):
+        if m.start() < i:
+            continue
+        depth, j = 0, m.end() - 1
+        while j < len(body):
+            depth += {"(": 1, ")": -1}.get(body[j], 0)
+            if depth == 0:
+                break
+            j += 1
+        out.append(body[i:m.end()])
+        out.append(re.sub(r"\b(from|for|placing)\b", ",", body[m.end():j], flags=re.I))
+        i = j
+    out.append(body[i:])
+    return "".join(out)
+
+
 def _strip(sql: str) -> str:
     sql = re.sub(r"--[^\n]*", " ", sql)
     sql = re.sub(r"/\*.*?\*/", " ", sql, flags=re.S)
     return re.sub(r"'(?:[^']|'')*'", "''", sql)   # blank out string literals
+
+
+_STOP = re.compile(r"\b(where|group|order|having|limit|offset|fetch|window|union|intersect|except|"
+                   r"join|inner|left|right|full|cross|natural|on|using|returning|for)\b", re.I)
+_NAME = re.compile(r"(?:lateral\s+|only\s+)?(?!(?:lateral|only)\b)([a-z_]\w*(?:\.[a-z_]\w*)?)\b(?!\s*\()", re.I)
+
+
+def referenced_tables(body: str) -> set[str]:
+    """Every table name after FROM (comma lists too) or JOIN. Subqueries in
+    brackets and function calls (generate_series(...)) are not tables; the
+    tables inside a subquery are found by its own FROM."""
+    body = _hide_function_from(body)
+    found = set()
+    for m in re.finditer(r"\bjoin\s+", body, re.I):
+        n = _NAME.match(body, m.end())
+        if n:
+            found.add(n.group(1).lower())
+    for m in re.finditer(r"\bfrom\b", body, re.I):
+        depth, j, start = 0, m.end(), m.end()
+        items, k = [], start
+        while j < len(body):
+            ch = body[j]
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif depth == 0 and ch == ",":
+                items.append(body[k:j])
+                k = j + 1
+            elif depth == 0 and _STOP.match(body, j) and (j == 0 or not (body[j - 1].isalnum() or body[j - 1] == "_")):
+                break
+            j += 1
+        items.append(body[k:j])
+        for it in items:
+            n = _NAME.match(it.strip())
+            if n:
+                found.add(n.group(1).lower())
+    return found
 
 
 @dataclass
@@ -49,8 +112,7 @@ class SqlGuard:
         if FORBIDDEN_FUNCS.search(body):
             raise SqlRejected("that function is not allowed")
         ctes = {m.lower() for m in re.findall(r"(?:with|,)\s*([a-z_][\w]*)\s+as\s*\(", body, re.I)}
-        tables = {t.lower() for t in re.findall(
-            r"\b(?:from|join)\s+([a-z_][\w]*(?:\.[a-z_][\w]*)?)", body, re.I)}
+        tables = referenced_tables(body)
         unknown = sorted(t for t in tables - ctes if t not in self.allowed_tables)
         if unknown:
             raise SqlRejected(f"tables not allowed: {', '.join(unknown)}")
