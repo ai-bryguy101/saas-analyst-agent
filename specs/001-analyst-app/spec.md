@@ -177,7 +177,7 @@ All nine were explained with options and trade-offs on the decision page
 | ID | Decision | Choice | Record |
 |---|---|---|---|
 | D1 | Data store | Postgres with pgvector; scaling benchmark later decides on DuckDB | ADR-0004 |
-| D2 | Model, loop, cap | Claude Haiku 5.5 as a one-line setting, our own loop, $10 a month | ADR-0005 |
+| D2 | Model, loop, cap | Llama 3.1 8B Instruct via DeepInfra (Haiku 5.5 as backup), our own loop, $10 a month, 4,000 tokens per call | ADR-0005, ADR-0014, ADR-0015 |
 | D3 | Embeddings | Voyage AI voyage-4 | ADR-0006 |
 | D4 | Retrieval and citations | Shape-aware passages, hybrid search merged by rank, exact passage checked by the server | ADR-0007 |
 | D5 | What to ingest | Text, OCR text and legacy tables, plus images read by a vision model | ADR-0008 |

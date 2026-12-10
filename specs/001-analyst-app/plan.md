@@ -19,7 +19,7 @@ model spend, and scored against 52 planted answers.
 | API | FastAPI, answers streamed with server-sent events | ADR-0010 |
 | Site | React + Vite + TypeScript | ADR-0010 |
 | Database | Postgres 17 with pgvector; full-text search built in | ADR-0004 |
-| Model | Claude Haiku 5.5 (`claude-haiku-5-5`), one config value | ADR-0005 |
+| Model | Llama 3.1 8B Instruct via DeepInfra (socket B); Claude Haiku 5.5 as a backup setup | ADR-0014 |
 | Agent loop | Our own loop on the Messages API, about 100 lines | ADR-0005 |
 | Embeddings | Voyage AI voyage-4, 1024 dimensions (my default, under the 2,000 index limit) | ADR-0006 |
 | Retrieval | Shape-aware passages, keyword + vector merged by reciprocal rank fusion | ADR-0007 |
@@ -28,7 +28,7 @@ model spend, and scored against 52 planted answers.
 | Eval | Free checks per PR, paid full eval before merge, 15 facts held out | ADR-0011 |
 | Packaging | Docker Compose (Postgres, API, site); runs the same on a laptop or any host | ADR-0004 |
 | Hosting | **[NEEDS CLARIFICATION: D7]** | pending |
-| Budget | $10 a month model cap in code and on the provider account | ADR-0005 |
+| Budget | $10 a month model cap in code and on the provider account; 4,000 tokens per model call to start | ADR-0005, ADR-0015 |
 
 **Performance goals**: answer starts streaming within 3 s, finishes within
 30 s (SC-004). **Scale**: about 8,150 files, 204 MB; my estimate is under 20

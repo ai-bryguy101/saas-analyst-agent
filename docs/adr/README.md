@@ -13,7 +13,7 @@ Status values: **Proposed** (written, waiting on Bryan), **Accepted**,
 | [0002](0002-fictional-saas-company-public-repo.md) | Fictional SaaS company; public repo | Accepted |
 | [0003](0003-synthetic-data-conventions.md) | Reserved domains and committed data | Proposed |
 | [0004](0004-postgres-pgvector-with-scaling-benchmark.md) | Postgres + pgvector now; benchmark decides when to add DuckDB | Accepted |
-| [0005](0005-haiku-own-loop-10-dollar-cap.md) | Claude Haiku 5.5, our own loop, $10 a month cap | Accepted |
+| [0005](0005-haiku-own-loop-10-dollar-cap.md) | Claude Haiku 5.5, our own loop, $10 a month cap | Accepted; model superseded by ADR-0014 |
 | [0006](0006-voyage-4-embeddings.md) | Voyage AI voyage-4 embeddings | Accepted |
 | [0007](0007-retrieval-and-citations.md) | Shape-aware passages, hybrid search, server-checked citations | Accepted |
 | [0008](0008-ingestion-scope-with-vision.md) | Text, OCR and legacy formats plus images read by a vision model | Accepted |
@@ -22,6 +22,8 @@ Status values: **Proposed** (written, waiting on Bryan), **Accepted**,
 | [0011](0011-eval-plan.md) | Free checks on every change, full eval before merge | Accepted |
 | [0012](0012-swappable-agent-harness.md) | Swappable agent harness: 10 slots, fixed rails | Accepted (O1, O2, L1 to L3 decided) |
 | [0013](0013-build-order-frame-first.md) | Build order: frame and scorecard first | Accepted |
+| [0014](0014-llama-3-1-8b-main-model-haiku-backup.md) | Llama 3.1 8B Instruct via DeepInfra is the main model; Haiku is a backup | Accepted |
+| [0015](0015-context-budget-4k.md) | Context window plan: 4,000-token budget (8,000 tested later), context builder part | Accepted |
 
 Hosting (D7) is deferred by Bryan (Dec 1) and gets the next free number once chosen.
 The harness's run-logger choices L1 to L3 are recorded in ADR-0012 and `specs/002-agent-harness/spec.md`.

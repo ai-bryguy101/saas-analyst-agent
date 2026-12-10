@@ -1,6 +1,6 @@
 # ADR-0005: Claude Haiku 5.5, our own agent loop, $10 a month cap
 
-- Status: Accepted
+- Status: Accepted; model choice superseded by ADR-0014 (Dec 10). The loop and the $10 cap stand.
 - Date: 2026-11-19
 - Decider: Bryan
 
