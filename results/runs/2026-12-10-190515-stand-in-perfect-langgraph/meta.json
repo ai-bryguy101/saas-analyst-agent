@@ -1,0 +1,39 @@
+{
+ "kind": "exam",
+ "setup": "stand-in-perfect-langgraph",
+ "setup_id": "s-e755277e",
+ "split": "all",
+ "fingerprint": "217672bfa6af",
+ "slots": {
+  "llm": "stand_in_perfect",
+  "embedder": "hashed_words",
+  "tokenizer": "whitespace",
+  "chunker": "whole_file",
+  "retriever": "keyword",
+  "reranker": "none",
+  "store": "memory",
+  "tools": "doc_tools",
+  "prompts": "minimal_v1",
+  "loop": "langgraph"
+ },
+ "model_ids": [
+  "stand-in-perfect"
+ ],
+ "prices": {
+  "stand-in-perfect": {
+   "input": 0,
+   "output": 0,
+   "source": "stand-in, no calls"
+  }
+ },
+ "budget_usd": 0.0,
+ "code_version": "6e054b6+dirty",
+ "python": "3.13.18",
+ "started": "2026-12-10T19:05:15",
+ "finished": "2026-12-10T19:05:15",
+ "index": {
+  "fingerprint": "217672bfa6af",
+  "reused": true,
+  "passages": 145
+ }
+}

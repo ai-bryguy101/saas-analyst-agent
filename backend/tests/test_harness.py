@@ -297,3 +297,89 @@ class RunLogTests(Env):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LangGraphLoopTests(Env):
+    """ADR-0018: the LangGraph loop must behave like tool_loop on the same
+    parts and rails. Skipped when langgraph is not installed."""
+
+    def setUp(self):
+        super().setUp()
+        try:
+            import langgraph  # noqa: F401
+        except ImportError:
+            self.skipTest("langgraph not installed (pip install -e 'backend[langgraph]')")
+
+    def frame(self, loop: str, settings: dict | None = None, spend=None):
+        from harness.frame import Frame
+        from harness.setup import load_setup
+        s = load_setup(ROOT / "setups/stand-in-perfect.yaml")
+        s.parts["loop"].part = loop
+        s.parts["loop"].settings = settings or {}
+        f = Frame(s, spend=spend)
+        f.ensure_index(log=lambda *_: None)
+        return f
+
+    def test_same_answers_as_tool_loop(self):
+        from harness.exam.facts import load_facts
+        ours, lg = self.frame("tool_loop"), self.frame("langgraph", {"checkpoint": True})
+        for fact in load_facts(ROOT):
+            a, _ = ours.ask(fact.question)
+            b, trace = lg.ask(fact.question)
+            self.assertEqual((a.text, a.citations, a.steps, a.tool_calls, a.stop_reason),
+                             (b.text, b.citations, b.steps, b.tool_calls, b.stop_reason), fact.id)
+        graph = [s for s in trace.steps if s["kind"] == "graph"][0]
+        self.assertEqual(graph["path"][0], "model")
+        self.assertGreater(graph["checkpoints"], 0)
+
+    def test_max_steps_stops_both_loops_the_same_way(self):
+        from harness.types import ModelReply, ToolCall, Usage
+
+        class Looper:                       # always asks for one more tool call
+            model_id = "stand-in-perfect"
+
+            def complete(self, system, messages, tools, max_tokens):
+                return ModelReply("", [ToolCall("x", "search_docs", {"query": "churn"})],
+                                  Usage(), "tool_use", self.model_id)
+        out = []
+        for loop in ("tool_loop", "langgraph"):
+            f = self.frame(loop)
+            f.parts["llm"] = Looper()
+            a, _ = f.ask("Why do customers churn?")
+            out.append((a.text, a.steps, a.stop_reason, a.tool_calls))
+        self.assertEqual(out[0], out[1])
+        self.assertEqual(out[1][1:3], (f.setup.run.max_steps, "max_steps"))
+
+    def test_retries_a_failed_call_but_never_a_budget_stop(self):
+        from harness.rails.spend import BudgetExceeded, SpendMeter
+        from harness.types import ModelReply, Usage
+
+        class Flaky:
+            model_id = "stand-in-perfect"
+            calls = 0
+
+            def complete(self, system, messages, tools, max_tokens):
+                Flaky.calls += 1
+                if Flaky.calls == 1:
+                    raise ConnectionError("timeout")
+                return ModelReply("Fine.", [], Usage(), "end", self.model_id)
+        f = self.frame("langgraph", {"retries": 1})
+        f.parts["llm"] = Flaky()
+        a, _ = f.ask("Why do customers churn?")
+        self.assertEqual((a.raw_text, Flaky.calls), ("Fine.", 2))
+
+        class Priced(Flaky):
+            model_id = "m"
+        class Counting(SpendMeter):
+            checks = 0
+
+            def check(self, *args):
+                Counting.checks += 1
+                super().check(*args)
+        meter = Counting({"m": {"input": 1.0, "output": 5.0}}, run_cap_usd=0.0)
+        f = self.frame("langgraph", {"retries": 3}, spend=meter)
+        f.parts["llm"] = Priced()
+        Flaky.calls = 0
+        with self.assertRaises(BudgetExceeded):
+            f.ask("Why do customers churn?")
+        self.assertEqual((Flaky.calls, Counting.checks), (0, 1))   # stopped once, not retried

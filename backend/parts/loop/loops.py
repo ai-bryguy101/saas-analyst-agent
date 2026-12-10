@@ -1,5 +1,5 @@
 """Agent loops. tool_loop is our own loop (D2); one_shot is the cheapest
-baseline. A LangGraph loop can join later as a framework plug-in (H023)."""
+baseline. The LangGraph loop (H023, ADR-0018) is in langgraph_loop.py."""
 from __future__ import annotations
 
 from harness.registry import Part, register

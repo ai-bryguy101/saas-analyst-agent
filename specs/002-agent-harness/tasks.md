@@ -53,7 +53,7 @@ Input: [plan.md](plan.md), [spec.md](spec.md). `[P]` = can run in parallel.
 
 ## Framework notes
 - [ ] H022 [P] [US6] One note per slot in `docs/frameworks/`: how LangChain, LlamaIndex or LangGraph does it, what it saves, what it costs
-- [ ] H023 [US6] Framework plug-ins where cheap (first candidates: a LangChain text splitter as a chunker, LangGraph as an agent loop)
+- [ ] H023 [US6] Framework plug-ins where cheap (first candidates: a LangChain text splitter as a chunker, LangGraph as an agent loop). LangGraph loop done: `loop: langgraph`, ADR-0018; the LangChain splitter is still open
 
 ## Setup #1
 - [ ] H024 `setups/setup-001-baseline.yaml` naming the D1 to D9 picks; filled in as the 001 phases add each real part

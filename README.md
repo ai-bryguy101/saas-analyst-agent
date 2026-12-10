@@ -45,6 +45,8 @@ pip install pydantic PyYAML              # the harness needs only these two
 ./harness exam setups/stand-in-perfect.yaml
 ./harness grade                          # mark written answers right or wrong
 ./harness compare stand-in-perfect stand-in-perfect-one-shot stand-in-empty
+pip install -e 'backend[langgraph]'      # only for setups with loop: langgraph (ADR-0018)
+./harness exam setups/stand-in-perfect-langgraph.yaml
 ./harness setups                         # setup IDs and labels, with their parts
 ./harness log                            # run-log summary per setup
 PYTHONPATH=backend python3 -m unittest discover -s backend/tests

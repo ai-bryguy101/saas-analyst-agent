@@ -1,0 +1,287 @@
+{
+ "run_id": "2026-12-10-190515-stand-in-perfect-langgraph",
+ "setup": "stand-in-perfect-langgraph",
+ "started": "2026-12-10T19:05:15",
+ "code_version": "6e054b6+dirty",
+ "fingerprint": "217672bfa6af",
+ "answered": 52,
+ "right": 39,
+ "pending": 13,
+ "tuning": {
+  "right": 30,
+  "pending": 7,
+  "n": 37
+ },
+ "heldout": {
+  "right": 9,
+  "pending": 6,
+  "n": 15
+ },
+ "sources_ok_pct": 100.0,
+ "cost_total_usd": 0.0,
+ "cost_per_question_usd": 0.0,
+ "median_s": 0.001,
+ "p95_s": 0.002,
+ "per_fact": {
+  "GF01": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF02": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF03": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF04": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF05": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF06": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF07": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF08": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF09": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF10": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF11": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF12": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF13": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF14": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF15": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF16": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF17": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF18": {
+   "verdict": "pending",
+   "why": "waiting for your mark",
+   "sources_ok": true
+  },
+  "GF19": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF20": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF21": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF22": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF23": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF24": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF25": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF26": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF27": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF28": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF29": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF30": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF31": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF32": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF33": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF34": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF35": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF36": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF37": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF38": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF39": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF40": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF41": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF42": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF43": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF44": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF45": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF46": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF47": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF48": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF49": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF50": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF51": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  },
+  "GF52": {
+   "verdict": "right",
+   "why": "code check",
+   "sources_ok": true
+  }
+ }
+}

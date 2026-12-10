@@ -1,0 +1,16 @@
+# Same as stand-in-perfect, but the agent loop is LangGraph (ADR-0018).
+# Only the loop line differs, so the exam shows what the framework changes.
+name: stand-in-perfect-langgraph
+description: Perfect stand-in with LangGraph as the agent loop; compare with stand-in-perfect.
+corpus: {files: trails}
+parts:
+  llm: stand_in_perfect
+  embedder: hashed_words
+  tokenizer: whitespace
+  chunker: whole_file
+  retriever: keyword
+  reranker: none
+  store: memory
+  tools: doc_tools
+  prompts: minimal_v1
+  loop: langgraph

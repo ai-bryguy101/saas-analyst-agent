@@ -1,0 +1,108 @@
+{
+ "question": "How long was the November 5, 2017 outage?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "whole_file",
+    "retriever": "keyword",
+    "reranker": "none",
+    "store": "memory",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "langgraph"
+   },
+   "fingerprint": "217672bfa6af"
+  },
+  {
+   "t": 0.0006,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0009,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/app_logs/app-2017-11-04_05.dal-app03.log",
+   "passages": [
+    "data/raw/app_logs/app-2017-11-04_05.dal-app03.log#whole"
+   ]
+  },
+  {
+   "t": 0.0009,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/jira_export_2026-10/ENG.json",
+   "passages": [
+    "data/raw/jira_export_2026-10/ENG.json#whole"
+   ]
+  },
+  {
+   "t": 0.0009,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/wiki_confluence_export/ENG/Postmortem-2017-11-05-DB-pool-exhaustion.html",
+   "passages": [
+    "data/raw/wiki_confluence_export/ENG/Postmortem-2017-11-05-DB-pool-exhaustion.html#whole"
+   ]
+  },
+  {
+   "t": 0.0011,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0013,
+   "kind": "graph",
+   "slot": "loop",
+   "path": [
+    "model",
+    "tools",
+    "model"
+   ]
+  },
+  {
+   "t": 0.0013,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/app_logs/app-2017-11-04_05.dal-app03.log#whole",
+    "data/raw/jira_export_2026-10/ENG.json#whole",
+    "data/raw/wiki_confluence_export/ENG/Postmortem-2017-11-05-DB-pool-exhaustion.html#whole"
+   ],
+   "dropped": []
+  }
+ ]
+}

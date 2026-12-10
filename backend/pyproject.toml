@@ -9,6 +9,10 @@ dependencies = [
   "psycopg[binary]>=3.1",
 ]
 
+[project.optional-dependencies]
+# Only for setups that pick `loop: langgraph` (ADR-0018).
+langgraph = ["langgraph>=1.3,<2"]
+
 [project.scripts]
 harness = "harness.cli:main"
 
