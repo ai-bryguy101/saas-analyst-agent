@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCR vs vision reader</title>
+<meta name="claude:search" content="A side-by-side test of two ways to read text from images: Tesseract OCR and a vision model. Pick a receipt, fax, whiteboard photo, handwritten scan or scanned PDF to see the picture, the answer key and both readers' text, with wrong words highlighted. Score tables show character error rate, numbers read right, trap tests, cost and time. Black and white with one mint field.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--mint:#b8f5d0;--mi:light-dark(#000,#b8f5d0);--soft:light-dark(#f2f2f2,#161616);--line:light-dark(#d6d6d6,#333);--mut:light-dark(#555,#aaa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px}
+p{max-width:68ch;margin:.3em 0 .8em}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut);font-size:14px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:18px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+nav a{color:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:2px solid var(--ink)}
+.field{background:var(--mint);color:#000;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.field .big{font:700 clamp(54px,9vw,112px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.field .vs{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
+.field .vs div{font-size:15px}
+.field .lab{font-size:15px;max-width:34ch}
+.chart{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 12px;align-items:center;margin:10px 0}
+.bar .nm{font-size:14px;grid-row:span 2}
+.bar .t{height:14px;display:flex;align-items:center;gap:8px;font-size:13px}
+.bar .t i{display:block;height:100%;min-width:2px}
+.o i{background:var(--ink)}.v i{background:var(--mint);outline:1px solid var(--mi)}
+.key{display:flex;gap:16px;font-size:13px;margin-top:6px}
+.key b{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* viewer */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+label{font-size:14px;display:grid;gap:4px}
+select,button{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+#file{max-width:100%;width:30em}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin:6px 0 14px;font-size:15px}
+.stats b{font:700 22px "Space Grotesk",sans-serif}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{border-top:2px solid var(--ink);padding-top:8px}
+.col h3{display:flex;justify-content:space-between;gap:8px;font-size:17px}
+.col h3 span{font:500 13px Inter,sans-serif;color:var(--mut)}
+.txt{font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:normal;max-height:560px;overflow:auto;background:var(--soft);padding:10px;overflow-wrap:anywhere}
+.txt .bad{background:var(--ink);color:var(--bg);padding:0 2px}
+.txt s{text-decoration-thickness:2px}
+.txt .mk{font-size:11px;background:var(--mint);color:#000;padding:0 3px;margin-left:3px}
+.pic img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
+.pg{display:flex;gap:6px;margin:6px 0}
+.desc{font-size:14px;background:var(--soft);padding:10px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.n{font-variant-numeric:tabular-nums}
+.pass{background:var(--mint);color:#000;padding:1px 8px;font-weight:600;white-space:nowrap}
+.fail{background:var(--ink);color:var(--bg);padding:1px 8px;font-weight:600;white-space:nowrap}
+.dis td:nth-child(n+2){font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+svg text{font:13px Inter,sans-serif;fill:currentColor}
+.mintband{background:var(--mint);color:#000}
+.mintband .mut{color:#333}
+ul{padding-left:1.2em;max-width:70ch}li{margin:.35em 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<nav class="scroll"><a href="#viewer">Side by side</a><a href="#traps">Trap tests</a><a href="#how">How each reader works</a><a href="#cost">Cost and time</a><a href="#means">What it means</a><a href="#method">Method</a></nav>
+
+<header class="hero">
+ <div class="field">
+  <h1>The vision reader got 1,264 of 1,265 numbers right. OCR got 639.</h1>
+  <div class="vs"><div><span class="big">0.5%</span><br>vision error rate</div><div><span class="big">21.5%</span><br>OCR error rate</div></div>
+  <p class="lab">153 files, 177 pages. Vision column = Claude stand-in, not Haiku. No API key was set, so Haiku did not run. Haiku can score lower.</p>
+ </div>
+ <div class="chart">
+  <h3>Character error rate by image type</h3>
+  <p class="mut">Lower is better. 0% = every character right.</p>
+  <div id="bars"></div>
+  <div class="key"><span><b style="background:var(--ink)"></b>Tesseract OCR</span><span><b style="background:var(--mint);outline:1px solid var(--mi)"></b>Vision (stand-in)</span></div>
+ </div>
+</header>
+
+<section class="band" id="viewer"><div class="wrap">
+ <h2>Pick an image and see where the readers differ</h2>
+ <p>Each column shows one text. A black box marks a word that is wrong or extra, compared to the answer key. A struck-out word is a crossed-out word that the reader marked.</p>
+ <div class="tools">
+  <label for="kind">Image type<select id="kind"></select></label>
+  <label for="sort">Order<select id="sort"><option value="dis">Most disagreements first</option><option value="name">By name</option></select></label>
+  <label for="file">File<select id="file"></select></label>
+ </div>
+ <div class="stats" id="stats"></div>
+ <div class="grid">
+  <div class="col pic"><h3>Picture <span id="pgn"></span></h3><div class="pg" id="pg"></div><img id="img" alt="Selected page"></div>
+  <div class="col"><h3>Answer key <span>from the generator</span></h3><div class="txt" id="tk"></div></div>
+  <div class="col"><h3>Tesseract OCR <span id="so"></span></h3><div class="txt" id="to"></div></div>
+  <div class="col"><h3>Vision (stand-in) <span id="sv"></span></h3><div class="txt" id="tv"></div><div class="desc" id="desc"></div></div>
+ </div>
+ <h3 style="margin-top:22px">Numbers, dates and codes the two readers wrote differently</h3>
+ <div class="scroll"><table class="dis stack" id="dis"><thead><tr><th>#</th><th>OCR wrote</th><th>Vision wrote</th><th>Matches the key</th></tr></thead><tbody></tbody></table></div>
+ <p class="mut" id="disnote"></p>
+</div></section>
+
+<section class="band mintband" id="traps"><div class="wrap two">
+ <div>
+  <h2>Trap tests</h2>
+  <p>A trap is a spot built to fool a reader. Two of them hold answers for exam questions GF20 and GF21.</p>
+  <div class="scroll"><table class="stack" id="trapt"><thead><tr><th>Test</th><th>OCR</th><th>Vision</th></tr></thead><tbody></tbody></table></div>
+ </div>
+ <div>
+  <h3>When the readers disagreed, who matched the key?</h3>
+  <div id="who"></div>
+  <p class="mut">674 numbers, dates or codes differ between the two readers. OCR never matched the key where the vision reader did not. "Neither" is mostly OCR noise, such as "$35" read from a fax speck, where the vision reader wrote nothing.</p>
+  <h3>Both readers miss the old PO</h3>
+  <p>The fax prints PO465725 with the letter O. Both readers wrote P0465725 with a zero. In this fax font, O and 0 have the same pixels. No reader can fix this from the picture. The parser must check the number against the EDI 850 record.</p>
+ </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+ <h2>How each reader works</h2>
+ <svg id="flow" width="100%" height="230" role="img" aria-label="Diagram: one image goes to two readers. OCR finds letter shapes line by line and gives plain text. The vision model reads the whole page and gives exact text with marks plus a description. Both are compared to the answer key."></svg>
+ <div class="two">
+  <div>
+   <h3>Tesseract OCR</h3>
+   <p>OCR means optical character recognition. Tesseract finds blocks of text on the page. It cuts each block into lines and each line into letter shapes. It matches each shape to a letter. It does not know what the page is about.</p>
+   <p>Tilt and noise break the line finder. On the tilted receipts, it dropped the item lines and the total. It cannot mark a crossed-out word, because its output is plain text.</p>
+  </div>
+  <div>
+   <h3>Vision model</h3>
+   <p>A vision model is a language model that also takes pictures. It reads the whole page at once. It uses context, so a tilted receipt is still a receipt.</p>
+   <p>It gives two fields: the exact text, with marks such as [crossed out: 2/11], and a short description. Context can also hurt: a model can "fix" a word to what it expects. The PO465725 miss shows this risk.</p>
+  </div>
+ </div>
+ <p><b>Character error rate (CER):</b> the number of single-character edits that change the reader's text into the key, divided by the key's length. Spacing is ignored, because column alignment does not change meaning.</p>
+</div></section>
+
+<section class="band" id="cost" style="border-top:2px solid var(--ink)"><div class="wrap">
+ <h2>Cost and time</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Reader</th><th>Cost for 177 pages</th><th>Time</th><th>Notes</th></tr></thead><tbody>
+  <tr><td>Tesseract 5.3.4</td><td class="n">$0</td><td class="n">51 s CPU, 13 s on 4 cores</td><td>Runs on any machine, the Mac included. Default settings, no deskew.</td></tr>
+  <tr><td>Vision, Claude stand-in</td><td class="n">No bill</td><td>Not measured fairly</td><td>Ran inside this work session in 6 parallel batches. Not the model the app will use.</td></tr>
+  <tr><td>Haiku 5.5 (planned)</td><td class="n">about $0.07</td><td>Not run</td><td>Estimate: about 336K input and 71K output tokens at $0.10 / $0.50 per million. Not measured.</td></tr>
+  <tr><td>Haiku 4.5 (older)</td><td class="n">about $0.69</td><td>Not run</td><td>Same token estimate at $1 / $5 per million.</td></tr>
+ </tbody></table></div>
+ <p class="mut">Both Haiku costs fit far under the $2 stop line and the $10 project cap.</p>
+</div></section>
+
+<section class="band" id="means" style="border-top:2px solid var(--ink)"><div class="wrap two">
+ <div>
+  <h2>What it means</h2>
+  <ul>
+   <li>The vision reader beat OCR on every image type. The gap is widest on receipts and faxes.</li>
+   <li>Only the vision reader caught the crossed-out 2/11. That date is the GF21 answer.</li>
+   <li>Most of the vision reader's 184 character edits are layout: shorter dash lines on receipts and a skipped "RECEIVED" stamp on PDFs.</li>
+   <li>Both readers need a code check for codes like PO numbers. Pixels alone cannot tell O from 0 here.</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Limits of this test</h2>
+  <ul>
+   <li>The vision column is a stand-in. Haiku is a smaller model and can make more errors. Run it with a key before you trust these numbers for Haiku.</li>
+   <li>The images come from the generator, with clean fonts. Real scans are harder for both readers.</li>
+   <li>OCR ran with default settings. Deskew and cleanup would raise its score. I did not try that.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="method" style="border-top:2px solid var(--ink)"><div class="wrap">
+ <h2>Method</h2>
+ <p>I rebuilt the answer key by running the data generator again with seed 42 and saving every text it drew. All 153 rebuilt files match data/raw byte for byte, so the key is exact. Scripts and results are in bench/image_readers on branch claude/project-thread-2lnauc.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=x=>(x*100).toFixed(x<0.01&&x>0?2:1)+"%";
+let D=[],S=null,cur=null,page=0;
+
+function tokens(t){ // words with line breaks; [crossed out: X] becomes one struck token
+  t=t.replace(/\[crossed out:\s*([^\]]*)\]/g,(m,x)=>"⟦"+x.replace(/\s+/g," ")+"⟧").replace(/\f/g,"\n");
+  const out=[];
+  for(const line of t.split("\n")){const w=line.split(/\s+/).filter(Boolean);if(!w.length)continue;w.forEach((x,i)=>out.push({w:x,nl:i===0&&out.length>0}))}
+  return out;
+}
+const bare=w=>w.replace(/[⟦⟧]/g,"").replace(/ /g," ");
+function diff(hyp,ref){ // LCS on words; returns flags for hyp tokens that are not in the common subsequence
+  const a=hyp.map(t=>bare(t.w)),b=ref.map(t=>bare(t.w)),n=a.length,m=b.length;
+  const L=new Int32Array((n+1)*(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i*(m+1)+j]=a[i]===b[j]?L[(i+1)*(m+1)+j+1]+1:Math.max(L[(i+1)*(m+1)+j],L[i*(m+1)+j+1]);
+  const ok=new Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){ok[i]=true;i++;j++}else if(L[(i+1)*(m+1)+j]>=L[i*(m+1)+j+1])i++;else j++}
+  return {ok,common:L[0],missing:m-L[0]};
+}
+function render(toks,ok){
+  return toks.map((t,i)=>{let w=t.w.startsWith("⟦")?"<s>"+esc(bare(t.w))+"</s><span class=mk>crossed out</span>":esc(t.w);
+    if(ok&&!ok[i])w="<span class=bad>"+w+"</span>";return (t.nl?"<br>":(i?" ":""))+w}).join("");
+}
+function show(){
+  const f=D.find(r=>r.rel===$("file").value);if(!f)return;
+  if(cur!==f){cur=f;page=0}
+  const k=tokens(f.key),o=tokens(f.ocr),v=tokens(f.vis),dO=diff(o,k),dV=diff(v,k);
+  $("tk").innerHTML=render(k);$("to").innerHTML=render(o,dO.ok);$("tv").innerHTML=render(v,dV.ok);
+  const bo=dO.ok.filter(x=>!x).length,bv=dV.ok.filter(x=>!x).length;
+  $("so").textContent=bo+" wrong, "+dO.missing+" missed";$("sv").textContent=bv+" wrong, "+dV.missing+" missed";
+  $("stats").innerHTML=`<span>CER OCR <b>${pct(f.cer_o)}</b></span><span>CER vision <b>${pct(f.cer_v)}</b></span><span>Numbers right, OCR <b>${f.n_o}/${f.n_t}</b></span><span>Numbers right, vision <b>${f.n_v}/${f.n_t}</b></span>`;
+  $("pg").innerHTML=f.img.length>1?f.img.map((_,i)=>`<button type=button data-p="${i}" aria-pressed="${i===page}">Page ${i+1}</button>`).join(""):"";
+  $("pgn").textContent=f.img.length>1?`page ${page+1} of ${f.img.length}`:"";
+  $("img").src="img/"+f.img[page];$("img").alt="Page "+(page+1)+" of "+f.rel;
+  $("desc").innerHTML="<b>Vision description:</b> "+esc(f.desc[page]||"");
+  const rw={ocr:"OCR",vision:"Vision",neither:"Neither",both:"Both"};
+  $("dis").tBodies[0].innerHTML=f.dis.length?f.dis.map((d,i)=>`<tr><td>${i+1}</td><td>${d.ocr?esc(d.ocr):"(nothing)"}</td><td>${d.vision?esc(d.vision):"(nothing)"}</td><td>${rw[d.right]}</td></tr>`).join(""):`<tr><td colspan=4>No differences on numbers, dates or codes in this file.</td></tr>`;
+  $("disnote").textContent=f.rel;
+}
+function fill(){
+  const k=$("kind").value,keep=$("file").value;
+  let rows=D.filter(r=>k==="all"||r.kind===k);
+  rows=$("sort").value==="dis"?rows.slice().sort((a,b)=>b.dis.length-a.dis.length||a.rel.localeCompare(b.rel)):rows.slice().sort((a,b)=>a.rel.localeCompare(b.rel));
+  $("file").innerHTML=rows.map(r=>`<option value="${esc(r.rel)}">${esc(r.rel.split("/").pop())} (${r.dis.length} diff)</option>`).join("");
+  if(rows.some(r=>r.rel===keep))$("file").value=keep;
+  show();
+}
+function bars(){
+  const kinds=Object.entries(S.by_kind),mx=Math.max(...kinds.map(([,b])=>b.cer_ocr));
+  $("bars").innerHTML=kinds.map(([n,b])=>`<div class=bar><span class=nm>${esc(n)}<br><span class=mut>${b.files} files</span></span><span class="t o"><i style="width:${b.cer_ocr/mx*80}%"></i>${pct(b.cer_ocr)}</span><span class="t v"><i style="width:${b.cer_vision/mx*80}%"></i>${pct(b.cer_vision)}</span></div>`).join("");
+  $("trapt").tBodies[0].innerHTML=S.traps.map(t=>{const c=x=>typeof x==="number"?`<span class="${x===t.out_of?"pass":"fail"}">${x} of ${t.out_of}</span>`:`<span class="${x?"pass":"fail"}">${x?"Pass":"Fail"}</span>`;return `<tr><td>${esc(t.test)}</td><td>${c(t.ocr)}</td><td>${c(t.vision)}</td></tr>`}).join("");
+  const w=S.disagreement_right,tot=Object.values(w).reduce((a,b)=>a+b,0),rows=[["Vision",w.vision||0],["OCR",w.ocr||0],["Both",w.both||0],["Neither",w.neither||0]];
+  $("who").innerHTML=rows.map(([n,v])=>`<div class=bar><span class=nm>${n}</span><span class="t o"><i style="width:${v/tot*80}%"></i>${v}</span></div>`).join("");
+}
+function flow(){
+  const svg=$("flow"),W=svg.clientWidth||700,h=230,bx=(x,y,w,t1,t2,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="54" fill="${fill}" stroke="currentColor" stroke-width="1.5"/><text x="${x+10}" y="${y+22}" font-weight="600" style="fill:${fill==="var(--mint)"?"#000":"currentColor"}">${t1}</text><text x="${x+10}" y="${y+42}" style="fill:${fill==="var(--mint)"?"#000":"currentColor"}">${t2}</text>`;
+  const c=Math.max(130,(W-60)/4),x1=0,x2=c+20,x3=2*c+40,x4=3*c+60>W-c?W-c:3*c+60;
+  const ar=(xa,ya,xb,yb)=>`<line x1="${xa}" y1="${ya}" x2="${xb}" y2="${yb}" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>`;
+  if(W<560){svg.setAttribute("height",420);svg.innerHTML=`<defs><marker id=ah viewBox="0 0 10 10" refX=9 refY=5 markerWidth=7 markerHeight=7 orient=auto><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`+bx(0,0,W-2,"Image","receipt, fax, photo, scan","var(--bg)")+ar(W/4,56,W/4,100)+ar(3*W/4,56,3*W/4,100)+bx(0,104,W/2-8,"OCR","shapes to letters","var(--bg)")+bx(W/2+6,104,W/2-8,"Vision model","reads whole page","var(--mint)")+ar(W/4,160,W/4,204)+ar(3*W/4,160,3*W/4,204)+bx(0,208,W/2-8,"Plain text","no marks","var(--bg)")+bx(W/2+6,208,W/2-8,"Text + marks","+ description","var(--mint)")+ar(W/2,264,W/2,320)+bx(0,324,W-2,"Compare to answer key","CER, numbers, traps","var(--bg)");return}
+  svg.setAttribute("height",h);
+  svg.innerHTML=`<defs><marker id=ah viewBox="0 0 10 10" refX=9 refY=5 markerWidth=7 markerHeight=7 orient=auto><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`
+   +bx(x1,88,c-10,"Image","receipt, fax, photo","var(--bg)")
+   +ar(c-10,104,x2,46)+ar(c-10,128,x2,176)
+   +bx(x2,20,c,"Tesseract OCR","shapes to letters","var(--bg)")+bx(x2,150,c,"Vision model","reads whole page","var(--mint)")
+   +ar(x2+c,47,x3,47)+ar(x2+c,177,x3,177)
+   +bx(x3,20,c,"Plain text","no strike marks","var(--bg)")+bx(x3,150,c,"Text + marks","+ description","var(--mint)")
+   +ar(x3+c,47,x4,104)+ar(x3+c,177,x4,128)
+   +bx(x4,88,Math.min(c,W-x4-2),"Answer key test","CER, numbers, traps","var(--bg)");
+}
+const ro=new ResizeObserver(flow);ro.observe($("flow"));
+$("kind").onchange=fill;$("sort").onchange=fill;$("file").onchange=show;
+$("pg").onclick=e=>{const b=e.target.closest("button");if(b){page=+b.dataset.p;show()}};
+Promise.all([fetch("summary.json").then(r=>r.json()),fetch("data.json").then(r=>r.json())]).then(([s,d])=>{
+  S=s;D=d;bars();
+  $("kind").innerHTML=`<option value="all">All types (${D.length})</option>`+Object.entries(S.by_kind).map(([n,b])=>`<option value="${esc(n)}">${esc(n)} (${b.files})</option>`).join("");
+  fill();$("file").value="fax_server/inbound/FAX_20200706_103315_TRICOPW.tif";show();
+}).catch(e=>{$("stats").textContent="Could not load the data: "+e.message});
+}
+</script>
+</body></html>

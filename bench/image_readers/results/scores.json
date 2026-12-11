@@ -1,0 +1,6669 @@
+{
+ "files": {
+  "expenses/receipts/receipt_20160207_0845_59.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.5963,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.23,
+   "disagreements": [
+    {
+     "ocr": "92/07/2016",
+     "vision": "02/07/2016",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "15.99",
+     "vision": "15.90",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "15.90",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "47.69",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20160208_1628_29.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.5941,
+   "cer_vision": 0.0118,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.22,
+   "disagreements": [
+    {
+     "ocr": "98g",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "55.85",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "55.85",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "55.85",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "****6988",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20160310_0931_50.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6606,
+   "cer_vision": 0.0121,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.17,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "118.49",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "118.49",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "118.49",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "355.47",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20160506_1812_42.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6543,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.23,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "49.95",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "49.95",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "49.95",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "149.85",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20160619_2117_58.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.677,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 1,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": "96/19/2016",
+     "vision": "06/19/2016",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "****7995",
+     "vision": "****1885",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "15.47",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "15.47",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "15.47",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "46.42",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20160903_1229_26.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.5732,
+   "cer_vision": 0.0122,
+   "numbers_total": 10,
+   "numbers_ocr": 4,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.17,
+   "disagreements": [
+    {
+     "ocr": "99/03/2016",
+     "vision": "09/03/2016",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "25.18",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "25.18",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "25.18",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "75.54",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20161001_0721_02.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6582,
+   "cer_vision": 0.0127,
+   "numbers_total": 10,
+   "numbers_ocr": 1,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.23,
+   "disagreements": [
+    {
+     "ocr": "40/01/2016",
+     "vision": "10/01/2016",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "97:21",
+     "vision": "07:21",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "9.55",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "9.55",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "9.55",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "28.66",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20161206_1925_24.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6882,
+   "cer_vision": 0.0118,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.21,
+   "disagreements": [
+    {
+     "ocr": "*6596",
+     "vision": "****6596",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "60.88",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "60.88",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "60.88",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "182.63",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20161210_1851_05.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6424,
+   "cer_vision": 0.0121,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "41.54",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "41.54",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "41.54",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "124.63",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20161222_2244_47.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6402,
+   "cer_vision": 0.0122,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "22.98",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "22.98",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "22.98",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "68.95",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20170920_1808_28.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6606,
+   "cer_vision": 0.0121,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.21,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "138.66",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "138.66",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "138.66",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "415.99",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20180312_2127_46.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6584,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.24,
+   "disagreements": [
+    {
+     "ocr": "3/12/2018",
+     "vision": "03/12/2018",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "11.69",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "11.69",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "11.69",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "35.08",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20180329_1847_10.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.679,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 1,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": "83/29/2018",
+     "vision": "03/29/2018",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "***86934",
+     "vision": "****6234",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "91.49",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "91.49",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "91.49",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "274.46",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20180624_1503_13.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6707,
+   "cer_vision": 0.0122,
+   "numbers_total": 10,
+   "numbers_ocr": 1,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": "96/24/2018",
+     "vision": "06/24/2018",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "*6623",
+     "vision": "****6623",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "13.19",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "13.19",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "13.19",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "39.58",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20180803_1215_53.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6456,
+   "cer_vision": 0.0127,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "7.29",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "7.29",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "7.29",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "21.87",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20181219_2242_21.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6213,
+   "cer_vision": 0.0118,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.22,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "30.98",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "30.98",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "30.98",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "92.95",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20190305_1011_56.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.8137,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 0,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.22,
+   "disagreements": [
+    {
+     "ocr": "93/05/2019",
+     "vision": "03/05/2019",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "10:44",
+     "vision": "10:11",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "16.11",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "16.11",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "16.11",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "48.32",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "****6966",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20190306_1728_15.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6584,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 1,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": "93/06/2019",
+     "vision": "03/06/2019",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "*4698",
+     "vision": "****4698",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "6.55",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "6.55",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "6.55",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "19.65",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20190423_0722_25.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6412,
+   "cer_vision": 0.0118,
+   "numbers_total": 10,
+   "numbers_ocr": 1,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": "94/23/2019",
+     "vision": "04/23/2019",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "97",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "322",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "83568",
+     "vision": "****3568",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "07:22",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "72.03",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "72.03",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "216.08",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20190605_2242_38.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6213,
+   "cer_vision": 0.0118,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "31.80",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "31.80",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "31.80",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "95.40",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20191031_1617_07.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.5529,
+   "cer_vision": 0.0118,
+   "numbers_total": 10,
+   "numbers_ocr": 4,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.21,
+   "disagreements": [
+    {
+     "ocr": "49/31/2019",
+     "vision": "10/31/2019",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "50.26",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "50.26",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "150.77",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20200319_0830_45.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6442,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.2,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "21.63",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "21.63",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "21.63",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "64.90",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20200415_1833_39.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6442,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "25.15",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "25.15",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "25.15",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "75.46",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20200422_0922_32.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6522,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "17.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "17.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "17.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "50.99",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20200429_0830_11.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6235,
+   "cer_vision": 0.0118,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.22,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "48.60",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "48.60",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "48.60",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "145.81",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20200612_1507_35.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6584,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": "96/12/2020",
+     "vision": "06/12/2020",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "18.75",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "18.75",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "18.75",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "56.25",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20201212_0927_30.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6235,
+   "cer_vision": 0.0118,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "60.24",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "60.24",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "60.24",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "180.72",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20210124_0902_01.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6584,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": "1/24/2021",
+     "vision": "01/24/2021",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "11.26",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "11.26",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "11.26",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "33.79",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20210212_2023_40.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6852,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": "92/12/2021",
+     "vision": "02/12/2021",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "75.50",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "75.50",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "75.50",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "226.49",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20210226_0944_43.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6585,
+   "cer_vision": 0.0122,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": "99:44",
+     "vision": "09:44",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "31.92",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "31.92",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "31.92",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "95.75",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20210407_1324_12.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.7988,
+   "cer_vision": 0.0122,
+   "numbers_total": 10,
+   "numbers_ocr": 1,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.18,
+   "disagreements": [
+    {
+     "ocr": "94/07/2022",
+     "vision": "04/07/2021",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "26.98",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "26.98",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "26.98",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "80.93",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "****9945",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20210526_1739_00.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6294,
+   "cer_vision": 0.0118,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": "95/26/2021",
+     "vision": "05/26/2021",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "49.95",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "49.95",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "49.95",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "149.86",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20210614_1310_22.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.7152,
+   "cer_vision": 0.0121,
+   "numbers_total": 10,
+   "numbers_ocr": 0,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": "96/14/2021",
+     "vision": "06/14/2021",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "13:19",
+     "vision": "13:10",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "*5602",
+     "vision": "****5602",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "121.75",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "121.75",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "121.75",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "365.24",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20220106_1910_49.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6562,
+   "cer_vision": 0.0125,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": "19:16",
+     "vision": "19:10",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "9.84",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "9.84",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "9.84",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "29.51",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20220301_0755_37.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6832,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 0,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": "93/02/2022",
+     "vision": "03/01/2022",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "67:56",
+     "vision": "07:55",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "82498",
+     "vision": "****2498",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "7.68",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "7.68",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "7.68",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "23.04",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20220502_2039_09.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6584,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.2,
+   "disagreements": [
+    {
+     "ocr": "95/02/2022",
+     "vision": "05/02/2022",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "11.94",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "11.94",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "11.94",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "35.82",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20220508_2220_23.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.7055,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 0,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": "95/08/2022",
+     "vision": "05/08/2022",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "22:29",
+     "vision": "22:20",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "*#429996",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "20.53",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "20.53",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "20.53",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "61.58",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "****9196",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20220626_1427_04.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6442,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.17,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "27.15",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "27.15",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "27.15",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "81.45",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20220801_0737_20.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.689,
+   "cer_vision": 0.0122,
+   "numbers_total": 10,
+   "numbers_ocr": 0,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": "98/61/2022",
+     "vision": "08/01/2022",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "7:37",
+     "vision": "07:37",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "*5516",
+     "vision": "****5516",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "18.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "18.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "18.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "54.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20221019_0940_36.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6564,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.19,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "15.85",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "15.85",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "15.85",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "47.55",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20221202_0827_57.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6606,
+   "cer_vision": 0.0121,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.19,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "41.77",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "41.77",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "41.77",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "125.30",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20230107_1247_06.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6937,
+   "cer_vision": 0.0125,
+   "numbers_total": 10,
+   "numbers_ocr": 1,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.18,
+   "disagreements": [
+    {
+     "ocr": "1/07/2023",
+     "vision": "01/07/2023",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "*9698",
+     "vision": "****9698",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "8.33",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "8.33",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "8.33",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "24.98",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20230302_0907_52.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6442,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "14.75",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "14.75",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "14.75",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "44.26",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20230608_1320_17.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6788,
+   "cer_vision": 0.0121,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": "96/08/2023",
+     "vision": "06/08/2023",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "107.08",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "107.08",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "107.08",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "321.24",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20240321_1752_31.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.7362,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 1,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": "93/21/2024",
+     "vision": "03/21/2024",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "13.81",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "13.81",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "13.81",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "41.44",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "****5999",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20240802_1854_54.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.7048,
+   "cer_vision": 0.012,
+   "numbers_total": 10,
+   "numbers_ocr": 0,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": "DePoT-1SH",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "9/02/2024",
+     "vision": "08/02/2024",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "16:54",
+     "vision": "18:54",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "###*9385",
+     "vision": "****9385",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "4.91",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "4.91",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "4.91",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "14.74",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20241217_1945_14.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6894,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.23,
+   "disagreements": [
+    {
+     "ocr": "84770",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "15.57",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "15.57",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "15.57",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "46.72",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "****4712",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20250419_0848_27.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6606,
+   "cer_vision": 0.0121,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "134.30",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "134.30",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "134.30",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "402.91",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20250622_1932_03.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6524,
+   "cer_vision": 0.0122,
+   "numbers_total": 10,
+   "numbers_ocr": 1,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.18,
+   "disagreements": [
+    {
+     "ocr": "86/22/2025",
+     "vision": "06/22/2025",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "****6",
+     "vision": "****6045",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "045",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "18.05",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "18.05",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "18.05",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "54.15",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20250722_2204_33.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6442,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "10.62",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "10.62",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "10.62",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "31.85",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20251102_1500_18.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6667,
+   "cer_vision": 0.0121,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.23,
+   "disagreements": [
+    {
+     "ocr": "11/62/2025",
+     "vision": "11/02/2025",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "112.11",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "112.11",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "112.11",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "336.34",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20251122_0838_34.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6606,
+   "cer_vision": 0.0121,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.15,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "151.90",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "151.90",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "151.90",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "455.69",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20251125_1053_16.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6646,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.2,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "11.25",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "11.25",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "11.25",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "33.74",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20251202_0710_48.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6456,
+   "cer_vision": 0.0127,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.19,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "4.79",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "4.79",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "4.79",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "14.38",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20260129_1736_19.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6584,
+   "cer_vision": 0.0124,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": "1/29/2026",
+     "vision": "01/29/2026",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "19.27",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "19.27",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "19.27",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "57.82",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20260420_1629_41.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6235,
+   "cer_vision": 0.0118,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.24,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "56.94",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "56.94",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "56.94",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "170.81",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20260825_1135_08.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6402,
+   "cer_vision": 0.0122,
+   "numbers_total": 10,
+   "numbers_ocr": 3,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.27,
+   "disagreements": [
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "14.36",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "14.36",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "14.36",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "43.08",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20260920_0816_51.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6294,
+   "cer_vision": 0.0118,
+   "numbers_total": 10,
+   "numbers_ocr": 2,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.21,
+   "disagreements": [
+    {
+     "ocr": "99/20/2026",
+     "vision": "09/20/2026",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "59.19",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "59.19",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "59.19",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "177.57",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20260921_1414_44.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.6687,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 1,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.16,
+   "disagreements": [
+    {
+     "ocr": "99/21/2026",
+     "vision": "09/21/2026",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "****g247",
+     "vision": "****8247",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "1",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "28.90",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "28.90",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "28.90",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "3",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "86.70",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "expenses/receipts/receipt_20261010_2251_55.jpg": {
+   "kind": "Receipts",
+   "pages": 1,
+   "cer_ocr": 0.3374,
+   "cer_vision": 0.0123,
+   "numbers_total": 10,
+   "numbers_ocr": 9,
+   "numbers_vision": 10,
+   "ocr_seconds": 0.28,
+   "disagreements": [
+    {
+     "ocr": "22:53",
+     "vision": "22:51",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20040306_080931_CopperfieldC.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.0741,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 7,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.54,
+   "disagreements": [
+    {
+     "ocr": "6-2004",
+     "vision": "MAR-06-2004",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$35",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "635.90",
+     "vision": "$35,635.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "MAR-96-2004",
+     "vision": "MAR-06-2004",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.902/002",
+     "vision": "P.002/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20040621_173616_PuebloUnifie.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0772,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 4,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.48,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P..001/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$17",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "096.00",
+     "vision": "$17,096.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20040801_173725_CoteHealthSy.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0772,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 4,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.36,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "001/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$38",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "344.00",
+     "vision": "$38,344.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20060427_102033_HarbortownMu.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.1928,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 11,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.68,
+   "disagreements": [
+    {
+     "ocr": "19375",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "50100",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "P.902/002",
+     "vision": "P.002/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20060503_095821_RiverbendCli.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0882,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 4,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.31,
+   "disagreements": [
+    {
+     "ocr": "03-2006..09:58",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "P.001/6001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "MAY-03-2006",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "09:58",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20060703_130307_OzarkSchoolD.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.0681,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 8,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.77,
+   "disagreements": [
+    {
+     "ocr": "JUL-03",
+     "vision": "JUL-03-2006",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "2006",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "2006",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "601/002",
+     "vision": "P.001/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "04-",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": null,
+     "vision": "JUL-03-2006",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20060826_160415_WestbrookAca.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.1286,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 5,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.44,
+   "disagreements": [
+    {
+     "ocr": "Joraa7asseaee",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "P.901/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20070312_161149_HeritageMuni.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.2027,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 10,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.64,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "TO0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "002/002",
+     "vision": "P.002/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20080416_174747_ShenandoahUn.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.2186,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 9,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.56,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.001",
+     "vision": "P.001/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$20,855",
+     "vision": "$20,855.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "00",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "002",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "T0:19375556100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20080601_125038_PlainsHealth.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.071,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 8,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.77,
+   "disagreements": [
+    {
+     "ocr": "JUN-601-2008",
+     "vision": "JUN-01-2008",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "TO0:19375550160",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "JUN-91-20908.12:50",
+     "vision": "JUN-01-2008",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "TO0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "12:50",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20080730_082540_ThreeHealthS.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0711,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 5,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.32,
+   "disagreements": [
+    {
+     "ocr": "98:25",
+     "vision": "08:25",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20090129_160202_UnionMunicip.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0806,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 5,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.3,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$15,607.90",
+     "vision": "$15,607.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20090210_151819_WoodHealthSy.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0605,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 6,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.44,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20090502_104852_NelsonHealth.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.1037,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 3,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.45,
+   "disagreements": [
+    {
+     "ocr": "02-2009/",
+     "vision": "MAY-02-2009",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "19375550190",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.901/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$24",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "250.00",
+     "vision": "$24,250.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20100113_133354_PhillipsHeal.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0837,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 3,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.34,
+   "disagreements": [
+    {
+     "ocr": "13-2010",
+     "vision": "JAN-13-2010",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.901/901",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$45",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "824.00",
+     "vision": "$45,824.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20100212_134355_SciotoTownsh.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0711,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 6,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.37,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "9",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20100628_113837_TillamookUni.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.0754,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 8,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.59,
+   "disagreements": [
+    {
+     "ocr": "T0:19875550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.901/002",
+     "vision": "P.001/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$2,993100",
+     "vision": "$2,993.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "JUN-28-2019",
+     "vision": "JUN-28-2010",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20100709_132434_RiversHealth.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.2056,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 10,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.71,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "2.0F",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "70:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "2",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20101011_082427_ClearwaterHe.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0797,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 5,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.33,
+   "disagreements": [
+    {
+     "ocr": "8:24",
+     "vision": "08:24",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20110426_113111_MuskingumTra.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.082,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 4,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.38,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.601/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$41",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "659.00",
+     "vision": "$41,659.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20120420_105830_WhiteUnivers.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0965,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 7,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.33,
+   "disagreements": []
+  },
+  "fax_server/inbound/FAX_20120722_131459_WexfordUnive.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.0838,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 9,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.73,
+   "disagreements": [
+    {
+     "ocr": "22-2012",
+     "vision": "JUL-22-2012",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "13114",
+     "vision": "13:14",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.901/002",
+     "vision": "P.001/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20120823_082810_PlainsPublic.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0909,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 4,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.29,
+   "disagreements": [
+    {
+     "ocr": "23-2012",
+     "vision": "AUG-23-2012",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375650100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$29",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "342.00",
+     "vision": "$29,342.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20121116_152946_Quillfeather.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0669,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 5,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.32,
+   "disagreements": [
+    {
+     "ocr": "TO0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$47",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "205.00",
+     "vision": "$47,205.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20130129_140322_RedstoneCoun.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.1098,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 4,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.42,
+   "disagreements": [
+    {
+     "ocr": "1",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P,901/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$51,,052",
+     "vision": "$51,052.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "00",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20130425_125657_OkaforHospit.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0827,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 4,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.43,
+   "disagreements": [
+    {
+     "ocr": "25-2013",
+     "vision": "APR-25-2013",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P,901/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20130827_150751_BayouPublicW.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0763,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 5,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.3,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P,g01/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20131108_153746_WexfordClini.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.0646,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 7,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.55,
+   "disagreements": [
+    {
+     "ocr": "1",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "5:37",
+     "vision": "15:37",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "TO0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.901/002",
+     "vision": "P.001/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "8-2013",
+     "vision": "NOV-08-2013",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P..902/002",
+     "vision": "P.002/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20140616_155939_ValleyAcadem.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.0629,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 7,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.69,
+   "disagreements": [
+    {
+     "ocr": "JUN-16-2014.15:59",
+     "vision": "JUN-16-2014",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "TO:19375550108",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P,001/002",
+     "vision": "P.001/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$59",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "307.00",
+     "vision": "$59,307.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "15:59",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20150504_155712_MarrowColleg.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0921,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 5,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.43,
+   "disagreements": [
+    {
+     "ocr": "4-2015",
+     "vision": "MAY-04-2015",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20150817_095843_AshfordColle.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.081,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 9,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.63,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "001/002",
+     "vision": "P.001/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "7",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "$17",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "533.00",
+     "vision": "$17,533.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20151108_134840_RedstoneClin.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.056,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 9,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.67,
+   "disagreements": [
+    {
+     "ocr": "8-2015",
+     "vision": "NOV-08-2015",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550160",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.601/002",
+     "vision": "P.001/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$40,545",
+     "vision": "$40,545.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "00",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20151211_171140_ClearwaterUn.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.0642,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 10,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.76,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "001/08",
+     "vision": "P.001/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20160707_134210_PinecrestCou.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0824,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 3,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.3,
+   "disagreements": [
+    {
+     "ocr": "7-2016",
+     "vision": "JUL-07-2016",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "TO0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P,901/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$33",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "046.09",
+     "vision": "$33,046.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20160905_154811_JimenezTrans.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0865,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 4,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.46,
+   "disagreements": [
+    {
+     "ocr": "05-2016",
+     "vision": "SEP-05-2016",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.901/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20161010_144245_GreatHealthS.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.084,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 3,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.43,
+   "disagreements": [
+    {
+     "ocr": "OCT-10-2616",
+     "vision": "OCT-10-2016",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375559100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.001/901",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$49",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "860.00",
+     "vision": "$49,860.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20170225_164432_ValleyPublic.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0732,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 5,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.42,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P,001/004",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20170428_110717_KeystonePubl.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0916,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 3,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.31,
+   "disagreements": [
+    {
+     "ocr": "APR-28",
+     "vision": "APR-28-2017",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "2017",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "T0:19375556100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P,.001/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$13",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "963.00",
+     "vision": "$13,963.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20170522_140719_GoodenoughTo.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.1074,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 4,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.35,
+   "disagreements": [
+    {
+     "ocr": "22-2017",
+     "vision": "MAY-22-2017",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "901/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20170910_100632_WexfordHealt.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0791,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 2,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.46,
+   "disagreements": [
+    {
+     "ocr": "SEP-10-2017,10:06",
+     "vision": "SEP-10-2017",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.901/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$47",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "861.00",
+     "vision": "$47,861.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "10:06",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20171113_102527_CollinsAcade.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.1151,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 4,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.3,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "901/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "M1",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "$6",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "110.00",
+     "vision": "$6,110.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20180203_112910_YamamotoMedi.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.0917,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 7,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.72,
+   "disagreements": [
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.001/902",
+     "vision": "P.001/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$50",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "363.00",
+     "vision": "$50,363.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "FEB-03",
+     "vision": "FEB-03-2018",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "2018",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "41:29",
+     "vision": "11:29",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20180509_144612_JuniperMedic.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0659,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 5,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.42,
+   "disagreements": [
+    {
+     "ocr": "09-2018",
+     "vision": "MAY-09-2018",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "TO0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20180625_141820_JohanssonHea.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0866,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 3,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.45,
+   "disagreements": [
+    {
+     "ocr": "25-2018",
+     "vision": "JUN-25-2018",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P,.001/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "$24",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "004.00",
+     "vision": "$24,004.00",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20190219_080511_QuarrySchool.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.1989,
+   "cer_vision": 0.0,
+   "numbers_total": 13,
+   "numbers_ocr": 9,
+   "numbers_vision": 13,
+   "ocr_seconds": 0.63,
+   "disagreements": [
+    {
+     "ocr": "98:05",
+     "vision": "08:05",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.001/00",
+     "vision": "P.001/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "8",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "05",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": null,
+     "vision": "08:05",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20190719_093708_MaplewoodCou.tif": {
+   "kind": "Faxes",
+   "pages": 1,
+   "cer_ocr": 0.0934,
+   "cer_vision": 0.0,
+   "numbers_total": 7,
+   "numbers_ocr": 5,
+   "numbers_vision": 7,
+   "ocr_seconds": 0.47,
+   "disagreements": [
+    {
+     "ocr": "TO:193755501600",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P..901/001",
+     "vision": "P.001/001",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "fax_server/inbound/FAX_20200706_103315_TRICOPW.tif": {
+   "kind": "Faxes",
+   "pages": 2,
+   "cer_ocr": 0.0668,
+   "cer_vision": 0.0018,
+   "numbers_total": 18,
+   "numbers_ocr": 10,
+   "numbers_vision": 17,
+   "ocr_seconds": 0.66,
+   "disagreements": [
+    {
+     "ocr": "JUL-O6-2020",
+     "vision": "JUL-06-2020",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.901/002",
+     "vision": "P.001/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "06/30/2026",
+     "vision": "06/30/2020",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "JUL-96-2029",
+     "vision": "JUL-06-2020",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "7T0:19375550100",
+     "vision": "TO:19375550100",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    },
+    {
+     "ocr": "P.902/002",
+     "vision": "P.002/002",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "legal_contracts/scanned/Calloway_MSA_2013_signed.pdf": {
+   "kind": "Scanned PDFs",
+   "pages": 2,
+   "cer_ocr": 0.0114,
+   "cer_vision": 0.0057,
+   "numbers_total": 24,
+   "numbers_ocr": 24,
+   "numbers_vision": 24,
+   "ocr_seconds": 1.12,
+   "disagreements": []
+  },
+  "legal_contracts/scanned/ClearwaterUnifiedSchools_MSA_2016_signed.pdf": {
+   "kind": "Scanned PDFs",
+   "pages": 2,
+   "cer_ocr": 0.0127,
+   "cer_vision": 0.0057,
+   "numbers_total": 24,
+   "numbers_ocr": 24,
+   "numbers_vision": 24,
+   "ocr_seconds": 1.24,
+   "disagreements": []
+  },
+  "legal_contracts/scanned/CooperMechanicalCo_MSA_2012_signed.pdf": {
+   "kind": "Scanned PDFs",
+   "pages": 2,
+   "cer_ocr": 0.0128,
+   "cer_vision": 0.0058,
+   "numbers_total": 24,
+   "numbers_ocr": 24,
+   "numbers_vision": 24,
+   "ocr_seconds": 1.09,
+   "disagreements": []
+  },
+  "legal_contracts/scanned/KeystoneBuildersCo_MSA_2017_signed.pdf": {
+   "kind": "Scanned PDFs",
+   "pages": 2,
+   "cer_ocr": 0.0148,
+   "cer_vision": 0.0058,
+   "numbers_total": 24,
+   "numbers_ocr": 24,
+   "numbers_vision": 24,
+   "ocr_seconds": 1.27,
+   "disagreements": []
+  },
+  "legal_contracts/scanned/RiverbendUnifiedSchools_MSA_2013_signed.pdf": {
+   "kind": "Scanned PDFs",
+   "pages": 2,
+   "cer_ocr": 0.012,
+   "cer_vision": 0.006,
+   "numbers_total": 24,
+   "numbers_ocr": 24,
+   "numbers_vision": 24,
+   "ocr_seconds": 1.04,
+   "disagreements": []
+  },
+  "legal_contracts/scanned/RiverbendUnifiedServices_MSA_2012_signed.pdf": {
+   "kind": "Scanned PDFs",
+   "pages": 2,
+   "cer_ocr": 0.0134,
+   "cer_vision": 0.0057,
+   "numbers_total": 24,
+   "numbers_ocr": 24,
+   "numbers_vision": 24,
+   "ocr_seconds": 1.12,
+   "disagreements": []
+  },
+  "legal_contracts/scanned/TriCountyPublicWorks_MSA_2020_signed.pdf": {
+   "kind": "Scanned PDFs",
+   "pages": 2,
+   "cer_ocr": 0.0175,
+   "cer_vision": 0.0061,
+   "numbers_total": 24,
+   "numbers_ocr": 24,
+   "numbers_vision": 24,
+   "ocr_seconds": 0.9,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_1255.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0732,
+   "cer_vision": 0.0,
+   "numbers_total": 3,
+   "numbers_ocr": 3,
+   "numbers_vision": 3,
+   "ocr_seconds": 0.26,
+   "disagreements": [
+    {
+     "ocr": "22",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    }
+   ]
+  },
+  "photos/whiteboard/IMG_1256.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0357,
+   "cer_vision": 0.0,
+   "numbers_total": 4,
+   "numbers_ocr": 4,
+   "numbers_vision": 4,
+   "ocr_seconds": 0.25,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_2230.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.31,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_4012.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0333,
+   "cer_vision": 0.0,
+   "numbers_total": 2,
+   "numbers_ocr": 2,
+   "numbers_vision": 2,
+   "ocr_seconds": 0.27,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_4055.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.24,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_4471.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0267,
+   "cer_vision": 0.0,
+   "numbers_total": 9,
+   "numbers_ocr": 8,
+   "numbers_vision": 9,
+   "ocr_seconds": 0.41,
+   "disagreements": [
+    {
+     "ocr": "SAT-24",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": "4",
+     "vision": null,
+     "ocr_in_key": false,
+     "vision_in_key": false,
+     "right": "neither"
+    },
+    {
+     "ocr": null,
+     "vision": "2/11",
+     "ocr_in_key": false,
+     "vision_in_key": true,
+     "right": "vision"
+    }
+   ]
+  },
+  "photos/whiteboard/IMG_4807.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0161,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.24,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_5178.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 3,
+   "numbers_ocr": 3,
+   "numbers_vision": 3,
+   "ocr_seconds": 0.26,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_5792.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.24,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_6015.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0161,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.23,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_7246.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 4,
+   "numbers_ocr": 4,
+   "numbers_vision": 4,
+   "ocr_seconds": 0.29,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_7308.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.24,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_9527.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 2,
+   "numbers_ocr": 2,
+   "numbers_vision": 2,
+   "ocr_seconds": 0.27,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_9732.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.24,
+   "disagreements": []
+  },
+  "photos/whiteboard/IMG_9774.jpg": {
+   "kind": "Whiteboard photos",
+   "pages": 1,
+   "cer_ocr": 0.0484,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.29,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20120127_10.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0185,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.2,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20120621_03.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0175,
+   "cer_vision": 0.0,
+   "numbers_total": 4,
+   "numbers_ocr": 4,
+   "numbers_vision": 4,
+   "ocr_seconds": 0.2,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20121020_22.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.2,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20121022_12.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0282,
+   "cer_vision": 0.0,
+   "numbers_total": 1,
+   "numbers_ocr": 1,
+   "numbers_vision": 1,
+   "ocr_seconds": 0.21,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20121026_17.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 4,
+   "numbers_ocr": 4,
+   "numbers_vision": 4,
+   "ocr_seconds": 0.2,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20150309_13.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0185,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.29,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20150718_01.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 2,
+   "numbers_ocr": 2,
+   "numbers_vision": 2,
+   "ocr_seconds": 0.2,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20150920_09.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0185,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.21,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20170322_08.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.2,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20170616_14.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 2,
+   "numbers_ocr": 2,
+   "numbers_vision": 2,
+   "ocr_seconds": 0.25,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20170623_04.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.037,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.29,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20171216_20.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 1,
+   "numbers_ocr": 1,
+   "numbers_vision": 1,
+   "ocr_seconds": 0.22,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20180914_00.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.19,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20190725_02.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0161,
+   "cer_vision": 0.0,
+   "numbers_total": 2,
+   "numbers_ocr": 2,
+   "numbers_vision": 2,
+   "ocr_seconds": 0.29,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20200310_05.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 0,
+   "numbers_ocr": 0,
+   "numbers_vision": 0,
+   "ocr_seconds": 0.2,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20200423_16.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0282,
+   "cer_vision": 0.0,
+   "numbers_total": 1,
+   "numbers_ocr": 1,
+   "numbers_vision": 1,
+   "ocr_seconds": 0.21,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20201025_23.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0175,
+   "cer_vision": 0.0,
+   "numbers_total": 4,
+   "numbers_ocr": 4,
+   "numbers_vision": 4,
+   "ocr_seconds": 0.29,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20201109_15.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 2,
+   "numbers_ocr": 2,
+   "numbers_vision": 2,
+   "ocr_seconds": 0.26,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20210209_19.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 2,
+   "numbers_ocr": 2,
+   "numbers_vision": 2,
+   "ocr_seconds": 0.2,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20220519_06.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 1,
+   "numbers_ocr": 1,
+   "numbers_vision": 1,
+   "ocr_seconds": 0.3,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20220819_18.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0563,
+   "cer_vision": 0.0,
+   "numbers_total": 1,
+   "numbers_ocr": 1,
+   "numbers_vision": 1,
+   "ocr_seconds": 0.3,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20221213_11.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 2,
+   "numbers_ocr": 2,
+   "numbers_vision": 2,
+   "ocr_seconds": 0.26,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20230506_21.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 1,
+   "numbers_ocr": 1,
+   "numbers_vision": 1,
+   "ocr_seconds": 0.31,
+   "disagreements": []
+  },
+  "scans/handwritten/scan_20251210_07.png": {
+   "kind": "Handwritten scans",
+   "pages": 1,
+   "cer_ocr": 0.0,
+   "cer_vision": 0.0,
+   "numbers_total": 4,
+   "numbers_ocr": 4,
+   "numbers_vision": 4,
+   "ocr_seconds": 0.29,
+   "disagreements": []
+  }
+ },
+ "by_kind": {
+  "Receipts": {
+   "files": 60,
+   "pages": 60,
+   "key_chars": 9834,
+   "edits_ocr": 6431,
+   "edits_vision": 120,
+   "numbers_total": 600,
+   "numbers_ocr": 134,
+   "numbers_vision": 600,
+   "disagreements": 473,
+   "ocr_seconds": 10.9,
+   "cer_ocr": 0.654,
+   "cer_vision": 0.0122
+  },
+  "Faxes": {
+   "files": 47,
+   "pages": 64,
+   "key_chars": 13860,
+   "edits_ocr": 1339,
+   "edits_vision": 1,
+   "numbers_total": 436,
+   "numbers_ocr": 277,
+   "numbers_vision": 435,
+   "disagreements": 197,
+   "ocr_seconds": 22.7,
+   "cer_ocr": 0.0966,
+   "cer_vision": 0.0001
+  },
+  "Scanned PDFs": {
+   "files": 7,
+   "pages": 14,
+   "key_chars": 10826,
+   "edits_ocr": 146,
+   "edits_vision": 63,
+   "numbers_total": 168,
+   "numbers_ocr": 168,
+   "numbers_vision": 168,
+   "disagreements": 0,
+   "ocr_seconds": 7.8,
+   "cer_ocr": 0.0135,
+   "cer_vision": 0.0058
+  },
+  "Whiteboard photos": {
+   "files": 15,
+   "pages": 15,
+   "key_chars": 997,
+   "edits_ocr": 17,
+   "edits_vision": 0,
+   "numbers_total": 27,
+   "numbers_ocr": 26,
+   "numbers_vision": 27,
+   "disagreements": 4,
+   "ocr_seconds": 4.0,
+   "cer_ocr": 0.0171,
+   "cer_vision": 0.0
+  },
+  "Handwritten scans": {
+   "files": 24,
+   "pages": 24,
+   "key_chars": 1458,
+   "edits_ocr": 16,
+   "edits_vision": 0,
+   "numbers_total": 34,
+   "numbers_ocr": 34,
+   "numbers_vision": 34,
+   "disagreements": 0,
+   "ocr_seconds": 5.8,
+   "cer_ocr": 0.011,
+   "cer_vision": 0.0
+  }
+ },
+ "total": {
+  "files": 153,
+  "pages": 177,
+  "key_chars": 36975,
+  "edits_ocr": 7949,
+  "edits_vision": 184,
+  "numbers_total": 1265,
+  "numbers_ocr": 639,
+  "numbers_vision": 1264,
+  "disagreements": 674,
+  "ocr_seconds": 51.2,
+  "cer_ocr": 0.215,
+  "cer_vision": 0.005
+ },
+ "traps": [
+  {
+   "id": "GF20-new-po",
+   "file": "fax_server/inbound/FAX_20200706_103315_TRICOPW.tif",
+   "test": "New PO TC-21-3581 read exactly",
+   "ocr": true,
+   "vision": true
+  },
+  {
+   "id": "GF20-old-po",
+   "file": "fax_server/inbound/FAX_20200706_103315_TRICOPW.tif",
+   "test": "Old PO PO465725 read with letter O (not zero)",
+   "ocr": false,
+   "vision": false
+  },
+  {
+   "id": "GF21-strike",
+   "file": "photos/whiteboard/IMG_4471.jpg",
+   "test": "2/11 marked as crossed out",
+   "ocr": false,
+   "vision": true
+  },
+  {
+   "id": "GF21-actual",
+   "file": "photos/whiteboard/IMG_4471.jpg",
+   "test": "Cutover line shows 2/18",
+   "ocr": true,
+   "vision": true
+  },
+  {
+   "id": "receipt-44.26",
+   "file": "expenses/receipts/receipt_20230302_0907_52.jpg",
+   "test": "TOTAL 44.26 copied as printed (items add to 44.25)",
+   "ocr": false,
+   "vision": true
+  },
+  {
+   "id": "GF02-38%",
+   "file": "legal_contracts/scanned/Calloway_MSA_2013_signed.pdf",
+   "test": "Calloway discount clause shows 38%",
+   "ocr": true,
+   "vision": true
+  },
+  {
+   "id": "GF02-$27.90",
+   "file": "legal_contracts/scanned/Calloway_MSA_2013_signed.pdf",
+   "test": "Calloway discount clause shows $27.90",
+   "ocr": true,
+   "vision": true
+  },
+  {
+   "id": "GF02-150 active seats",
+   "file": "legal_contracts/scanned/Calloway_MSA_2013_signed.pdf",
+   "test": "Calloway discount clause shows 150 active seats",
+   "ocr": true,
+   "vision": true
+  },
+  {
+   "id": "receipt-totals",
+   "file": "all receipts",
+   "test": "Receipt TOTAL copied exactly (of 60)",
+   "ocr": 1,
+   "vision": 60,
+   "out_of": 60
+  }
+ ],
+ "disagreement_right": {
+  "vision": 625,
+  "neither": 49
+ }
+}
