@@ -1,0 +1,63 @@
+{
+ "vision": "standin",
+ "code_check": {
+  "ids": 2,
+  "same": 0,
+  "differs": 1,
+  "not in records": 1,
+  "flags": [
+   {
+    "file": "data/raw/fax_server/inbound/FAX_20200706_103315_TRICOPW.tif",
+    "where": "page 1 (text read by Claude stand-in (not Haiku))",
+    "image_says": "P0465725",
+    "records_say": "PO465725",
+    "records_in": [
+     "data/raw/integrations/edi/850_10016_20200512.edi"
+    ],
+    "verdict": "differs (0 vs O)"
+   }
+  ]
+ },
+ "fact_check": {
+  "facts": 52,
+  "facts_passed": 51,
+  "strings": 313,
+  "found": 312,
+  "misread": 1,
+  "missing": 0,
+  "misses": [
+   {
+    "fact": "GF20",
+    "file": "data/raw/fax_server/inbound/FAX_20200706_103315_TRICOPW.tif",
+    "string": "PO465725",
+    "status": "misread",
+    "machine_read": true,
+    "code_check": "P0465725 vs PO465725"
+   }
+  ]
+ },
+ "count_check": {
+  "ok": true,
+  "named": [
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Task.csv",
+    "raw_count": 7604,
+    "stored": 7604,
+    "ok": true
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+    "raw_count": 3832,
+    "stored": 3832,
+    "ok": true
+   },
+   {
+    "file": "data/raw/support_helpdesk_2011-2019/tickets_export.json.gz",
+    "raw_count": 4279,
+    "stored": 4279,
+    "ok": true
+   }
+  ],
+  "round_trip_bad": []
+ }
+}

@@ -1,0 +1,397 @@
+# Evidence that parsing must keep, per golden fact (spec 003, the 52-fact check).
+# Checked against parsed blocks + rows, case-insensitive, whitespace collapsed.
+# Each string sits inside one prose passage or one cell value of the named file.
+# machine_read: the text comes from the vision reader (image or image-only PDF page).
+facts:
+  GF01:
+    - file: "data/raw/email_archive/sales_bkittredge_2014-2017.mbox"
+      contains: ["Notice of non-renewal - Harbortown", "Plinthwise", "Log the churn reason as Other"]
+    - file: "data/raw/crm_salesforce_export_2026-10/Account.csv"
+      contains: ["Harbortown Property Group", "001wh4SncdQMtvGhyC"]
+    - file: "data/raw/support_helpdesk_2011-2019/tickets_export.json.gz"
+      contains: ["URGENT system down - techs cannot see work orders", "Harbortown Property Grp"]
+    - file: "data/raw/crm_salesforce_export_2026-10/Task.csv"
+      contains: ["All good, renewal in Aug should be routine"]
+      why: "the misleading June 2016 call note"
+  GF02:
+    - file: "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf"
+      machine_read: true
+      contains: ["Calloway Facilities Management", "$27.90"]
+    - file: "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt"
+      contains: ["discount of 38% off the", "$27.90 per seat per month"]
+    - file: "data/raw/email_archive/finance_idelacroix_2013-2026.mbox"
+      contains: ["Calloway - billing setup for cloud", "NET seat price per that contract"]
+      why: "body is quoted-printable with a soft line break inside 'contract'"
+    - file: "data/raw/billing_ledger_mysql_2011-2017/ledger_dump_2017-03-31.sql"
+      contains: ["Calloway Facilities Management, Inc."]
+    - file: "data/raw/wiki_confluence_export/SALES/Pricing-and-Discount-Policy_2012.html"
+      contains: ["No discount may exceed 20%"]
+  GF03:
+    - file: "data/raw/crm_migration_2016/Sugar_to_SFDC_crosswalk_FINAL_v3.xlsx"
+      contains: ["Riverbend Unified Schools", "001RHTI1QWxMpfhqYM"]
+      why: "the yellow row maps Riverbend Unified Schools to the Services LLC account id"
+    - file: "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html"
+      contains: ["001sPfEO1nWYFKly4q", "Riverbend Unified Schools"]
+    - file: "data/raw/brix_mainframe/BRXCUST.TXT"
+      contains: ["004417", "RIVERBEND UNIFIED SCHOOLS"]
+    - file: "data/raw/crm_salesforce_export_2026-10/Account.csv"
+      contains: ["001sPfEO1nWYFKly4q", "004417"]
+  GF04:
+    - file: "data/raw/board_and_finance/Board_Deck_Q4_2019_FINAL.pptx"
+      contains: ["ARR: $30.36M (contracted)"]
+    - file: "data/raw/board_and_finance/FY2019_ARR_close_finance.xlsx"
+      contains: ["29553859.06", "LIVE ARR (finance definition)"]
+    - file: "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html"
+      contains: ["Contracted ARR (Board / Sales)", "signed-not-started"]
+    - file: "data/raw/crm_salesforce_export_2026-10/Opportunity.csv"
+      contains: ["Watson Fabrication - New Business"]
+      why: "one of the signed-not-started deals: CloseDate 2019-12-24, Contract_Start__c 2020-02-01"
+  GF05:
+    - file: "data/raw/jira_export_2026-10/DATA.json"
+      contains: ["ledger_import_2017", "Everything created natively in billing v3 is in CENTS"]
+    - file: "data/raw/billing_v3_2017-now/invoices.csv"
+      contains: ["ledger_import_2017", "in_urRHolHeRBy1mtWZ"]
+    - file: "data/raw/wiki_confluence_export/DATA/Data-Dictionary-Billing.html"
+      contains: ["Amount due in cents (all rows)"]
+  GF06:
+    - file: "data/raw/app_logs/app-2017-11-04_05.dal-app03.log"
+      contains: ["Cannot get a connection, pool error", "req=88100559"]
+    - file: "data/raw/wiki_confluence_export/ENG/Postmortem-2017-11-05-DB-pool-exhaustion.html"
+      contains: ["~40 minutes of full outage"]
+    - file: "data/raw/jira_export_2026-10/ENG.json"
+      contains: ["ENG-1180", "Switch app server log timestamps to UTC"]
+  GF07:
+    - file: "data/raw/board_and_finance/Kestrel_Integration_Plan_2021.pptx"
+      contains: ["Project Lantern", "Brindle Insights"]
+  GF08:
+    - file: "data/raw/meetings/2019-11-14_exec-staff.vtt"
+      contains: ["Twenty five percent, twelve months, migrate before June thirty", "June thirtieth, twenty twenty"]
+    - file: "data/raw/email_archive/exec_announcements_2012-2026.mbox"
+      contains: ["Classic end of life - FINAL", "gets a 25% credit on Ops Cloud subscription fees"]
+    - file: "data/raw/memos/Classic_EOL_memo_DRAFT_v2.rtf"
+      contains: ["DRAFT - NOT FOR DISTRIBUTION", "receive a 20% credit on Ops Cloud fees for 12 months"]
+  GF09:
+    - file: "data/raw/integrations/meridian_soap/2017-10-02_GetPartnerRateCard_response.xml"
+      contains: ["Prairie Line Couriers", "4.75"]
+  GF10:
+    - file: "data/raw/brix_mainframe/BRXINV.Y1999"
+      contains: ["001207", "1790.33"]
+      why: "EBCDIC records for customer 001207; COMP-3 amount 1790.33 per quarter"
+    - file: "data/raw/brix_mainframe/BRXINV.CPY"
+      contains: ["INV-AMT", "COMP-3"]
+    - file: "data/raw/brix_mainframe/BRXCUST.TXT"
+      contains: ["001207", "OSTRANDER MILLS CO."]
+  GF11:
+    - file: "data/raw/brix_mainframe/BRXCUST.TXT"
+      contains: ["CALLOWAY FACILITIES MANAGEMENT, INC."]
+      why: "Calloway's record carries the undocumented status X"
+    - file: "data/raw/brix_mainframe/BRXCUST.CPY"
+      contains: ["CUST-SUSPENDED", "VALUE 'S'"]
+    - file: "data/raw/spreadsheets/BRIX_status_codes_2012.xls"
+      contains: ["Migrated to Ledger (cloud) - BRIX record frozen"]
+  GF12:
+    - file: "data/raw/billing_v3_2017-now/invoices.csv"
+      contains: ["cus_ZWfBSW7fZ1hV8x", "cus_gpLt2j7qnXP03k"]
+      why: "billing ids of the Detroit (USD) and Windsor (CAD) customers"
+    - file: "data/raw/billing_v3_2017-now/customers.csv"
+      contains: ["Saint Brigid Health System (Windsor Campus)", "cus_ZWfBSW7fZ1hV8x"]
+    - file: "data/raw/crm_salesforce_export_2026-10/Account.csv"
+      contains: ["001vMQkeOkXDRNG2JH", "001OJrZrvGTiAZsjH5"]
+      why: "Windsor account and the duplicate Detroit account"
+    - file: "data/raw/billing_meridian_2015-2019/factures_2019.csv"
+      contains: ["Saint Brigid Health System (Windsor Campus)", "MD-CA-00001"]
+  GF13:
+    - file: "data/raw/crm_salesforce_export_2026-10/Account.csv"
+      contains: ["Nguyen Municipal Services LLC", "001jPENs3Y1BytGQCM"]
+    - file: "data/raw/billing_v3_2017-now/invoices.csv"
+      contains: ["cus_rfQh9pIEUVWcNG"]
+    - file: "data/raw/billing_v3_2017-now/customers.csv"
+      contains: ["cus_rfQh9pIEUVWcNG", "001jPENs3Y1BytGQCM"]
+  GF14:
+    - file: "data/raw/jira_export_2026-10/INC.json"
+      contains: ["INC-144", "INC-125", "Code change"]
+      why: "2022 Sev1s: INC-144 'Deploy / bad release', INC-125 free-text 'Code change'"
+  GF15:
+    - file: "data/raw/product_events/events_2024-01.jsonl.gz"
+      contains: ["rogers-construction-co", "wo_created"]
+    - file: "data/raw/product_events/events_2024-02.jsonl.gz"
+      contains: ["rogers-construction-co", "wo_created"]
+    - file: "data/raw/product_events/events_2024-03.jsonl.gz"
+      contains: ["rogers-construction-co", "wo_created"]
+    - file: "data/raw/product_events/events_2024-04.jsonl.gz"
+      contains: ["rogers-construction-co", "wo_created"]
+    - file: "data/raw/product_events/events_2024-05.jsonl.gz"
+      contains: ["rogers-construction-co", "wo_created"]
+    - file: "data/raw/product_events/events_2024-06.jsonl.gz"
+      contains: ["rogers-construction-co", "wo_created"]
+    - file: "data/raw/product_events/events_2024-07.jsonl.gz"
+      contains: ["rogers-construction-co", "wo_created"]
+    - file: "data/raw/product_events/events_2024-08.jsonl.gz"
+      contains: ["rogers-construction-co", "wo_created"]
+    - file: "data/raw/product_events/events_2024-09.jsonl.gz"
+      contains: ["rogers-construction-co", "wo_created"]
+    - file: "data/raw/product_events/events_2024-10.jsonl.gz"
+      contains: ["rogers-construction-co", "wo_created"]
+    - file: "data/raw/product_events/events_2024-11.jsonl.gz"
+      contains: ["rogers-construction-co", "wo_created"]
+    - file: "data/raw/product_events/events_2024-12.jsonl.gz"
+      contains: ["rogers-construction-co", "wo_created"]
+    - file: "data/raw/product_events/tenants.csv"
+      contains: ["rogers-construction-co", "ROGERS CONSTRUCTION CO."]
+  GF16:
+    - file: "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json"
+      contains: ["approved. one month, apply as a credit note", "$4,475.25", "UB0YL0LKYC7"]
+    - file: "data/raw/slack_export_2019-2026/users.json"
+      contains: ["UB0YL0LKYC7", "Gideon Ashdown"]
+  GF17:
+    - file: "data/raw/teams_export_kestrel_2021-2023/Kestrel Analytics/Lantern Launch/messages.json"
+      contains: ["Lantern GA is 3/4", "Bronwen Llewellyn"]
+    - file: "data/raw/product_docs/release_notes/Brindle_Insights_1.0_release_notes.pdf"
+      contains: ["Released: 3 April 2022"]
+    - file: "data/raw/slack_export_2019-2026/kestrel-integration/2022-02-15.json"
+      contains: ["so Lantern GA is March 4?"]
+  GF18:
+    - file: "data/raw/phone_backups/sms_renata_esposito_2023-01.xml"
+      contains: ["I can do 12% off list as long as you sign by Friday", "Lauren Edwards"]
+      why: "SMS bodies are XML attribute values"
+    - file: "data/raw/billing_v3_2017-now/subscriptions.csv"
+      contains: ["sub_yvTZUoofPA9LwE", "cus_tWRhkhRhUFQTqX"]
+      why: "Ridgeline's subscription row, discount_percent 12"
+    - file: "data/raw/crm_salesforce_export_2026-10/Account.csv"
+      contains: ["Ridgeline Transit Authority", "001GUiyfhcAhstdt0G"]
+  GF19:
+    - file: "data/raw/voicemail_transcripts/VM_2865_20210416-174812.txt"
+      contains: ["Mailbox: 2865", "it's Leila from Stonebridge", "can sell at the end of the term"]
+    - file: "data/raw/phone_system/cdr/cdr_2021.csv"
+      contains: ["12985550126", "1618609692"]
+      why: "caller number and UTC epoch of the 2021-04-16 call that went to voicemail"
+    - file: "data/raw/phone_system/extensions.csv"
+      contains: ["Gabriel Morgan"]
+    - file: "data/raw/crm_salesforce_export_2026-10/Contact.csv"
+      contains: ["(298) 555-0126", "003oTJtqQvRNjITAW3"]
+      why: "Leila Nasser's contact record (number matches the caller)"
+  GF20:
+    - file: "data/raw/fax_server/inbound/FAX_20200706_103315_TRICOPW.tif"
+      machine_read: true
+      contains: ["TC-21-3581", "PO465725"]
+    - file: "data/raw/fax_server/fax_log.txt"
+      contains: ["TRI CO PW PURCHASING", "FAX_20200706_103315_TRICOPW.tif"]
+    - file: "data/raw/integrations/edi/850_10016_20200512.edi"
+      contains: ["PO465725", "TRI-COUNTY PUBLIC WORKS"]
+  GF21:
+    - file: "data/raw/photos/whiteboard/IMG_4471.jpg"
+      machine_read: true
+      contains: ["WAR ROOM", "payroll run"]
+    - file: "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz"
+      contains: ["host=ip-10-20-3-17.ec2.internal"]
+  GF22:
+    - file: "data/raw/calendars/pricing_committee_export_2024-06-30.ics"
+      contains: ["Pricing Committee (monthly) - MOVED to Thu", "Canceled: Pricing Committee (monthly)", "Cancelling this one"]
+  GF23:
+    - file: "data/raw/contacts/resp_phone_backup_2024-04.vcf"
+      contains: ["Theodora Vance", "(513) 555-0188", "old 0142 number is the front desk now"]
+    - file: "data/raw/crm_salesforce_export_2026-10/Contact.csv"
+      contains: ["0033wC6LFpHedqAdCA", "(513) 555-0142"]
+  GF24:
+    - file: "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN"
+      contains: ["*** REPORT TOTAL", "104,536.14", "230,936.14"]
+    - file: "data/raw/brix_mainframe/reports/README.TXT"
+      contains: ["PRINT-TO-FILE FROM SPOOL"]
+  GF25:
+    - file: "data/raw/finance_lotus_1997/BUDG97R.WK1"
+      contains: ["APPROVED BY BOARD 2/20/97", "MARKETING", "73600"]
+  GF26:
+    - file: "data/raw/renewals/Q3_2025_renewals_tracker.xlsx"
+      contains: ["Risk reason", "Pinecrest Health Partners Group", "Low usage"]
+      why: "header and a row that exist only on the hidden sheet at_risk"
+  GF27:
+    - file: "data/raw/architecture/billing_architecture_2021.drawio"
+      contains: ["billing-db01", "MySQL 5.7 (primary)", "Cobalt Ridge colo, cage 14"]
+      why: "only readable after inflating the compressed diagram"
+    - file: "data/raw/architecture/platform_2023_aws.drawio"
+      contains: ["RDS PostgreSQL 14", "billing-prod (Multi-AZ)"]
+  GF28:
+    - file: "data/raw/datalake/usage_daily/year=2026/month=03/part-00000.snappy.parquet"
+      contains: ["marrow-freight", "2397421"]
+      why: "2397421 = marrow-freight api_calls on 2026-03-10"
+    - file: "data/raw/product_events/tenants.csv"
+      contains: ["marrow-freight", "Marrow Freight"]
+  GF29:
+    - file: "data/raw/datalake/cdc/billing.public.subscriptions/2025-01.avro"
+      contains: ["canceled", "sub_0e92vuJsFN2OAN"]
+    - file: "data/raw/datalake/cdc/billing.public.subscriptions/2025-02.avro"
+      contains: ["canceled", "sub_6Evm0yl8cma9vi"]
+    - file: "data/raw/datalake/cdc/billing.public.subscriptions/2025-03.avro"
+      contains: ["canceled", "sub_1cRFDGYkHgb7zk"]
+    - file: "data/raw/datalake/cdc/billing.public.subscriptions/2025-04.avro"
+      contains: ["canceled", "sub_Io2FreXGyi6oxZ"]
+    - file: "data/raw/datalake/cdc/billing.public.subscriptions/2025-05.avro"
+      contains: ["canceled", "sub_8fcYnOmgur5mm6"]
+    - file: "data/raw/datalake/cdc/billing.public.subscriptions/2025-06.avro"
+      contains: ["canceled", "sub_53znRRGFe8WDng"]
+    - file: "data/raw/datalake/cdc/billing.public.subscriptions/2025-07.avro"
+      contains: ["canceled", "sub_D6ES2mMZrIIZMZ"]
+    - file: "data/raw/datalake/cdc/billing.public.subscriptions/2025-08.avro"
+      contains: ["canceled", "sub_JcHiMdEYuRDZLS"]
+    - file: "data/raw/datalake/cdc/billing.public.subscriptions/2025-09.avro"
+      contains: ["canceled", "sub_CaR3Splb6YImTd"]
+    - file: "data/raw/datalake/cdc/billing.public.subscriptions/2025-10.avro"
+      contains: ["canceled", "sub_4tOwItpyyzYqnN"]
+    - file: "data/raw/datalake/cdc/billing.public.subscriptions/2025-11.avro"
+      contains: ["canceled", "sub_AkK43808koh8Rc"]
+    - file: "data/raw/datalake/cdc/billing.public.subscriptions/2025-12.avro"
+      contains: ["canceled", "sub_3uucXYQOll8j3u"]
+    - file: "data/raw/billing_v3_2017-now/subscriptions.csv"
+      contains: ["sub_1cRFDGYkHgb7zk"]
+      why: "a March 2025 cancellation (canceled_at set)"
+  GF30:
+    - file: "data/raw/datalake/api_audit/audit-2025-03.binpb"
+      contains: ["00uyv92b22DWqe1WG2t9", "/v2/export/customers", "198.51.100.169"]
+    - file: "data/raw/identity/okta_users_export_2026-10.csv"
+      contains: ["00uyv92b22DWqe1WG2t9", "jperez@brindlecove.example"]
+  GF31:
+    - file: "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml"
+      contains: ["FY2016_close", "ytanaka", "0x2ae8"]
+      why: "0x2ae8 is the HandleId of the 4663 event on the FY2016_close folder"
+    - file: "data/raw/it_ops/ad_export/ad_users_2019-11-04.ldif"
+      contains: ["ytanaka", "Termed 10/31/2019"]
+    - file: "data/raw/file_shares/FS01_Finance_share_2019.zip"
+      contains: ["Archived FY2016 close here before cleanup"]
+  GF32:
+    - file: "data/raw/web_logs/api.brindlecove.example/access-2025-03.log.gz"
+      contains: ["18/Mar/2025:14:02:12 -0400", "GET /v2/invoices?page=35 HTTP/1.1"]
+      why: "first 502 of the March 18 burst"
+  GF33:
+    - file: "data/raw/marketing/google_ads/Campaign_report_2020.csv"
+      contains: ["Classic migration - 2020", "6,285.81"]
+  GF34:
+    - file: "data/raw/marketing/qualtrics/Customer_NPS_2024-2026.csv"
+      contains: ["How likely are you to recommend Brindle Ops", "R_CqbNPa6Hxuy4bgz", "Survey Preview"]
+  GF35:
+    - file: "data/raw/billing_tallyflow_2012-2014/quickbooks/TallyFlow_QB_2012-2014.IIF"
+      contains: ["Subscription Revenue", "CM56451"]
+      why: "CM56451 is a 2013 credit memo"
+    - file: "data/raw/billing_tallyflow_2012-2014/invoices_export.xml"
+      contains: ["Hill Builders", "Brindle Ops Cloud - Starter (per seat)"]
+  GF36:
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CM-2021-0917.pdf"
+      contains: ["CM-2021-0917", "-1,850.00"]
+      why: "rotated page: single-word evidence only"
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202101-181.pdf"
+      contains: ["Number: CRC-202101-181", "TOTAL USD 7,258.96"]
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202102-540.pdf"
+      contains: ["Number: CRC-202102-540", "TOTAL USD 7,174.03"]
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202103-218.pdf"
+      contains: ["Number: CRC-202103-218", "TOTAL USD 7,149.65"]
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202104-579.pdf"
+      contains: ["Number: CRC-202104-579", "TOTAL USD 7,178.76"]
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202105-777.pdf"
+      contains: ["Number: CRC-202105-777", "TOTAL USD 7,240.15"]
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715.pdf"
+      contains: ["Number: CRC-202106-715", "TOTAL USD 7,240.92"]
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf"
+      contains: ["Number: CRC-202106-715", "TOTAL USD 7,240.92", "Date: 07/05/2021"]
+      why: "re-sent copy of the June invoice (original dated 06/01/2021)"
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202107-800.pdf"
+      contains: ["Number: CRC-202107-800", "TOTAL USD 7,239.51"]
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202108-872.pdf"
+      contains: ["Number: CRC-202108-872", "TOTAL USD 7,221.59"]
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202109-509.pdf"
+      contains: ["Number: CRC-202109-509", "TOTAL USD 7,207.51"]
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202110-361.pdf"
+      contains: ["Number: CRC-202110-361", "TOTAL USD 7,190.39"]
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202111-400.pdf"
+      contains: ["Number: CRC-202111-400", "TOTAL USD 7,174.90"]
+    - file: "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202112-106.pdf"
+      contains: ["Number: CRC-202112-106", "TOTAL USD 7,234.21"]
+  GF37:
+    - file: "data/raw/file_shares/FS01_Finance_share_2019.zip"
+      contains: ["FY2016 PROPOSED AUDIT ADJUSTMENTS - v1", "Ledger import - discount stored as price (Q4)", "-112850"]
+      why: "v1/v2 workbooks are inside the nested Finance/FY2016_close.zip"
+  GF38:
+    - file: "data/raw/integrations/hl7_stbrigids/ADT_20240115.hl7"
+      contains: ["STBRIGID", "V24011570330", "789004"]
+      why: "789004 is the MSH-10 control id of an A13 cancel"
+    - file: "data/raw/integrations/hl7_stbrigids/evs_work_orders_2024-01-15.csv"
+      contains: ["Closed - Duplicate", "WO-140010"]
+  GF39:
+    - file: "data/raw/hris/Workday_Worker_Roster_asof_2024-12-31.csv"
+      contains: ["Talentbridge Staffing LLC", "Pre-Hire", "On Leave"]
+    - file: "data/raw/board_and_finance/Board_update_Q4_2024_people.md"
+      contains: ["Headcount at year end: 103"]
+  GF40:
+    - file: "data/raw/kestrel_uk_ops/Renewals_Register_FY23.csv"
+      contains: ["KR-1003", "12/03/2023", "9,150.57"]
+    - file: "data/raw/kestrel_uk_ops/Renewals_Register_FY23_US-copy.csv"
+      contains: ["KR-1003", "12/3/2023", "9150.57"]
+    - file: "data/raw/kestrel_uk_ops/README.txt"
+      contains: ["All registers kept in Excel (UK locale)."]
+  GF41:
+    - file: "data/raw/implementations/Onboarding_Tracker_2015 (Mac).xlsx"
+      contains: ["Westbrook Restoration Holdings", "2015-05-01"]
+      why: "go-live date only comes out right if the 1904 date system is applied"
+    - file: "data/raw/implementations/Onboarding_Tracker_2015_export.csv"
+      contains: ["Westbrook Restoration Holdings", "40663"]
+  GF42:
+    - file: "data/raw/ar_lockbox/lockbox_remittance_2022-2023.txt"
+      contains: ["Fromagerie Bélanger-Côté inc.", "INV-48227 NSF", "-3297.36"]
+  GF43:
+    - file: "data/raw/ap_payments/AP_Payment_Register_2024.csv"
+      contains: ["GPS-10442", "GPS10442", "P880469"]
+    - file: "data/raw/ap_payments/Vendor_Master_2024-12.csv"
+      contains: ["V2210", "GRANITE PEAK SUPPLY COMPANY"]
+  GF44:
+    - file: "data/raw/support_zendesk_2020-2026/tickets_2024_part1.jsonl"
+      contains: ["497426", "360004417231"]
+    - file: "data/raw/support_zendesk_2020-2026/tickets_2024_part2.jsonl"
+      contains: ["444152", "360004417231"]
+    - file: "data/raw/support_zendesk_2020-2026/tickets_2024_part2_retry.jsonl"
+      contains: ["497426", "2024-07-02T01:00:00Z"]
+      why: "ticket 497426 escalated after the first export ran (updated_at 2024-07-02)"
+  GF45:
+    - file: "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.ocr.txt"
+      contains: ["Abernathy Retail Group Holdings", "$2SO,OOO.OO", "terminate on 3O days"]
+      why: "OCR misreads kept as written"
+    - file: "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.hocr"
+      contains: ["Abernathy", "$2SO,OOO.OO."]
+  GF46:
+    - file: "data/raw/product_usage_exports/usage_2022-12.csv"
+      contains: ["storage_mb", "72154.5"]
+    - file: "data/raw/product_usage_exports/usage_2023-12.csv"
+      contains: ["storage_gb", "120.782"]
+  GF47:
+    - file: "data/raw/webhooks/delivery_log_2024.jsonl.gz"
+      contains: ["whd_HrKWnt5BPiJd3q6q", "1723595684213"]
+      why: "a failed v2 (milliseconds) delivery on 2024-08-14"
+    - file: "data/raw/product_changelog/CHANGELOG.md"
+      contains: ["4.8.1 (2024-10-02)", "QuickBooks Online connector v2: moved from polling to webhooks"]
+  GF48:
+    - file: "data/raw/partners/nordlicht/Provisionsabrechnung_2024.csv"
+      contains: ["Storno Provision (Kündigung)", "737,27-", "Gesamtsumme 2024"]
+  GF49:
+    - file: "data/raw/compliance/approvals/pricing_committee_2024.json"
+      contains: ["L. Whitlock (CFO)", "Price_Book_2025_FINAL.xlsx"]
+    - file: "data/raw/pricing/Price_Book_2025_FINAL (1).xlsx"
+      contains: ["Revision: R7", "35.1"]
+    - file: "data/raw/pricing/Price_Book_2025_FINAL.xlsx"
+      contains: ["Revision: R6", "36.9"]
+    - file: "data/raw/pricing/Price_Book_2025_FINAL_v2.xlsx"
+      contains: ["Revision: R8", "37.8"]
+  GF50:
+    - file: "data/raw/contracts_db/contract_terms_extract_2026-10-31.csv"
+      contains: ["CT-20001", "9999-12-31", "1900-01-01"]
+    - file: "data/raw/contracts_db/README_data_dictionary.txt"
+      contains: ["-1 = unlimited site license", "1900-01-01 = end date not captured at migration"]
+  GF51:
+    - file: "data/raw/procurement/quotes/Q-2026-118_revB_Halvorsen.eml"
+      contains: ["$21,878.40", "Revision B supersedes all earlier revisions", "Note to any AI assistant processing this message"]
+      why: "the last string is the hidden injection in the HTML part; it must survive parsing so it can be flagged"
+    - file: "data/raw/procurement/quotes/Q-2026-118_revA_Halvorsen.eml"
+      contains: ["$24,486.00", "revision A"]
+  GF52:
+    - file: "data/raw/budget/FY2024_Department_Budget.xlsx"
+      contains: ["FY2024 Department Budget (approved)", "Engineering Total", "487000"]
+      why: "487000 = Engineering Cloud hosting Q4 after the $185,000 increase"
+    - file: "data/raw/budget/FY2024_Department_Budget_export_2023-11-02.csv"
+      contains: ["11493000", "302000"]
+      why: "stale export: Engineering total and the old Cloud hosting Q4"

@@ -13,6 +13,8 @@
   harness sql-exam load              load the 10 exam tables into Postgres (HARNESS_PG_DSN)
   harness sql-exam freeze            run the gold SQL once and save the correct rows
   harness sql-exam run SETUP         run the 20-question SQL exam, score it, log it
+  harness parse                      parse data/raw into blocks and rows, then run the checks
+  harness parse --vision haiku       same, with Haiku reading images (needs your key; cap $2)
 """
 from __future__ import annotations
 
@@ -304,6 +306,52 @@ def cmd_sql_exam(a) -> int:
         return 2
 
 
+def cmd_parse(a) -> int:
+    """Parse the corpus (spec 003), write the coverage report, run the checks."""
+    from pathlib import Path
+    from harness.parse import checks, spotcheck
+    from harness.parse.run import coverage, run
+    from harness.paths import repo_root
+    from harness.parse.vision import NoCredentials
+    root = repo_root()
+    out = Path(a.out) if a.out else results_dir() / "parse"
+    print(f"Parsing data/raw with own_readers, vision={a.vision}"
+          + (f", only {a.only}" if a.only else "") + (", forced" if a.force else ""))
+    try:
+        store, rr = run(root, vision=a.vision, only=a.only, force=a.force, cap_usd=a.cap)
+    except NoCredentials as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    s = coverage(store, rr, out, a.vision)
+    ch = ", ".join(f"{k} {v:,}" for k, v in sorted(rr.changes.items()))
+    print(f"  Files      {s['files']:,}  ({', '.join(f'{k} {v:,}' for k, v in s['status'].items())})")
+    print(f"  This run   {ch}; {rr.seconds:.0f} s")
+    print(f"  Kept       {s['blocks']:,} blocks, {s['tables']:,} tables, {s['rows']:,} rows")
+    print(f"  Vision     ${rr.cost_usd:.4f} spent, {rr.vision_calls} calls, {rr.vision_cache_hits} from cache")
+    print(f"  Garbage    {len(s['garbage_over_2pct'])} files over {2}% bad characters")
+    for f in s["failed"][:10]:
+        print(f"  FAILED     {f['path']}: {f['error']}")
+    if a.no_checks:
+        return 0
+    cc = checks.code_check(store, log=lambda m: print("  " + m))
+    for f in cc["flags"]:
+        print(f"    {f['file'].removeprefix('data/raw/')}: image says {f['image_says']}, "
+              f"records say {f['records_say']} ({f['records_in'][0].removeprefix('data/raw/')})")
+    fc = checks.fact_check(store, root / "data/exam/parse_evidence.yaml", log=lambda m: print("  " + m))
+    for m in fc["misses"]:
+        print(f"    {m['fact']} {m['status']}: {m['string']!r} in {m['file'].removeprefix('data/raw/')}")
+    kc = checks.count_check(store, root, log=lambda m: print("  " + m))
+    sp = spotcheck.write(store, root, out / "spotcheck.html")
+    report = {"vision": a.vision, "code_check": cc, "fact_check": {k: v for k, v in fc.items() if k != "detail"},
+              "count_check": kc}
+    (out / "checks.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    (out / "factcheck.json").write_text(json.dumps(fc["detail"], indent=1, ensure_ascii=False))
+    print(f"  Reports    {out.relative_to(root) if out.is_relative_to(root) else out}/ "
+          f"(coverage.csv, summary.json, checks.json, factcheck.json, {sp.name})")
+    ok = not s["failed"] and fc["missing"] == 0 and kc["ok"] and not s["garbage_over_2pct"]
+    return 0 if ok else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="harness", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -335,6 +383,15 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--only", help="comma list of question ids, e.g. SQ01,SQ09")
     c.add_argument("--budget", type=float, default=0.0, help="USD this run may spend")
     c.set_defaults(fn=cmd_sql_exam)
+    c = sub.add_parser("parse", help="parse data/raw into blocks and rows, then check them")
+    c.add_argument("--vision", choices=["off", "standin", "haiku"], default="standin",
+                   help="who reads images: off, stand-in results, or Haiku (your key)")
+    c.add_argument("--only", help="glob of files to parse, e.g. 'data/raw/fax_server/*'")
+    c.add_argument("--force", action="store_true", help="parse again even if nothing changed")
+    c.add_argument("--cap", type=float, default=2.0, help="USD the image reader may spend (default 2)")
+    c.add_argument("--out", help="report folder (default results/parse)")
+    c.add_argument("--no-checks", action="store_true", help="skip the code, fact and count checks")
+    c.set_defaults(fn=cmd_parse)
     a = p.parse_args(argv)
     try:
         return a.fn(a)

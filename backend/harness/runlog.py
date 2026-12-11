@@ -27,7 +27,7 @@ import yaml
 
 from harness.exam.gradebook import GradeBook
 from harness.setup import Setup, parse_setup
-from harness.slots import SLOTS
+from harness.slots import SLOT_DEFAULTS, SLOTS
 
 DB_NAME = "agent_log.sqlite"
 
@@ -89,8 +89,21 @@ def connect(results: Path) -> sqlite3.Connection:
     con = sqlite3.connect(db_path(results))
     con.execute("PRAGMA foreign_keys = ON")
     _migrate(con)
+    _add_slot_columns(con)
     con.executescript(SCHEMA)
     return con
+
+
+def _add_slot_columns(con: sqlite3.Connection) -> None:
+    """Logs made before a slot existed (the parser, ADR-0019) get its column,
+    filled with the slot's default part."""
+    have = {r[1] for r in con.execute("PRAGMA table_info(setups)")}
+    if not have:
+        return
+    for slot in SLOTS:
+        if slot not in have:
+            con.execute(f'ALTER TABLE setups ADD COLUMN "{slot}" TEXT NOT NULL '
+                        f"DEFAULT '{SLOT_DEFAULTS.get(slot, '?')}'")
 
 
 def _migrate(con: sqlite3.Connection) -> None:
@@ -176,7 +189,7 @@ def _upsert_setup(con: sqlite3.Connection, k: dict, slot_lines: dict[str, str], 
 def _slot_lines_from_canonical(canon: dict) -> dict[str, str]:
     out = {}
     for slot in SLOTS:
-        c = canon["parts"][slot]
+        c = canon["parts"].get(slot) or {"part": SLOT_DEFAULTS.get(slot, "?"), "settings": {}}
         extra = ", ".join(f"{k}={v}" for k, v in sorted(c["settings"].items()))
         out[slot] = c["part"] + (f" ({extra})" if extra else "")
     return out

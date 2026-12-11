@@ -1,4 +1,4 @@
-"""The 10 slot interfaces (HR-001). The frame calls parts only through these.
+"""The 11 slot interfaces (HR-001; slot 11, the parser, ADR-0019). The frame calls parts only through these.
 
 Each slot is a typing.Protocol: any class with these methods fits. Parts
 register under a name with @register(slot, name) in harness.registry.
@@ -47,7 +47,12 @@ SLOTS: dict[str, SlotInfo] = {
                         "System prompt and answer format, versioned."),
     "loop": SlotInfo(10, "Agent loop", "query",
                      "How steps chain: model, tools, model, until done."),
+    "parser": SlotInfo(11, "Parser", "ingest",
+                       "Reads raw files into labeled blocks and table rows."),
 }
+# A setup file may leave these slots out; they then hold this part, and a
+# setup that keeps the default keeps the ID it had before the slot existed.
+SLOT_DEFAULTS = {"parser": "raw_text"}
 INGEST_SLOTS = [s for s, i in SLOTS.items() if i.side == "ingest"]
 
 
@@ -146,8 +151,17 @@ class AgentLoop(Protocol):
     def run(self, question: str, ctx: "LoopContext") -> LoopResult: ...
 
 
+@runtime_checkable
+class Parser(Protocol):
+    """Slot 11. Reads one raw file for the chunker. `blocks` in the returned
+    doc's meta carries the labeled blocks (kind, text, locator, fields, tags)
+    when the part makes them; tables go to the parse store (spec 003)."""
+    def read(self, root: Path, rel: str, max_bytes: int) -> SourceDoc: ...
+
+
 PROTOCOLS = {
     "llm": AnsweringModel, "embedder": Embedder, "tokenizer": Tokenizer,
     "chunker": Chunker, "retriever": Retriever, "reranker": Reranker,
     "store": Store, "tools": Tools, "prompts": Prompts, "loop": AgentLoop,
+    "parser": Parser,
 }

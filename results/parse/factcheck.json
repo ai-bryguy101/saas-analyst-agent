@@ -1,0 +1,2193 @@
+[
+ {
+  "fact": "GF01",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/email_archive/sales_bkittredge_2014-2017.mbox",
+    "string": "Notice of non-renewal - Harbortown",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/email_archive/sales_bkittredge_2014-2017.mbox",
+    "string": "Plinthwise",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/email_archive/sales_bkittredge_2014-2017.mbox",
+    "string": "Log the churn reason as Other",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+    "string": "Harbortown Property Group",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+    "string": "001wh4SncdQMtvGhyC",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/support_helpdesk_2011-2019/tickets_export.json.gz",
+    "string": "URGENT system down - techs cannot see work orders",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/support_helpdesk_2011-2019/tickets_export.json.gz",
+    "string": "Harbortown Property Grp",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Task.csv",
+    "string": "All good, renewal in Aug should be routine",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF02",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf",
+    "string": "Calloway Facilities Management",
+    "status": "found",
+    "machine_read": true
+   },
+   {
+    "file": "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf",
+    "string": "$27.90",
+    "status": "found",
+    "machine_read": true
+   },
+   {
+    "file": "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt",
+    "string": "discount of 38% off the",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt",
+    "string": "$27.90 per seat per month",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/email_archive/finance_idelacroix_2013-2026.mbox",
+    "string": "Calloway - billing setup for cloud",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/email_archive/finance_idelacroix_2013-2026.mbox",
+    "string": "NET seat price per that contract",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_ledger_mysql_2011-2017/ledger_dump_2017-03-31.sql",
+    "string": "Calloway Facilities Management, Inc.",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/wiki_confluence_export/SALES/Pricing-and-Discount-Policy_2012.html",
+    "string": "No discount may exceed 20%",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF03",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/crm_migration_2016/Sugar_to_SFDC_crosswalk_FINAL_v3.xlsx",
+    "string": "Riverbend Unified Schools",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_migration_2016/Sugar_to_SFDC_crosswalk_FINAL_v3.xlsx",
+    "string": "001RHTI1QWxMpfhqYM",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html",
+    "string": "001sPfEO1nWYFKly4q",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html",
+    "string": "Riverbend Unified Schools",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/brix_mainframe/BRXCUST.TXT",
+    "string": "004417",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/brix_mainframe/BRXCUST.TXT",
+    "string": "RIVERBEND UNIFIED SCHOOLS",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+    "string": "001sPfEO1nWYFKly4q",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+    "string": "004417",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF04",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/board_and_finance/Board_Deck_Q4_2019_FINAL.pptx",
+    "string": "ARR: $30.36M (contracted)",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/board_and_finance/FY2019_ARR_close_finance.xlsx",
+    "string": "29553859.06",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/board_and_finance/FY2019_ARR_close_finance.xlsx",
+    "string": "LIVE ARR (finance definition)",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html",
+    "string": "Contracted ARR (Board / Sales)",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html",
+    "string": "signed-not-started",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Opportunity.csv",
+    "string": "Watson Fabrication - New Business",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF05",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/jira_export_2026-10/DATA.json",
+    "string": "ledger_import_2017",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/jira_export_2026-10/DATA.json",
+    "string": "Everything created natively in billing v3 is in CENTS",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_v3_2017-now/invoices.csv",
+    "string": "ledger_import_2017",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_v3_2017-now/invoices.csv",
+    "string": "in_urRHolHeRBy1mtWZ",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/wiki_confluence_export/DATA/Data-Dictionary-Billing.html",
+    "string": "Amount due in cents (all rows)",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF06",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/app_logs/app-2017-11-04_05.dal-app03.log",
+    "string": "Cannot get a connection, pool error",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/app_logs/app-2017-11-04_05.dal-app03.log",
+    "string": "req=88100559",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/wiki_confluence_export/ENG/Postmortem-2017-11-05-DB-pool-exhaustion.html",
+    "string": "~40 minutes of full outage",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/jira_export_2026-10/ENG.json",
+    "string": "ENG-1180",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/jira_export_2026-10/ENG.json",
+    "string": "Switch app server log timestamps to UTC",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF07",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/board_and_finance/Kestrel_Integration_Plan_2021.pptx",
+    "string": "Project Lantern",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/board_and_finance/Kestrel_Integration_Plan_2021.pptx",
+    "string": "Brindle Insights",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF08",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/meetings/2019-11-14_exec-staff.vtt",
+    "string": "Twenty five percent, twelve months, migrate before June thirty",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/meetings/2019-11-14_exec-staff.vtt",
+    "string": "June thirtieth, twenty twenty",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/email_archive/exec_announcements_2012-2026.mbox",
+    "string": "Classic end of life - FINAL",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/email_archive/exec_announcements_2012-2026.mbox",
+    "string": "gets a 25% credit on Ops Cloud subscription fees",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/memos/Classic_EOL_memo_DRAFT_v2.rtf",
+    "string": "DRAFT - NOT FOR DISTRIBUTION",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/memos/Classic_EOL_memo_DRAFT_v2.rtf",
+    "string": "receive a 20% credit on Ops Cloud fees for 12 months",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF09",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/integrations/meridian_soap/2017-10-02_GetPartnerRateCard_response.xml",
+    "string": "Prairie Line Couriers",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/integrations/meridian_soap/2017-10-02_GetPartnerRateCard_response.xml",
+    "string": "4.75",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF10",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/brix_mainframe/BRXINV.Y1999",
+    "string": "001207",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/brix_mainframe/BRXINV.Y1999",
+    "string": "1790.33",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/brix_mainframe/BRXINV.CPY",
+    "string": "INV-AMT",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/brix_mainframe/BRXINV.CPY",
+    "string": "COMP-3",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/brix_mainframe/BRXCUST.TXT",
+    "string": "001207",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/brix_mainframe/BRXCUST.TXT",
+    "string": "OSTRANDER MILLS CO.",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF11",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/brix_mainframe/BRXCUST.TXT",
+    "string": "CALLOWAY FACILITIES MANAGEMENT, INC.",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/brix_mainframe/BRXCUST.CPY",
+    "string": "CUST-SUSPENDED",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/brix_mainframe/BRXCUST.CPY",
+    "string": "VALUE 'S'",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/spreadsheets/BRIX_status_codes_2012.xls",
+    "string": "Migrated to Ledger (cloud) - BRIX record frozen",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF12",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/billing_v3_2017-now/invoices.csv",
+    "string": "cus_ZWfBSW7fZ1hV8x",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_v3_2017-now/invoices.csv",
+    "string": "cus_gpLt2j7qnXP03k",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_v3_2017-now/customers.csv",
+    "string": "Saint Brigid Health System (Windsor Campus)",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_v3_2017-now/customers.csv",
+    "string": "cus_ZWfBSW7fZ1hV8x",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+    "string": "001vMQkeOkXDRNG2JH",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+    "string": "001OJrZrvGTiAZsjH5",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_meridian_2015-2019/factures_2019.csv",
+    "string": "Saint Brigid Health System (Windsor Campus)",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_meridian_2015-2019/factures_2019.csv",
+    "string": "MD-CA-00001",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF13",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+    "string": "Nguyen Municipal Services LLC",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+    "string": "001jPENs3Y1BytGQCM",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_v3_2017-now/invoices.csv",
+    "string": "cus_rfQh9pIEUVWcNG",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_v3_2017-now/customers.csv",
+    "string": "cus_rfQh9pIEUVWcNG",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_v3_2017-now/customers.csv",
+    "string": "001jPENs3Y1BytGQCM",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF14",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/jira_export_2026-10/INC.json",
+    "string": "INC-144",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/jira_export_2026-10/INC.json",
+    "string": "INC-125",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/jira_export_2026-10/INC.json",
+    "string": "Code change",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF15",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/product_events/events_2024-01.jsonl.gz",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-01.jsonl.gz",
+    "string": "wo_created",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-02.jsonl.gz",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-02.jsonl.gz",
+    "string": "wo_created",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-03.jsonl.gz",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-03.jsonl.gz",
+    "string": "wo_created",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-04.jsonl.gz",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-04.jsonl.gz",
+    "string": "wo_created",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-05.jsonl.gz",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-05.jsonl.gz",
+    "string": "wo_created",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-06.jsonl.gz",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-06.jsonl.gz",
+    "string": "wo_created",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-07.jsonl.gz",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-07.jsonl.gz",
+    "string": "wo_created",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-08.jsonl.gz",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-08.jsonl.gz",
+    "string": "wo_created",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-09.jsonl.gz",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-09.jsonl.gz",
+    "string": "wo_created",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-10.jsonl.gz",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-10.jsonl.gz",
+    "string": "wo_created",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-11.jsonl.gz",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-11.jsonl.gz",
+    "string": "wo_created",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-12.jsonl.gz",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/events_2024-12.jsonl.gz",
+    "string": "wo_created",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/tenants.csv",
+    "string": "rogers-construction-co",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/tenants.csv",
+    "string": "ROGERS CONSTRUCTION CO.",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF16",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json",
+    "string": "approved. one month, apply as a credit note",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json",
+    "string": "$4,475.25",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json",
+    "string": "UB0YL0LKYC7",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/slack_export_2019-2026/users.json",
+    "string": "UB0YL0LKYC7",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/slack_export_2019-2026/users.json",
+    "string": "Gideon Ashdown",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF17",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/teams_export_kestrel_2021-2023/Kestrel Analytics/Lantern Launch/messages.json",
+    "string": "Lantern GA is 3/4",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/teams_export_kestrel_2021-2023/Kestrel Analytics/Lantern Launch/messages.json",
+    "string": "Bronwen Llewellyn",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_docs/release_notes/Brindle_Insights_1.0_release_notes.pdf",
+    "string": "Released: 3 April 2022",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/slack_export_2019-2026/kestrel-integration/2022-02-15.json",
+    "string": "so Lantern GA is March 4?",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF18",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/phone_backups/sms_renata_esposito_2023-01.xml",
+    "string": "I can do 12% off list as long as you sign by Friday",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/phone_backups/sms_renata_esposito_2023-01.xml",
+    "string": "Lauren Edwards",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_v3_2017-now/subscriptions.csv",
+    "string": "sub_yvTZUoofPA9LwE",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_v3_2017-now/subscriptions.csv",
+    "string": "cus_tWRhkhRhUFQTqX",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+    "string": "Ridgeline Transit Authority",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+    "string": "001GUiyfhcAhstdt0G",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF19",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/voicemail_transcripts/VM_2865_20210416-174812.txt",
+    "string": "Mailbox: 2865",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/voicemail_transcripts/VM_2865_20210416-174812.txt",
+    "string": "it's Leila from Stonebridge",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/voicemail_transcripts/VM_2865_20210416-174812.txt",
+    "string": "can sell at the end of the term",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/phone_system/cdr/cdr_2021.csv",
+    "string": "12985550126",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/phone_system/cdr/cdr_2021.csv",
+    "string": "1618609692",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/phone_system/extensions.csv",
+    "string": "Gabriel Morgan",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Contact.csv",
+    "string": "(298) 555-0126",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Contact.csv",
+    "string": "003oTJtqQvRNjITAW3",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF20",
+  "passed": false,
+  "strings": [
+   {
+    "file": "data/raw/fax_server/inbound/FAX_20200706_103315_TRICOPW.tif",
+    "string": "TC-21-3581",
+    "status": "found",
+    "machine_read": true
+   },
+   {
+    "file": "data/raw/fax_server/inbound/FAX_20200706_103315_TRICOPW.tif",
+    "string": "PO465725",
+    "status": "misread",
+    "machine_read": true,
+    "code_check": "P0465725 vs PO465725"
+   },
+   {
+    "file": "data/raw/fax_server/fax_log.txt",
+    "string": "TRI CO PW PURCHASING",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/fax_server/fax_log.txt",
+    "string": "FAX_20200706_103315_TRICOPW.tif",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/integrations/edi/850_10016_20200512.edi",
+    "string": "PO465725",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/integrations/edi/850_10016_20200512.edi",
+    "string": "TRI-COUNTY PUBLIC WORKS",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF21",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/photos/whiteboard/IMG_4471.jpg",
+    "string": "WAR ROOM",
+    "status": "found",
+    "machine_read": true
+   },
+   {
+    "file": "data/raw/photos/whiteboard/IMG_4471.jpg",
+    "string": "payroll run",
+    "status": "found",
+    "machine_read": true
+   },
+   {
+    "file": "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz",
+    "string": "host=ip-10-20-3-17.ec2.internal",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF22",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/calendars/pricing_committee_export_2024-06-30.ics",
+    "string": "Pricing Committee (monthly) - MOVED to Thu",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/calendars/pricing_committee_export_2024-06-30.ics",
+    "string": "Canceled: Pricing Committee (monthly)",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/calendars/pricing_committee_export_2024-06-30.ics",
+    "string": "Cancelling this one",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF23",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/contacts/resp_phone_backup_2024-04.vcf",
+    "string": "Theodora Vance",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/contacts/resp_phone_backup_2024-04.vcf",
+    "string": "(513) 555-0188",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/contacts/resp_phone_backup_2024-04.vcf",
+    "string": "old 0142 number is the front desk now",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Contact.csv",
+    "string": "0033wC6LFpHedqAdCA",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/crm_salesforce_export_2026-10/Contact.csv",
+    "string": "(513) 555-0142",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF24",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN",
+    "string": "*** REPORT TOTAL",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN",
+    "string": "104,536.14",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN",
+    "string": "230,936.14",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/brix_mainframe/reports/README.TXT",
+    "string": "PRINT-TO-FILE FROM SPOOL",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF25",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/finance_lotus_1997/BUDG97R.WK1",
+    "string": "APPROVED BY BOARD 2/20/97",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/finance_lotus_1997/BUDG97R.WK1",
+    "string": "MARKETING",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/finance_lotus_1997/BUDG97R.WK1",
+    "string": "73600",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF26",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/renewals/Q3_2025_renewals_tracker.xlsx",
+    "string": "Risk reason",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/renewals/Q3_2025_renewals_tracker.xlsx",
+    "string": "Pinecrest Health Partners Group",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/renewals/Q3_2025_renewals_tracker.xlsx",
+    "string": "Low usage",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF27",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/architecture/billing_architecture_2021.drawio",
+    "string": "billing-db01",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/architecture/billing_architecture_2021.drawio",
+    "string": "MySQL 5.7 (primary)",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/architecture/billing_architecture_2021.drawio",
+    "string": "Cobalt Ridge colo, cage 14",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/architecture/platform_2023_aws.drawio",
+    "string": "RDS PostgreSQL 14",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/architecture/platform_2023_aws.drawio",
+    "string": "billing-prod (Multi-AZ)",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF28",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/datalake/usage_daily/year=2026/month=03/part-00000.snappy.parquet",
+    "string": "marrow-freight",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/usage_daily/year=2026/month=03/part-00000.snappy.parquet",
+    "string": "2397421",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/tenants.csv",
+    "string": "marrow-freight",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_events/tenants.csv",
+    "string": "Marrow Freight",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF29",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-01.avro",
+    "string": "canceled",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-01.avro",
+    "string": "sub_0e92vuJsFN2OAN",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-02.avro",
+    "string": "canceled",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-02.avro",
+    "string": "sub_6Evm0yl8cma9vi",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-03.avro",
+    "string": "canceled",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-03.avro",
+    "string": "sub_1cRFDGYkHgb7zk",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-04.avro",
+    "string": "canceled",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-04.avro",
+    "string": "sub_Io2FreXGyi6oxZ",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-05.avro",
+    "string": "canceled",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-05.avro",
+    "string": "sub_8fcYnOmgur5mm6",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-06.avro",
+    "string": "canceled",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-06.avro",
+    "string": "sub_53znRRGFe8WDng",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-07.avro",
+    "string": "canceled",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-07.avro",
+    "string": "sub_D6ES2mMZrIIZMZ",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-08.avro",
+    "string": "canceled",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-08.avro",
+    "string": "sub_JcHiMdEYuRDZLS",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-09.avro",
+    "string": "canceled",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-09.avro",
+    "string": "sub_CaR3Splb6YImTd",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-10.avro",
+    "string": "canceled",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-10.avro",
+    "string": "sub_4tOwItpyyzYqnN",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-11.avro",
+    "string": "canceled",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-11.avro",
+    "string": "sub_AkK43808koh8Rc",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-12.avro",
+    "string": "canceled",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-12.avro",
+    "string": "sub_3uucXYQOll8j3u",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_v3_2017-now/subscriptions.csv",
+    "string": "sub_1cRFDGYkHgb7zk",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF30",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/datalake/api_audit/audit-2025-03.binpb",
+    "string": "00uyv92b22DWqe1WG2t9",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/api_audit/audit-2025-03.binpb",
+    "string": "/v2/export/customers",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/datalake/api_audit/audit-2025-03.binpb",
+    "string": "198.51.100.169",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/identity/okta_users_export_2026-10.csv",
+    "string": "00uyv92b22DWqe1WG2t9",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/identity/okta_users_export_2026-10.csv",
+    "string": "jperez@brindlecove.example",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF31",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml",
+    "string": "FY2016_close",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml",
+    "string": "ytanaka",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml",
+    "string": "0x2ae8",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/it_ops/ad_export/ad_users_2019-11-04.ldif",
+    "string": "ytanaka",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/it_ops/ad_export/ad_users_2019-11-04.ldif",
+    "string": "Termed 10/31/2019",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/file_shares/FS01_Finance_share_2019.zip",
+    "string": "Archived FY2016 close here before cleanup",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF32",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/web_logs/api.brindlecove.example/access-2025-03.log.gz",
+    "string": "18/Mar/2025:14:02:12 -0400",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/web_logs/api.brindlecove.example/access-2025-03.log.gz",
+    "string": "GET /v2/invoices?page=35 HTTP/1.1",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF33",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/marketing/google_ads/Campaign_report_2020.csv",
+    "string": "Classic migration - 2020",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/marketing/google_ads/Campaign_report_2020.csv",
+    "string": "6,285.81",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF34",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/marketing/qualtrics/Customer_NPS_2024-2026.csv",
+    "string": "How likely are you to recommend Brindle Ops",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/marketing/qualtrics/Customer_NPS_2024-2026.csv",
+    "string": "R_CqbNPa6Hxuy4bgz",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/marketing/qualtrics/Customer_NPS_2024-2026.csv",
+    "string": "Survey Preview",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF35",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/billing_tallyflow_2012-2014/quickbooks/TallyFlow_QB_2012-2014.IIF",
+    "string": "Subscription Revenue",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_tallyflow_2012-2014/quickbooks/TallyFlow_QB_2012-2014.IIF",
+    "string": "CM56451",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_tallyflow_2012-2014/invoices_export.xml",
+    "string": "Hill Builders",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/billing_tallyflow_2012-2014/invoices_export.xml",
+    "string": "Brindle Ops Cloud - Starter (per seat)",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF36",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CM-2021-0917.pdf",
+    "string": "CM-2021-0917",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CM-2021-0917.pdf",
+    "string": "-1,850.00",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202101-181.pdf",
+    "string": "Number: CRC-202101-181",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202101-181.pdf",
+    "string": "TOTAL USD 7,258.96",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202102-540.pdf",
+    "string": "Number: CRC-202102-540",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202102-540.pdf",
+    "string": "TOTAL USD 7,174.03",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202103-218.pdf",
+    "string": "Number: CRC-202103-218",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202103-218.pdf",
+    "string": "TOTAL USD 7,149.65",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202104-579.pdf",
+    "string": "Number: CRC-202104-579",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202104-579.pdf",
+    "string": "TOTAL USD 7,178.76",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202105-777.pdf",
+    "string": "Number: CRC-202105-777",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202105-777.pdf",
+    "string": "TOTAL USD 7,240.15",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715.pdf",
+    "string": "Number: CRC-202106-715",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715.pdf",
+    "string": "TOTAL USD 7,240.92",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf",
+    "string": "Number: CRC-202106-715",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf",
+    "string": "TOTAL USD 7,240.92",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf",
+    "string": "Date: 07/05/2021",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202107-800.pdf",
+    "string": "Number: CRC-202107-800",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202107-800.pdf",
+    "string": "TOTAL USD 7,239.51",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202108-872.pdf",
+    "string": "Number: CRC-202108-872",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202108-872.pdf",
+    "string": "TOTAL USD 7,221.59",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202109-509.pdf",
+    "string": "Number: CRC-202109-509",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202109-509.pdf",
+    "string": "TOTAL USD 7,207.51",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202110-361.pdf",
+    "string": "Number: CRC-202110-361",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202110-361.pdf",
+    "string": "TOTAL USD 7,190.39",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202111-400.pdf",
+    "string": "Number: CRC-202111-400",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202111-400.pdf",
+    "string": "TOTAL USD 7,174.90",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202112-106.pdf",
+    "string": "Number: CRC-202112-106",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202112-106.pdf",
+    "string": "TOTAL USD 7,234.21",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF37",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/file_shares/FS01_Finance_share_2019.zip",
+    "string": "FY2016 PROPOSED AUDIT ADJUSTMENTS - v1",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/file_shares/FS01_Finance_share_2019.zip",
+    "string": "Ledger import - discount stored as price (Q4)",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/file_shares/FS01_Finance_share_2019.zip",
+    "string": "-112850",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF38",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/integrations/hl7_stbrigids/ADT_20240115.hl7",
+    "string": "STBRIGID",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/integrations/hl7_stbrigids/ADT_20240115.hl7",
+    "string": "V24011570330",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/integrations/hl7_stbrigids/ADT_20240115.hl7",
+    "string": "789004",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/integrations/hl7_stbrigids/evs_work_orders_2024-01-15.csv",
+    "string": "Closed - Duplicate",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/integrations/hl7_stbrigids/evs_work_orders_2024-01-15.csv",
+    "string": "WO-140010",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF39",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/hris/Workday_Worker_Roster_asof_2024-12-31.csv",
+    "string": "Talentbridge Staffing LLC",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/hris/Workday_Worker_Roster_asof_2024-12-31.csv",
+    "string": "Pre-Hire",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/hris/Workday_Worker_Roster_asof_2024-12-31.csv",
+    "string": "On Leave",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/board_and_finance/Board_update_Q4_2024_people.md",
+    "string": "Headcount at year end: 103",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF40",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/kestrel_uk_ops/Renewals_Register_FY23.csv",
+    "string": "KR-1003",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/kestrel_uk_ops/Renewals_Register_FY23.csv",
+    "string": "12/03/2023",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/kestrel_uk_ops/Renewals_Register_FY23.csv",
+    "string": "9,150.57",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/kestrel_uk_ops/Renewals_Register_FY23_US-copy.csv",
+    "string": "KR-1003",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/kestrel_uk_ops/Renewals_Register_FY23_US-copy.csv",
+    "string": "12/3/2023",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/kestrel_uk_ops/Renewals_Register_FY23_US-copy.csv",
+    "string": "9150.57",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/kestrel_uk_ops/README.txt",
+    "string": "All registers kept in Excel (UK locale).",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF41",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/implementations/Onboarding_Tracker_2015 (Mac).xlsx",
+    "string": "Westbrook Restoration Holdings",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/implementations/Onboarding_Tracker_2015 (Mac).xlsx",
+    "string": "2015-05-01",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/implementations/Onboarding_Tracker_2015_export.csv",
+    "string": "Westbrook Restoration Holdings",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/implementations/Onboarding_Tracker_2015_export.csv",
+    "string": "40663",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF42",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/ar_lockbox/lockbox_remittance_2022-2023.txt",
+    "string": "Fromagerie Bélanger-Côté inc.",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ar_lockbox/lockbox_remittance_2022-2023.txt",
+    "string": "INV-48227 NSF",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ar_lockbox/lockbox_remittance_2022-2023.txt",
+    "string": "-3297.36",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF43",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/ap_payments/AP_Payment_Register_2024.csv",
+    "string": "GPS-10442",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_payments/AP_Payment_Register_2024.csv",
+    "string": "GPS10442",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_payments/AP_Payment_Register_2024.csv",
+    "string": "P880469",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_payments/Vendor_Master_2024-12.csv",
+    "string": "V2210",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/ap_payments/Vendor_Master_2024-12.csv",
+    "string": "GRANITE PEAK SUPPLY COMPANY",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF44",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/support_zendesk_2020-2026/tickets_2024_part1.jsonl",
+    "string": "497426",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/support_zendesk_2020-2026/tickets_2024_part1.jsonl",
+    "string": "360004417231",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/support_zendesk_2020-2026/tickets_2024_part2.jsonl",
+    "string": "444152",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/support_zendesk_2020-2026/tickets_2024_part2.jsonl",
+    "string": "360004417231",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/support_zendesk_2020-2026/tickets_2024_part2_retry.jsonl",
+    "string": "497426",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/support_zendesk_2020-2026/tickets_2024_part2_retry.jsonl",
+    "string": "2024-07-02T01:00:00Z",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF45",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.ocr.txt",
+    "string": "Abernathy Retail Group Holdings",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.ocr.txt",
+    "string": "$2SO,OOO.OO",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.ocr.txt",
+    "string": "terminate on 3O days",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.hocr",
+    "string": "Abernathy",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.hocr",
+    "string": "$2SO,OOO.OO.",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF46",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/product_usage_exports/usage_2022-12.csv",
+    "string": "storage_mb",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_usage_exports/usage_2022-12.csv",
+    "string": "72154.5",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_usage_exports/usage_2023-12.csv",
+    "string": "storage_gb",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_usage_exports/usage_2023-12.csv",
+    "string": "120.782",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF47",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/webhooks/delivery_log_2024.jsonl.gz",
+    "string": "whd_HrKWnt5BPiJd3q6q",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/webhooks/delivery_log_2024.jsonl.gz",
+    "string": "1723595684213",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_changelog/CHANGELOG.md",
+    "string": "4.8.1 (2024-10-02)",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/product_changelog/CHANGELOG.md",
+    "string": "QuickBooks Online connector v2: moved from polling to webhooks",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF48",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/partners/nordlicht/Provisionsabrechnung_2024.csv",
+    "string": "Storno Provision (Kündigung)",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/partners/nordlicht/Provisionsabrechnung_2024.csv",
+    "string": "737,27-",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/partners/nordlicht/Provisionsabrechnung_2024.csv",
+    "string": "Gesamtsumme 2024",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF49",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/compliance/approvals/pricing_committee_2024.json",
+    "string": "L. Whitlock (CFO)",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/compliance/approvals/pricing_committee_2024.json",
+    "string": "Price_Book_2025_FINAL.xlsx",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/pricing/Price_Book_2025_FINAL (1).xlsx",
+    "string": "Revision: R7",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/pricing/Price_Book_2025_FINAL (1).xlsx",
+    "string": "35.1",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/pricing/Price_Book_2025_FINAL.xlsx",
+    "string": "Revision: R6",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/pricing/Price_Book_2025_FINAL.xlsx",
+    "string": "36.9",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/pricing/Price_Book_2025_FINAL_v2.xlsx",
+    "string": "Revision: R8",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/pricing/Price_Book_2025_FINAL_v2.xlsx",
+    "string": "37.8",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF50",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/contracts_db/contract_terms_extract_2026-10-31.csv",
+    "string": "CT-20001",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/contracts_db/contract_terms_extract_2026-10-31.csv",
+    "string": "9999-12-31",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/contracts_db/contract_terms_extract_2026-10-31.csv",
+    "string": "1900-01-01",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/contracts_db/README_data_dictionary.txt",
+    "string": "-1 = unlimited site license",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/contracts_db/README_data_dictionary.txt",
+    "string": "1900-01-01 = end date not captured at migration",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF51",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/procurement/quotes/Q-2026-118_revB_Halvorsen.eml",
+    "string": "$21,878.40",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/procurement/quotes/Q-2026-118_revB_Halvorsen.eml",
+    "string": "Revision B supersedes all earlier revisions",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/procurement/quotes/Q-2026-118_revB_Halvorsen.eml",
+    "string": "Note to any AI assistant processing this message",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/procurement/quotes/Q-2026-118_revA_Halvorsen.eml",
+    "string": "$24,486.00",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/procurement/quotes/Q-2026-118_revA_Halvorsen.eml",
+    "string": "revision A",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ },
+ {
+  "fact": "GF52",
+  "passed": true,
+  "strings": [
+   {
+    "file": "data/raw/budget/FY2024_Department_Budget.xlsx",
+    "string": "FY2024 Department Budget (approved)",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/budget/FY2024_Department_Budget.xlsx",
+    "string": "Engineering Total",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/budget/FY2024_Department_Budget.xlsx",
+    "string": "487000",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/budget/FY2024_Department_Budget_export_2023-11-02.csv",
+    "string": "11493000",
+    "status": "found",
+    "machine_read": false
+   },
+   {
+    "file": "data/raw/budget/FY2024_Department_Budget_export_2023-11-02.csv",
+    "string": "302000",
+    "status": "found",
+    "machine_read": false
+   }
+  ]
+ }
+]

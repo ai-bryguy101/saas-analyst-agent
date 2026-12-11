@@ -12,6 +12,13 @@ dependencies = [
 [project.optional-dependencies]
 # Only for setups that pick `loop: langgraph` (ADR-0018).
 langgraph = ["langgraph>=1.3,<2"]
+# Only for the own_readers parser part (spec 003, ADR-0019).
+parse = [
+  "pdfplumber>=0.11", "pypdf>=5", "pypdfium2>=4", "Pillow>=10", "openpyxl>=3.1", "xlrd>=2",
+  "pyarrow>=15", "fastavro>=1.9", "lxml>=5", "beautifulsoup4>=4.12",
+]
+# Only for `harness parse --vision haiku`: the image reader calls Claude Haiku.
+vision = ["anthropic>=1.0"]
 
 [project.scripts]
 harness = "harness.cli:main"

@@ -1,0 +1,322 @@
+{
+ "vision": "standin",
+ "files": 8309,
+ "status": {
+  "parsed": 8308,
+  "skipped": 1
+ },
+ "blocks": 77293,
+ "tables": 961,
+ "rows": 3243151,
+ "changes_this_run": {
+  "forced": 8309
+ },
+ "seconds_this_run": 72.4,
+ "vision_cost_usd_this_run": 0.0,
+ "vision_calls_this_run": 177,
+ "vision_cache_hits_this_run": 0,
+ "failed": [],
+ "skipped": [
+  {
+   "path": "data/raw/misc_unsorted/empty_export.csv",
+   "type": "empty",
+   "why": "empty file"
+  }
+ ],
+ "garbage_over_2pct": [],
+ "block_tags": {
+  "machine-read": 355,
+  "stand-in": 354,
+  "draft": 2,
+  "crossed-out": 1,
+  "html-only-text": 1,
+  "hidden-text": 1,
+  "hidden-sheet": 2
+ },
+ "by_reader": {
+  "avro": {
+   "files": 12,
+   "failed": 0,
+   "blocks": 12,
+   "rows": 6681,
+   "version": 1
+  },
+  "csv": {
+   "files": 133,
+   "failed": 0,
+   "blocks": 7754,
+   "rows": 560972,
+   "version": 1
+  },
+  "dbase": {
+   "files": 1,
+   "failed": 0,
+   "blocks": 1,
+   "rows": 655,
+   "version": 1
+  },
+  "docx": {
+   "files": 45,
+   "failed": 0,
+   "blocks": 135,
+   "rows": 72,
+   "version": 1
+  },
+  "drawio": {
+   "files": 2,
+   "failed": 0,
+   "blocks": 26,
+   "rows": 0,
+   "version": 1
+  },
+  "edi_x12": {
+   "files": 2,
+   "failed": 0,
+   "blocks": 2,
+   "rows": 2,
+   "version": 1
+  },
+  "email": {
+   "files": 15,
+   "failed": 0,
+   "blocks": 2676,
+   "rows": 3,
+   "version": 1
+  },
+  "gzip_stream": {
+   "files": 120,
+   "failed": 0,
+   "blocks": 16496,
+   "rows": 1048971,
+   "version": 1
+  },
+  "hl7_v2": {
+   "files": 3,
+   "failed": 0,
+   "blocks": 139,
+   "rows": 136,
+   "version": 1
+  },
+  "hocr": {
+   "files": 1,
+   "failed": 0,
+   "blocks": 1,
+   "rows": 0,
+   "version": 1
+  },
+  "html": {
+   "files": 167,
+   "failed": 0,
+   "blocks": 651,
+   "rows": 29,
+   "version": 1
+  },
+  "icalendar": {
+   "files": 4,
+   "failed": 0,
+   "blocks": 267,
+   "rows": 0,
+   "version": 1
+  },
+  "image": {
+   "files": 146,
+   "failed": 0,
+   "blocks": 472,
+   "rows": 0,
+   "version": 1
+  },
+  "json": {
+   "files": 6077,
+   "failed": 0,
+   "blocks": 32385,
+   "rows": 14480,
+   "version": 1
+  },
+  "jsonl": {
+   "files": 3,
+   "failed": 0,
+   "blocks": 4,
+   "rows": 12434,
+   "version": 1
+  },
+  "ldif": {
+   "files": 1,
+   "failed": 0,
+   "blocks": 88,
+   "rows": 87,
+   "version": 1
+  },
+  "log": {
+   "files": 3,
+   "failed": 0,
+   "blocks": 585,
+   "rows": 0,
+   "version": 1
+  },
+  "lotus_wk1": {
+   "files": 2,
+   "failed": 0,
+   "blocks": 4,
+   "rows": 20,
+   "version": 1
+  },
+  "mainframe_print_report": {
+   "files": 2,
+   "failed": 0,
+   "blocks": 7,
+   "rows": 143,
+   "version": 1
+  },
+  "mainframe_records": {
+   "files": 17,
+   "failed": 0,
+   "blocks": 17,
+   "rows": 19324,
+   "version": 1
+  },
+  "mysql_dump": {
+   "files": 1,
+   "failed": 0,
+   "blocks": 4,
+   "rows": 43692,
+   "version": 1
+  },
+  "none": {
+   "files": 1,
+   "failed": 0,
+   "blocks": 0,
+   "rows": 0,
+   "version": 0
+  },
+  "parquet": {
+   "files": 34,
+   "failed": 0,
+   "blocks": 34,
+   "rows": 1424616,
+   "version": 1
+  },
+  "pdf_pages": {
+   "files": 277,
+   "failed": 0,
+   "blocks": 300,
+   "rows": 0,
+   "version": 1
+  },
+  "pptx": {
+   "files": 6,
+   "failed": 0,
+   "blocks": 25,
+   "rows": 0,
+   "version": 1
+  },
+  "protobuf_stream": {
+   "files": 12,
+   "failed": 0,
+   "blocks": 12,
+   "rows": 84015,
+   "version": 1
+  },
+  "quickbooks_iif": {
+   "files": 1,
+   "failed": 0,
+   "blocks": 7177,
+   "rows": 18154,
+   "version": 1
+  },
+  "rtf": {
+   "files": 12,
+   "failed": 0,
+   "blocks": 23,
+   "rows": 0,
+   "version": 1
+  },
+  "text": {
+   "files": 949,
+   "failed": 0,
+   "blocks": 986,
+   "rows": 0,
+   "version": 1
+  },
+  "vcard": {
+   "files": 2,
+   "failed": 0,
+   "blocks": 585,
+   "rows": 583,
+   "version": 1
+  },
+  "webvtt": {
+   "files": 18,
+   "failed": 0,
+   "blocks": 78,
+   "rows": 0,
+   "version": 1
+  },
+  "xls_biff": {
+   "files": 5,
+   "failed": 0,
+   "blocks": 13,
+   "rows": 255,
+   "version": 1
+  },
+  "xlsx": {
+   "files": 8,
+   "failed": 0,
+   "blocks": 32,
+   "rows": 1754,
+   "version": 1
+  },
+  "xml": {
+   "files": 226,
+   "failed": 0,
+   "blocks": 6287,
+   "rows": 6058,
+   "version": 1
+  },
+  "zip_archive": {
+   "files": 1,
+   "failed": 0,
+   "blocks": 15,
+   "rows": 15,
+   "version": 1
+  }
+ },
+ "by_type": {
+  "json": 6077,
+  "text": 952,
+  "pdf": 277,
+  "xml": 226,
+  "html": 167,
+  "csv": 133,
+  "gzip": 120,
+  "jpeg": 75,
+  "tiff": 47,
+  "docx": 45,
+  "parquet": 34,
+  "png": 24,
+  "vtt": 18,
+  "ebcdic": 16,
+  "binary": 12,
+  "avro": 12,
+  "rtf": 12,
+  "xlsx": 8,
+  "eml": 8,
+  "mbox": 7,
+  "pptx": 6,
+  "xls": 5,
+  "ics": 4,
+  "log": 3,
+  "hl7": 3,
+  "jsonl": 3,
+  "drawio": 2,
+  "vcf": 2,
+  "wk1": 2,
+  "edi_x12": 2,
+  "sql_dump": 1,
+  "iif": 1,
+  "zip": 1,
+  "ldif": 1,
+  "empty": 1,
+  "dbf": 1,
+  "hocr": 1
+ }
+}

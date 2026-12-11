@@ -1,4 +1,4 @@
-"""The frame (HR-001..HR-005): builds the 10 parts from a setup, builds or
+"""The frame (HR-001..HR-005): builds the 11 parts from a setup, builds or
 reuses the index for the setup's fingerprint, and runs a question through
 the loop with the rails around it."""
 from __future__ import annotations
@@ -41,10 +41,11 @@ def corpus_files(setup: Setup, root: Path) -> list[str]:
     return files[: c.max_files] if c.max_files else files
 
 
-def read_doc(root: Path, rel: str, max_bytes: int) -> SourceDoc:
-    raw = (root / rel).read_bytes()[:max_bytes]
-    return SourceDoc(rel, raw.decode("utf-8", errors="replace"),
-                     {"bytes_read": len(raw), "size": (root / rel).stat().st_size})
+def read_doc(root: Path, rel: str, max_bytes: int, parser=None) -> SourceDoc:
+    """Read one corpus file through the parser slot (slot 11, ADR-0019)."""
+    if parser is None:
+        parser = registry.build("parser", "raw_text", {})
+    return parser.read(root, rel, max_bytes)
 
 
 class Frame:
@@ -79,7 +80,7 @@ class Frame:
         log(f"building index {fp} from {len(files)} files")
         total = 0
         for rel in files:
-            doc = read_doc(self.root, rel, self.setup.corpus.max_bytes_per_file)
+            doc = read_doc(self.root, rel, self.setup.corpus.max_bytes_per_file, self.parts["parser"])
             passages = chunker.chunk(doc, tok)
             if not passages:
                 continue
@@ -90,7 +91,7 @@ class Frame:
         manifest = {"fingerprint": fp, "built_at": dt.datetime.now().isoformat(timespec="seconds"),
                     "files": len(files), "passages": total, "corpus": self.setup.corpus.model_dump(),
                     "parts": {s: self.setup.parts[s].model_dump()
-                              for s in ("tokenizer", "chunker", "embedder", "store")}}
+                              for s in ("parser", "tokenizer", "chunker", "embedder", "store")}}
         path.mkdir(parents=True, exist_ok=True)
         (path / "manifest.json").write_text(json.dumps(manifest, indent=1))
         self.index = IndexInfo(fp, False, total, time.perf_counter() - t0, path)

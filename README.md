@@ -35,7 +35,7 @@ The same seed gives byte-identical files on every run. Options:
 ## The agent harness
 
 The agent is built inside a swappable frame (spec `specs/002-agent-harness`,
-ADR-0012): 10 slots, each holding one part named in a YAML setup file, with
+ADR-0012): 11 slots, each holding one part named in a YAML setup file, with
 fixed rails for citations, SQL, spend and grading. Today every slot holds
 free stand-in parts; real parts arrive with the `001-analyst-app` phases.
 
@@ -56,6 +56,28 @@ Run folders, the leaderboard and grading marks live in `results/`. Every
 answered question also gets a row in `results/agent_log.sqlite` (tables
 `answers` and `setups`, view `setup_summary`), tied to its setup's ID; the key
 from each ID to its parts is in `results/setups/` and `results/setup-key.csv`.
+
+## Parsing (step 1 of ingest)
+
+Slot 11, the parser (spec `specs/003-parsing`, ADR-0019), turns every raw file
+into labeled blocks (kind, text, location, tags) and table rows that keep
+`source_file` and `source_line`. 35 own readers, one per file-type family; the
+type comes from the first bytes, not the file name.
+
+```bash
+pip install -e 'backend[parse]'          # PDF, Office, Parquet, Avro and HTML libraries
+./harness parse                          # parse data/raw, then the code, fact and count checks
+./harness parse --vision haiku           # Haiku reads the 177 image pages (estimate under $0.10; cap $2)
+```
+
+`--vision haiku` needs `pip install -e 'backend[vision]'` and a Claude sign-in
+on your own machine: `ant auth login`, or `ANTHROPIC_API_KEY` in a `.env` file
+(git-ignored; see `.env.example`). Without it, the default `--vision standin`
+uses saved stand-in results, labeled as such. The parse store is
+`.harness/parse/own_readers-<vision>/parse.sqlite` (about 0.9 GB, git-ignored);
+reports are in `results/parse/`, with `spotcheck.html` showing each sample file
+beside what the parser kept. A second run re-reads only files whose SHA-256 or
+reader version changed.
 
 ## Status
 

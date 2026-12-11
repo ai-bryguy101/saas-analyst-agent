@@ -4,3 +4,8 @@ __pycache__/
 
 # harness index cache (rebuilt from data/raw)
 .harness/
+
+# secrets: API keys live here on your own machine only
+.env
+.env.*
+!.env.example

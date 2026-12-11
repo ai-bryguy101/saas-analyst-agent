@@ -12,7 +12,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from harness import registry
-from harness.slots import INGEST_SLOTS, SLOTS
+from harness.slots import INGEST_SLOTS, SLOT_DEFAULTS, SLOTS
 
 
 class SetupError(ValueError):
@@ -67,10 +67,17 @@ class Setup(BaseModel):
     sql: SqlOptions = Field(default_factory=SqlOptions)
     parts: dict[str, PartChoice]
 
+    def is_default(self, slot: str) -> bool:
+        """True when a slot added later (the parser) holds its default part
+        with default settings: it is then left out of IDs and fingerprints,
+        so every setup made before the slot existed keeps its ID and index."""
+        c = self.parts[slot]
+        return slot in SLOT_DEFAULTS and c.part == SLOT_DEFAULTS[slot] and not c.settings
+
     def fingerprint(self) -> str:
         """Index label (HR-003): only what shapes the index goes in."""
         basis = {"corpus": self.corpus.model_dump(),
-                 **{s: self.parts[s].model_dump() for s in INGEST_SLOTS}}
+                 **{s: self.parts[s].model_dump() for s in INGEST_SLOTS if not self.is_default(s)}}
         blob = json.dumps(basis, sort_keys=True).encode()
         return hashlib.sha256(blob).hexdigest()[:12]
 
@@ -81,6 +88,8 @@ class Setup(BaseModel):
         its ID and changing a part's setting gives a new one."""
         parts = {}
         for slot in SLOTS:
+            if self.is_default(slot):
+                continue
             c = self.parts[slot]
             cls = registry.get(slot, c.part)
             parts[slot] = {"part": c.part,
@@ -136,6 +145,8 @@ def parse_setup(data: dict, source: str = "<setup>") -> Setup:
         raise SetupError(f"{source}: not a YAML mapping")
     data = dict(data)
     data["parts"] = _normalise(data.get("parts"))
+    for slot, part in SLOT_DEFAULTS.items():
+        data["parts"].setdefault(slot, {"part": part})
     for slot in SLOTS:
         if slot not in data["parts"]:
             problems.append(f"slot {slot!r} is empty; every slot needs a part")
