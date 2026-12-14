@@ -70,7 +70,9 @@ class MemoryStore(Part):
     def find_by_source(self, source_file):
         return [self.passages[i] for i in self._by_src.get(source_file, [])]
 
-    def keyword_search(self, query, k):
+    def keyword_search(self, query, k, method=None):
+        # one keyword method here; `method` is accepted so retrievers that name
+        # one (bm25, builtin) still run on the memory store
         terms = WORD.findall(query.lower())
         n = len(self.passages) or 1
         avg = sum(sum(t.values()) for t in self._tf) / n if self._tf else 1

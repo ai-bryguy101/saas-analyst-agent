@@ -15,6 +15,8 @@
   harness sql-exam run SETUP         run the 20-question SQL exam, score it, log it
   harness parse                      parse data/raw into blocks and rows, then run the checks
   harness parse --vision haiku       same, with Haiku reading images (needs your key; cap $2)
+  harness ingest SETUP               chunk, embed and load the parsed corpus into Postgres, then check it
+  harness ingest SETUP --estimate    chunk only: passage counts and embedding cost, no database
 """
 from __future__ import annotations
 
@@ -352,6 +354,50 @@ def cmd_parse(a) -> int:
     return 0 if ok else 1
 
 
+def cmd_ingest(a) -> int:
+    """Chunk, embed and load into Postgres (spec 004), then run the checks."""
+    from harness.ingest import build as ib
+    from harness.paths import repo_root
+    root = repo_root()
+    setup = load_setup(a.setup)
+    parts = {slot: registry.build(slot, c.part, c.settings) for slot, c in setup.parts.items()}
+    out = results_dir() / "ingest"
+    out.mkdir(parents=True, exist_ok=True)
+    try:
+        if a.estimate:
+            r = ib.estimate(setup, parts, root, log=lambda m: print("  " + m))
+            (out / f"estimate_{setup.name}.json").write_text(json.dumps(r, indent=1))
+            return 0
+        print(f"Ingest {setup.name} (index {setup.fingerprint()})")
+        r = ib.build(setup, parts, root, fresh=a.fresh, tables_only=a.tables_only,
+                     skip_tables=a.skip_tables, log=lambda m: print("  " + m))
+    except ib.NoParseStore as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    except RuntimeError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    detail = r.get("evidence", {}).pop("detail", None)
+    (out / f"{setup.name}.json").write_text(json.dumps(r, indent=1, ensure_ascii=False, default=str))
+    if detail:
+        (out / f"{setup.name}_evidence.json").write_text(json.dumps(detail, indent=1, ensure_ascii=False))
+    if "passages" in r:
+        p = r["passages"]
+        print(f"  Passages   {p['total']:,} ({', '.join(f'{k} {v:,}' for k, v in p['per_chunker'].items())})")
+        c = r["coverage"]
+        print(f"  Coverage   {c['blocks_in_passages']:,}/{c['blocks']:,} blocks in a passage")
+        e = r["evidence"]
+        print(f"  Evidence   {e['facts_findable']}/{e['facts']} facts; strings in one passage {e['in_passage']}, "
+              f"in a SQL row {e['in_table']}, split {e['split']}, misread {e['misread']}, missing {e['missing']}")
+    if "tables" in r:
+        t = r["tables"]
+        print(f"  Tables     {t['tables']:,} tables, {t['rows']:,} rows in schema {t['schema']}")
+    print(f"  Report     results/ingest/{setup.name}.json")
+    ok = (r.get("tables", {}).get("all_rows_loaded", True)
+          and ("coverage" not in r or r["coverage"]["blocks_in_passages"] == r["coverage"]["blocks"]))
+    return 0 if ok else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="harness", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -392,6 +438,13 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--out", help="report folder (default results/parse)")
     c.add_argument("--no-checks", action="store_true", help="skip the code, fact and count checks")
     c.set_defaults(fn=cmd_parse)
+    c = sub.add_parser("ingest", help="chunk, embed and load into Postgres (HARNESS_PG_DSN), then check")
+    c.add_argument("setup")
+    c.add_argument("--estimate", action="store_true", help="chunk only: counts and embed cost, no database")
+    c.add_argument("--fresh", action="store_true", help="drop this setup's passages and load them again")
+    c.add_argument("--tables-only", action="store_true", help="load the SQL tables only")
+    c.add_argument("--skip-tables", action="store_true", help="load the passages only")
+    c.set_defaults(fn=cmd_ingest)
     a = p.parse_args(argv)
     try:
         return a.fn(a)

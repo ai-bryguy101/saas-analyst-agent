@@ -79,6 +79,27 @@ reports are in `results/parse/`, with `spotcheck.html` showing each sample file
 beside what the parser kept. A second run re-reads only files whose SHA-256 or
 reader version changed.
 
+## Chunk, embed and load (step 2 of ingest)
+
+Spec `specs/004-chunk-embed-load`, ADR-0020 and ADR-0021. A chunk router reads
+each parsed block's kind and picks one of seven chunkers (email message, time
+window, speaker turns, sections, pages, record cards, fallback). Passages go
+to Postgres with a vector (pgvector) and two keyword indexes: BM25
+(pg_search) and Postgres's built-in full text. Table rows go to SQL tables
+that keep `source_file` and `source_line`.
+
+```bash
+export HARNESS_PG_DSN=postgresql://postgres:PASSWORD@localhost:5432/saas_analyst
+./harness ingest setups/pg-standin-bm25.yaml --estimate   # passage counts and embed cost, no database
+./harness ingest setups/pg-standin-bm25.yaml              # load, then coverage, 52-fact and search checks
+./harness exam setups/pg-standin-hybrid.yaml              # the agent reads from Postgres
+```
+
+Install steps for Postgres with both extensions (Mac via Docker, Ubuntu
+server via packages) are in `docs/setup/postgres.md`. Reports are in
+`results/ingest/`. The three `pg-standin-*` setups share one index; they
+differ only in the retriever (`bm25`, `fulltext`, `hybrid`).
+
 ## Status
 
 The data store and agent stack are not chosen yet. The raw data is

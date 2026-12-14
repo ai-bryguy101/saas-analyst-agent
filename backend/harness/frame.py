@@ -75,6 +75,12 @@ class Frame:
         if store.open(path):
             self.index = IndexInfo(fp, True, store.count(), 0.0, path)
             return self.index
+        if hasattr(store, "begin"):            # Postgres: built by `harness ingest` (spec 004)
+            from harness.ingest.build import build
+            log(f"index {fp} is not in Postgres yet; running ingest (passages only)")
+            build(self.setup, self.parts, self.root, skip_tables=True, log=log)
+            self.index = IndexInfo(fp, False, store.count(), time.perf_counter() - t0, path)
+            return self.index
         tok, chunker, emb = self.parts["tokenizer"], self.parts["chunker"], self.parts["embedder"]
         files = corpus_files(self.setup, self.root)
         log(f"building index {fp} from {len(files)} files")

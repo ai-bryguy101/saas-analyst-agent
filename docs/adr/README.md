@@ -28,6 +28,8 @@ Status values: **Proposed** (written, waiting on Bryan), **Accepted**,
 | [0017](0017-plan-first-sql-and-table-profiler.md) | Plan-first SQL always on; automatic table profiler as a setup switch | Accepted |
 | [0018](0018-langgraph-loop-option.md) | LangGraph as a second agent loop, measured on the same exam | Accepted |
 | [0019](0019-parser-slot-own-readers.md) | Parser as slot 11: own readers, labeled blocks and rows, Haiku image reader with code check | Accepted |
+| [0020](0020-chunk-router.md) | A chunk router picks one of seven chunkers per block kind | Accepted |
+| [0021](0021-keyword-search-bm25-pg-search.md) | BM25 keyword search through pg_search; built-in ranking kept as an option | Accepted |
 
 Hosting (D7) is deferred by Bryan (Dec 1) and gets the next free number once chosen.
 The harness's run-logger choices L1 to L3 are recorded in ADR-0012 and `specs/002-agent-harness/spec.md`.

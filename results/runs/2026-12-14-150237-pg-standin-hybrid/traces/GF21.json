@@ -1,0 +1,101 @@
+{
+ "question": "What was the original planned date for the AWS cutover, and why did it move?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "router",
+    "retriever": "hybrid",
+    "reranker": "none",
+    "store": "postgres",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop",
+    "parser": "own_readers (vision=standin)"
+   },
+   "fingerprint": "af0f3d5b1cd6"
+  },
+  {
+   "t": 0.0,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0079,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz",
+   "passages": [
+    "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b0",
+    "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b1.1",
+    "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b1.2",
+    "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b1.3",
+    "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b2.1",
+    "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b2.2"
+   ]
+  },
+  {
+   "t": 0.0083,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/photos/whiteboard/IMG_4471.jpg",
+   "passages": [
+    "data/raw/photos/whiteboard/IMG_4471.jpg#b0",
+    "data/raw/photos/whiteboard/IMG_4471.jpg#b1",
+    "data/raw/photos/whiteboard/IMG_4471.jpg#b2"
+   ]
+  },
+  {
+   "t": 0.0084,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0105,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b0",
+    "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b1.1",
+    "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b1.2",
+    "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b1.3",
+    "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b2.1",
+    "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b2.2",
+    "data/raw/photos/whiteboard/IMG_4471.jpg#b0",
+    "data/raw/photos/whiteboard/IMG_4471.jpg#b1",
+    "data/raw/photos/whiteboard/IMG_4471.jpg#b2"
+   ],
+   "dropped": []
+  }
+ ]
+}

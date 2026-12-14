@@ -1,0 +1,231 @@
+{
+ "question": "How much did Brindlecove pay Cobalt Ridge Colocation for 2021?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "router",
+    "retriever": "hybrid",
+    "reranker": "none",
+    "store": "postgres",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop",
+    "parser": "own_readers (vision=standin)"
+   },
+   "fingerprint": "af0f3d5b1cd6"
+  },
+  {
+   "t": 0.0001,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0004,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CM-2021-0917.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CM-2021-0917.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.0006,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202101-181.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202101-181.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.0008,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202102-540.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202102-540.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.001,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202103-218.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202103-218.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.0012,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202104-579.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202104-579.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.0014,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202105-777.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202105-777.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.0016,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.0018,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.002,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202107-800.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202107-800.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.0022,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202108-872.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202108-872.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.0024,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202109-509.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202109-509.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.0026,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202110-361.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202110-361.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.0028,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202111-400.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202111-400.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.003,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202112-106.pdf",
+   "passages": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202112-106.pdf#b0"
+   ]
+  },
+  {
+   "t": 0.0031,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0059,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CM-2021-0917.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202101-181.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202102-540.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202103-218.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202104-579.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202105-777.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202107-800.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202108-872.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202109-509.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202110-361.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202111-400.pdf#b0",
+    "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202112-106.pdf#b0"
+   ],
+   "dropped": []
+  }
+ ]
+}

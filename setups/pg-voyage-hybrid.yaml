@@ -1,0 +1,21 @@
+# Spec 004: the real embedder. Run on your Mac, with VOYAGE_API_KEY in the
+# repo's .env file (git-ignored). Check the cost first:
+#   ./harness ingest setups/pg-voyage-hybrid.yaml --estimate
+# voyage-4 gives 200M free tokens per account; this corpus is about the
+# number the estimate prints. cap_tokens stops the run before it passes 150M.
+# The model is still the stand-in until the DeepInfra key is set up.
+name: pg-voyage-hybrid
+description: "Router chunks in Postgres; voyage-4 vectors; BM25 + vector merged by rank."
+corpus: {files: all}
+parts:
+  parser: {part: own_readers, settings: {vision: standin}}
+  llm: stand_in_perfect
+  embedder: {part: voyage, settings: {model: voyage-4, dims: 1024}}
+  tokenizer: whitespace
+  chunker: router
+  retriever: hybrid
+  reranker: none
+  store: postgres
+  tools: doc_tools
+  prompts: minimal_v1
+  loop: tool_loop

@@ -1,0 +1,135 @@
+{
+ "question": "Why does Calloway Facilities Management pay less per seat than list price?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "router",
+    "retriever": "hybrid",
+    "reranker": "none",
+    "store": "postgres",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop",
+    "parser": "own_readers (vision=standin)"
+   },
+   "fingerprint": "af0f3d5b1cd6"
+  },
+  {
+   "t": 0.0001,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0007,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/billing_ledger_mysql_2011-2017/ledger_dump_2017-03-31.sql",
+   "passages": [
+    "data/raw/billing_ledger_mysql_2011-2017/ledger_dump_2017-03-31.sql#b0-1",
+    "data/raw/billing_ledger_mysql_2011-2017/ledger_dump_2017-03-31.sql#b2",
+    "data/raw/billing_ledger_mysql_2011-2017/ledger_dump_2017-03-31.sql#b3"
+   ]
+  },
+  {
+   "t": 0.0011,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/email_archive/finance_idelacroix_2013-2026.mbox",
+   "passages": [
+    "data/raw/email_archive/finance_idelacroix_2013-2026.mbox#b0"
+   ]
+  },
+  {
+   "t": 0.0016,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt",
+   "passages": [
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt#b0",
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt#b1"
+   ]
+  },
+  {
+   "t": 0.002,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf",
+   "passages": [
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf#b0",
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf#b1",
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf#b2",
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf#b3"
+   ]
+  },
+  {
+   "t": 0.0023,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/wiki_confluence_export/SALES/Pricing-and-Discount-Policy_2012.html",
+   "passages": [
+    "data/raw/wiki_confluence_export/SALES/Pricing-and-Discount-Policy_2012.html#b0-2"
+   ]
+  },
+  {
+   "t": 0.0024,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0051,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/billing_ledger_mysql_2011-2017/ledger_dump_2017-03-31.sql#b0-1",
+    "data/raw/billing_ledger_mysql_2011-2017/ledger_dump_2017-03-31.sql#b2",
+    "data/raw/billing_ledger_mysql_2011-2017/ledger_dump_2017-03-31.sql#b3",
+    "data/raw/email_archive/finance_idelacroix_2013-2026.mbox#b0",
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt#b0",
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt#b1",
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf#b0",
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf#b1",
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf#b2",
+    "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf#b3",
+    "data/raw/wiki_confluence_export/SALES/Pricing-and-Discount-Policy_2012.html#b0-2"
+   ],
+   "dropped": []
+  }
+ ]
+}

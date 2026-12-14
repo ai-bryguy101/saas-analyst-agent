@@ -1,0 +1,20 @@
+# Spec 004: the whole parsed corpus in Postgres, chunked by the chunk router.
+# Free stand-ins for the model and the embedder, so it runs with no keys.
+# Retriever: Postgres built-in full text (tsvector + GIN + ts_rank_cd).
+# The three pg-standin-* setups share one index (the retriever is not part of
+# the index), so one `./harness ingest` serves all three.
+name: pg-standin-fulltext
+description: "Router chunks in Postgres; retriever fulltext; stand-in model and embedder."
+corpus: {files: all}
+parts:
+  parser: {part: own_readers, settings: {vision: standin}}
+  llm: stand_in_perfect
+  embedder: hashed_words
+  tokenizer: whitespace
+  chunker: router
+  retriever: fulltext
+  reranker: none
+  store: postgres
+  tools: doc_tools
+  prompts: minimal_v1
+  loop: tool_loop

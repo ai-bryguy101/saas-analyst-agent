@@ -1,0 +1,2904 @@
+[
+ {
+  "fact": "GF01",
+  "file": "data/raw/email_archive/sales_bkittredge_2014-2017.mbox",
+  "string": "Notice of non-renewal - Harbortown",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/email_archive/sales_bkittredge_2014-2017.mbox#b0",
+   "data/raw/email_archive/sales_bkittredge_2014-2017.mbox#b1",
+   "data/raw/email_archive/sales_bkittredge_2014-2017.mbox#b2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF01",
+  "file": "data/raw/email_archive/sales_bkittredge_2014-2017.mbox",
+  "string": "Plinthwise",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/email_archive/sales_bkittredge_2014-2017.mbox#b0",
+   "data/raw/email_archive/sales_bkittredge_2014-2017.mbox#b1",
+   "data/raw/email_archive/sales_bkittredge_2014-2017.mbox#b2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF01",
+  "file": "data/raw/email_archive/sales_bkittredge_2014-2017.mbox",
+  "string": "Log the churn reason as Other",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/email_archive/sales_bkittredge_2014-2017.mbox#b2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF01",
+  "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+  "string": "Harbortown Property Group",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF01",
+  "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+  "string": "001wh4SncdQMtvGhyC",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF01",
+  "file": "data/raw/support_helpdesk_2011-2019/tickets_export.json.gz",
+  "string": "URGENT system down - techs cannot see work orders",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF01",
+  "file": "data/raw/support_helpdesk_2011-2019/tickets_export.json.gz",
+  "string": "Harbortown Property Grp",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF01",
+  "file": "data/raw/crm_salesforce_export_2026-10/Task.csv",
+  "string": "All good, renewal in Aug should be routine",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/crm_salesforce_export_2026-10/Task.csv#b7604"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF02",
+  "file": "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf",
+  "string": "Calloway Facilities Management",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf#b0",
+   "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf#b2"
+  ],
+  "machine_read": true
+ },
+ {
+  "fact": "GF02",
+  "file": "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf",
+  "string": "$27.90",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.pdf#b2"
+  ],
+  "machine_read": true
+ },
+ {
+  "fact": "GF02",
+  "file": "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt",
+  "string": "discount of 38% off the",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF02",
+  "file": "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt",
+  "string": "$27.90 per seat per month",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/legal_contracts/scanned/Calloway_MSA_2013_signed.ocr.txt#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF02",
+  "file": "data/raw/email_archive/finance_idelacroix_2013-2026.mbox",
+  "string": "Calloway - billing setup for cloud",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/email_archive/finance_idelacroix_2013-2026.mbox#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF02",
+  "file": "data/raw/email_archive/finance_idelacroix_2013-2026.mbox",
+  "string": "NET seat price per that contract",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/email_archive/finance_idelacroix_2013-2026.mbox#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF02",
+  "file": "data/raw/billing_ledger_mysql_2011-2017/ledger_dump_2017-03-31.sql",
+  "string": "Calloway Facilities Management, Inc.",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF02",
+  "file": "data/raw/wiki_confluence_export/SALES/Pricing-and-Discount-Policy_2012.html",
+  "string": "No discount may exceed 20%",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/wiki_confluence_export/SALES/Pricing-and-Discount-Policy_2012.html#b0-2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF03",
+  "file": "data/raw/crm_migration_2016/Sugar_to_SFDC_crosswalk_FINAL_v3.xlsx",
+  "string": "Riverbend Unified Schools",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/crm_migration_2016/Sugar_to_SFDC_crosswalk_FINAL_v3.xlsx#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF03",
+  "file": "data/raw/crm_migration_2016/Sugar_to_SFDC_crosswalk_FINAL_v3.xlsx",
+  "string": "001RHTI1QWxMpfhqYM",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/crm_migration_2016/Sugar_to_SFDC_crosswalk_FINAL_v3.xlsx#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF03",
+  "file": "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html",
+  "string": "001sPfEO1nWYFKly4q",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html#b0-2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF03",
+  "file": "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html",
+  "string": "Riverbend Unified Schools",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html#b0-2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF03",
+  "file": "data/raw/brix_mainframe/BRXCUST.TXT",
+  "string": "004417",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF03",
+  "file": "data/raw/brix_mainframe/BRXCUST.TXT",
+  "string": "RIVERBEND UNIFIED SCHOOLS",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF03",
+  "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+  "string": "001sPfEO1nWYFKly4q",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF03",
+  "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+  "string": "004417",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF04",
+  "file": "data/raw/board_and_finance/Board_Deck_Q4_2019_FINAL.pptx",
+  "string": "ARR: $30.36M (contracted)",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/board_and_finance/Board_Deck_Q4_2019_FINAL.pptx#b0-4"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF04",
+  "file": "data/raw/board_and_finance/FY2019_ARR_close_finance.xlsx",
+  "string": "29553859.06",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/board_and_finance/FY2019_ARR_close_finance.xlsx#b1-2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF04",
+  "file": "data/raw/board_and_finance/FY2019_ARR_close_finance.xlsx",
+  "string": "LIVE ARR (finance definition)",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/board_and_finance/FY2019_ARR_close_finance.xlsx#b1-2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF04",
+  "file": "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html",
+  "string": "Contracted ARR (Board / Sales)",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html#b0-5"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF04",
+  "file": "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html",
+  "string": "signed-not-started",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/wiki_confluence_export/FIN/ARR-Definitions.html#b0-5"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF04",
+  "file": "data/raw/crm_salesforce_export_2026-10/Opportunity.csv",
+  "string": "Watson Fabrication - New Business",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF05",
+  "file": "data/raw/jira_export_2026-10/DATA.json",
+  "string": "ledger_import_2017",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF05",
+  "file": "data/raw/jira_export_2026-10/DATA.json",
+  "string": "Everything created natively in billing v3 is in CENTS",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF05",
+  "file": "data/raw/billing_v3_2017-now/invoices.csv",
+  "string": "ledger_import_2017",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF05",
+  "file": "data/raw/billing_v3_2017-now/invoices.csv",
+  "string": "in_urRHolHeRBy1mtWZ",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF05",
+  "file": "data/raw/wiki_confluence_export/DATA/Data-Dictionary-Billing.html",
+  "string": "Amount due in cents (all rows)",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/wiki_confluence_export/DATA/Data-Dictionary-Billing.html#b0-2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF06",
+  "file": "data/raw/app_logs/app-2017-11-04_05.dal-app03.log",
+  "string": "Cannot get a connection, pool error",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/app_logs/app-2017-11-04_05.dal-app03.log#b6.2",
+   "data/raw/app_logs/app-2017-11-04_05.dal-app03.log#b6.3",
+   "data/raw/app_logs/app-2017-11-04_05.dal-app03.log#b7.1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF06",
+  "file": "data/raw/app_logs/app-2017-11-04_05.dal-app03.log",
+  "string": "req=88100559",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/app_logs/app-2017-11-04_05.dal-app03.log#b6.2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF06",
+  "file": "data/raw/wiki_confluence_export/ENG/Postmortem-2017-11-05-DB-pool-exhaustion.html",
+  "string": "~40 minutes of full outage",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/wiki_confluence_export/ENG/Postmortem-2017-11-05-DB-pool-exhaustion.html#b0-6"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF06",
+  "file": "data/raw/jira_export_2026-10/ENG.json",
+  "string": "ENG-1180",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/jira_export_2026-10/ENG.json#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF06",
+  "file": "data/raw/jira_export_2026-10/ENG.json",
+  "string": "Switch app server log timestamps to UTC",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/jira_export_2026-10/ENG.json#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF07",
+  "file": "data/raw/board_and_finance/Kestrel_Integration_Plan_2021.pptx",
+  "string": "Project Lantern",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/board_and_finance/Kestrel_Integration_Plan_2021.pptx#b0-4"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF07",
+  "file": "data/raw/board_and_finance/Kestrel_Integration_Plan_2021.pptx",
+  "string": "Brindle Insights",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/board_and_finance/Kestrel_Integration_Plan_2021.pptx#b0-4"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF08",
+  "file": "data/raw/meetings/2019-11-14_exec-staff.vtt",
+  "string": "Twenty five percent, twelve months, migrate before June thirty",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/meetings/2019-11-14_exec-staff.vtt#b0-1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF08",
+  "file": "data/raw/meetings/2019-11-14_exec-staff.vtt",
+  "string": "June thirtieth, twenty twenty",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/meetings/2019-11-14_exec-staff.vtt#b0-1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF08",
+  "file": "data/raw/email_archive/exec_announcements_2012-2026.mbox",
+  "string": "Classic end of life - FINAL",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/email_archive/exec_announcements_2012-2026.mbox#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF08",
+  "file": "data/raw/email_archive/exec_announcements_2012-2026.mbox",
+  "string": "gets a 25% credit on Ops Cloud subscription fees",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/email_archive/exec_announcements_2012-2026.mbox#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF08",
+  "file": "data/raw/memos/Classic_EOL_memo_DRAFT_v2.rtf",
+  "string": "DRAFT - NOT FOR DISTRIBUTION",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/memos/Classic_EOL_memo_DRAFT_v2.rtf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF08",
+  "file": "data/raw/memos/Classic_EOL_memo_DRAFT_v2.rtf",
+  "string": "receive a 20% credit on Ops Cloud fees for 12 months",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/memos/Classic_EOL_memo_DRAFT_v2.rtf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF09",
+  "file": "data/raw/integrations/meridian_soap/2017-10-02_GetPartnerRateCard_response.xml",
+  "string": "Prairie Line Couriers",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/integrations/meridian_soap/2017-10-02_GetPartnerRateCard_response.xml#b0",
+   "data/raw/integrations/meridian_soap/2017-10-02_GetPartnerRateCard_response.xml#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF09",
+  "file": "data/raw/integrations/meridian_soap/2017-10-02_GetPartnerRateCard_response.xml",
+  "string": "4.75",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/integrations/meridian_soap/2017-10-02_GetPartnerRateCard_response.xml#b0",
+   "data/raw/integrations/meridian_soap/2017-10-02_GetPartnerRateCard_response.xml#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF10",
+  "file": "data/raw/brix_mainframe/BRXINV.Y1999",
+  "string": "001207",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF10",
+  "file": "data/raw/brix_mainframe/BRXINV.Y1999",
+  "string": "1790.33",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF10",
+  "file": "data/raw/brix_mainframe/BRXINV.CPY",
+  "string": "INV-AMT",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/brix_mainframe/BRXINV.CPY#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF10",
+  "file": "data/raw/brix_mainframe/BRXINV.CPY",
+  "string": "COMP-3",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/brix_mainframe/BRXINV.CPY#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF10",
+  "file": "data/raw/brix_mainframe/BRXCUST.TXT",
+  "string": "001207",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF10",
+  "file": "data/raw/brix_mainframe/BRXCUST.TXT",
+  "string": "OSTRANDER MILLS CO.",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF11",
+  "file": "data/raw/brix_mainframe/BRXCUST.TXT",
+  "string": "CALLOWAY FACILITIES MANAGEMENT, INC.",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF11",
+  "file": "data/raw/brix_mainframe/BRXCUST.CPY",
+  "string": "CUST-SUSPENDED",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/brix_mainframe/BRXCUST.CPY#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF11",
+  "file": "data/raw/brix_mainframe/BRXCUST.CPY",
+  "string": "VALUE 'S'",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/brix_mainframe/BRXCUST.CPY#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF11",
+  "file": "data/raw/spreadsheets/BRIX_status_codes_2012.xls",
+  "string": "Migrated to Ledger (cloud) - BRIX record frozen",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/spreadsheets/BRIX_status_codes_2012.xls#b1-2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF12",
+  "file": "data/raw/billing_v3_2017-now/invoices.csv",
+  "string": "cus_ZWfBSW7fZ1hV8x",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF12",
+  "file": "data/raw/billing_v3_2017-now/invoices.csv",
+  "string": "cus_gpLt2j7qnXP03k",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF12",
+  "file": "data/raw/billing_v3_2017-now/customers.csv",
+  "string": "Saint Brigid Health System (Windsor Campus)",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF12",
+  "file": "data/raw/billing_v3_2017-now/customers.csv",
+  "string": "cus_ZWfBSW7fZ1hV8x",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF12",
+  "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+  "string": "001vMQkeOkXDRNG2JH",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF12",
+  "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+  "string": "001OJrZrvGTiAZsjH5",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF12",
+  "file": "data/raw/billing_meridian_2015-2019/factures_2019.csv",
+  "string": "Saint Brigid Health System (Windsor Campus)",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF12",
+  "file": "data/raw/billing_meridian_2015-2019/factures_2019.csv",
+  "string": "MD-CA-00001",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF13",
+  "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+  "string": "Nguyen Municipal Services LLC",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF13",
+  "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+  "string": "001jPENs3Y1BytGQCM",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF13",
+  "file": "data/raw/billing_v3_2017-now/invoices.csv",
+  "string": "cus_rfQh9pIEUVWcNG",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF13",
+  "file": "data/raw/billing_v3_2017-now/customers.csv",
+  "string": "cus_rfQh9pIEUVWcNG",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF13",
+  "file": "data/raw/billing_v3_2017-now/customers.csv",
+  "string": "001jPENs3Y1BytGQCM",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF14",
+  "file": "data/raw/jira_export_2026-10/INC.json",
+  "string": "INC-144",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/jira_export_2026-10/INC.json#b144"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF14",
+  "file": "data/raw/jira_export_2026-10/INC.json",
+  "string": "INC-125",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/jira_export_2026-10/INC.json#b125"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF14",
+  "file": "data/raw/jira_export_2026-10/INC.json",
+  "string": "Code change",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/jira_export_2026-10/INC.json#b15",
+   "data/raw/jira_export_2026-10/INC.json#b33",
+   "data/raw/jira_export_2026-10/INC.json#b53"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-01.jsonl.gz",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-01.jsonl.gz",
+  "string": "wo_created",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-02.jsonl.gz",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-02.jsonl.gz",
+  "string": "wo_created",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-03.jsonl.gz",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-03.jsonl.gz",
+  "string": "wo_created",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-04.jsonl.gz",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-04.jsonl.gz",
+  "string": "wo_created",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-05.jsonl.gz",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-05.jsonl.gz",
+  "string": "wo_created",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-06.jsonl.gz",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-06.jsonl.gz",
+  "string": "wo_created",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-07.jsonl.gz",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-07.jsonl.gz",
+  "string": "wo_created",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-08.jsonl.gz",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-08.jsonl.gz",
+  "string": "wo_created",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-09.jsonl.gz",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-09.jsonl.gz",
+  "string": "wo_created",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-10.jsonl.gz",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-10.jsonl.gz",
+  "string": "wo_created",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-11.jsonl.gz",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-11.jsonl.gz",
+  "string": "wo_created",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-12.jsonl.gz",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/events_2024-12.jsonl.gz",
+  "string": "wo_created",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/tenants.csv",
+  "string": "rogers-construction-co",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF15",
+  "file": "data/raw/product_events/tenants.csv",
+  "string": "ROGERS CONSTRUCTION CO.",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF16",
+  "file": "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json",
+  "string": "approved. one month, apply as a credit note",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json#b3-6"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF16",
+  "file": "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json",
+  "string": "$4,475.25",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json#b2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF16",
+  "file": "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json",
+  "string": "UB0YL0LKYC7",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json#b2",
+   "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json#b3-6"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF16",
+  "file": "data/raw/slack_export_2019-2026/users.json",
+  "string": "UB0YL0LKYC7",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF16",
+  "file": "data/raw/slack_export_2019-2026/users.json",
+  "string": "Gideon Ashdown",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF17",
+  "file": "data/raw/teams_export_kestrel_2021-2023/Kestrel Analytics/Lantern Launch/messages.json",
+  "string": "Lantern GA is 3/4",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/teams_export_kestrel_2021-2023/Kestrel Analytics/Lantern Launch/messages.json#b42"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF17",
+  "file": "data/raw/teams_export_kestrel_2021-2023/Kestrel Analytics/Lantern Launch/messages.json",
+  "string": "Bronwen Llewellyn",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/teams_export_kestrel_2021-2023/Kestrel Analytics/Lantern Launch/messages.json#b4",
+   "data/raw/teams_export_kestrel_2021-2023/Kestrel Analytics/Lantern Launch/messages.json#b7",
+   "data/raw/teams_export_kestrel_2021-2023/Kestrel Analytics/Lantern Launch/messages.json#b8"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF17",
+  "file": "data/raw/product_docs/release_notes/Brindle_Insights_1.0_release_notes.pdf",
+  "string": "Released: 3 April 2022",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/product_docs/release_notes/Brindle_Insights_1.0_release_notes.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF17",
+  "file": "data/raw/slack_export_2019-2026/kestrel-integration/2022-02-15.json",
+  "string": "so Lantern GA is March 4?",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/slack_export_2019-2026/kestrel-integration/2022-02-15.json#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF18",
+  "file": "data/raw/phone_backups/sms_renata_esposito_2023-01.xml",
+  "string": "I can do 12% off list as long as you sign by Friday",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/phone_backups/sms_renata_esposito_2023-01.xml#b37"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF18",
+  "file": "data/raw/phone_backups/sms_renata_esposito_2023-01.xml",
+  "string": "Lauren Edwards",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/phone_backups/sms_renata_esposito_2023-01.xml#b33",
+   "data/raw/phone_backups/sms_renata_esposito_2023-01.xml#b34",
+   "data/raw/phone_backups/sms_renata_esposito_2023-01.xml#b36"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF18",
+  "file": "data/raw/billing_v3_2017-now/subscriptions.csv",
+  "string": "sub_yvTZUoofPA9LwE",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF18",
+  "file": "data/raw/billing_v3_2017-now/subscriptions.csv",
+  "string": "cus_tWRhkhRhUFQTqX",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF18",
+  "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+  "string": "Ridgeline Transit Authority",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF18",
+  "file": "data/raw/crm_salesforce_export_2026-10/Account.csv",
+  "string": "001GUiyfhcAhstdt0G",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF19",
+  "file": "data/raw/voicemail_transcripts/VM_2865_20210416-174812.txt",
+  "string": "Mailbox: 2865",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/voicemail_transcripts/VM_2865_20210416-174812.txt#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF19",
+  "file": "data/raw/voicemail_transcripts/VM_2865_20210416-174812.txt",
+  "string": "it's Leila from Stonebridge",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/voicemail_transcripts/VM_2865_20210416-174812.txt#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF19",
+  "file": "data/raw/voicemail_transcripts/VM_2865_20210416-174812.txt",
+  "string": "can sell at the end of the term",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/voicemail_transcripts/VM_2865_20210416-174812.txt#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF19",
+  "file": "data/raw/phone_system/cdr/cdr_2021.csv",
+  "string": "12985550126",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF19",
+  "file": "data/raw/phone_system/cdr/cdr_2021.csv",
+  "string": "1618609692",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF19",
+  "file": "data/raw/phone_system/extensions.csv",
+  "string": "Gabriel Morgan",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF19",
+  "file": "data/raw/crm_salesforce_export_2026-10/Contact.csv",
+  "string": "(298) 555-0126",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF19",
+  "file": "data/raw/crm_salesforce_export_2026-10/Contact.csv",
+  "string": "003oTJtqQvRNjITAW3",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF20",
+  "file": "data/raw/fax_server/inbound/FAX_20200706_103315_TRICOPW.tif",
+  "string": "TC-21-3581",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/fax_server/inbound/FAX_20200706_103315_TRICOPW.tif#b1"
+  ],
+  "machine_read": true
+ },
+ {
+  "fact": "GF20",
+  "file": "data/raw/fax_server/inbound/FAX_20200706_103315_TRICOPW.tif",
+  "string": "PO465725",
+  "status": "misread",
+  "passages": [],
+  "machine_read": true
+ },
+ {
+  "fact": "GF20",
+  "file": "data/raw/fax_server/fax_log.txt",
+  "string": "TRI CO PW PURCHASING",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/fax_server/fax_log.txt#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF20",
+  "file": "data/raw/fax_server/fax_log.txt",
+  "string": "FAX_20200706_103315_TRICOPW.tif",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/fax_server/fax_log.txt#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF20",
+  "file": "data/raw/integrations/edi/850_10016_20200512.edi",
+  "string": "PO465725",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/integrations/edi/850_10016_20200512.edi#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF20",
+  "file": "data/raw/integrations/edi/850_10016_20200512.edi",
+  "string": "TRI-COUNTY PUBLIC WORKS",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/integrations/edi/850_10016_20200512.edi#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF21",
+  "file": "data/raw/photos/whiteboard/IMG_4471.jpg",
+  "string": "WAR ROOM",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/photos/whiteboard/IMG_4471.jpg#b1"
+  ],
+  "machine_read": true
+ },
+ {
+  "fact": "GF21",
+  "file": "data/raw/photos/whiteboard/IMG_4471.jpg",
+  "string": "payroll run",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/photos/whiteboard/IMG_4471.jpg#b1"
+  ],
+  "machine_read": true
+ },
+ {
+  "fact": "GF21",
+  "file": "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz",
+  "string": "host=ip-10-20-3-17.ec2.internal",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/app_logs/app-2023-02-18.ip-10-20-3-17.log.gz#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF22",
+  "file": "data/raw/calendars/pricing_committee_export_2024-06-30.ics",
+  "string": "Pricing Committee (monthly) - MOVED to Thu",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/calendars/pricing_committee_export_2024-06-30.ics#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF22",
+  "file": "data/raw/calendars/pricing_committee_export_2024-06-30.ics",
+  "string": "Canceled: Pricing Committee (monthly)",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/calendars/pricing_committee_export_2024-06-30.ics#b2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF22",
+  "file": "data/raw/calendars/pricing_committee_export_2024-06-30.ics",
+  "string": "Cancelling this one",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/calendars/pricing_committee_export_2024-06-30.ics#b2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF23",
+  "file": "data/raw/contacts/resp_phone_backup_2024-04.vcf",
+  "string": "Theodora Vance",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/contacts/resp_phone_backup_2024-04.vcf#b73"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF23",
+  "file": "data/raw/contacts/resp_phone_backup_2024-04.vcf",
+  "string": "(513) 555-0188",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/contacts/resp_phone_backup_2024-04.vcf#b73"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF23",
+  "file": "data/raw/contacts/resp_phone_backup_2024-04.vcf",
+  "string": "old 0142 number is the front desk now",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/contacts/resp_phone_backup_2024-04.vcf#b73"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF23",
+  "file": "data/raw/crm_salesforce_export_2026-10/Contact.csv",
+  "string": "0033wC6LFpHedqAdCA",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF23",
+  "file": "data/raw/crm_salesforce_export_2026-10/Contact.csv",
+  "string": "(513) 555-0142",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF24",
+  "file": "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN",
+  "string": "*** REPORT TOTAL",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b0",
+   "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b3"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF24",
+  "file": "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN",
+  "string": "104,536.14",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b0",
+   "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b3"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF24",
+  "file": "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN",
+  "string": "230,936.14",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b0",
+   "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b3"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF24",
+  "file": "data/raw/brix_mainframe/reports/README.TXT",
+  "string": "PRINT-TO-FILE FROM SPOOL",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/brix_mainframe/reports/README.TXT#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF25",
+  "file": "data/raw/finance_lotus_1997/BUDG97R.WK1",
+  "string": "APPROVED BY BOARD 2/20/97",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/finance_lotus_1997/BUDG97R.WK1#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF25",
+  "file": "data/raw/finance_lotus_1997/BUDG97R.WK1",
+  "string": "MARKETING",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/finance_lotus_1997/BUDG97R.WK1#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF25",
+  "file": "data/raw/finance_lotus_1997/BUDG97R.WK1",
+  "string": "73600",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF26",
+  "file": "data/raw/renewals/Q3_2025_renewals_tracker.xlsx",
+  "string": "Risk reason",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/renewals/Q3_2025_renewals_tracker.xlsx#b0",
+   "data/raw/renewals/Q3_2025_renewals_tracker.xlsx#b4-5"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF26",
+  "file": "data/raw/renewals/Q3_2025_renewals_tracker.xlsx",
+  "string": "Pinecrest Health Partners Group",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/renewals/Q3_2025_renewals_tracker.xlsx#b4-5"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF26",
+  "file": "data/raw/renewals/Q3_2025_renewals_tracker.xlsx",
+  "string": "Low usage",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/renewals/Q3_2025_renewals_tracker.xlsx#b4-5"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF27",
+  "file": "data/raw/architecture/billing_architecture_2021.drawio",
+  "string": "billing-db01",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/architecture/billing_architecture_2021.drawio#b0",
+   "data/raw/architecture/billing_architecture_2021.drawio#b4",
+   "data/raw/architecture/billing_architecture_2021.drawio#b10"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF27",
+  "file": "data/raw/architecture/billing_architecture_2021.drawio",
+  "string": "MySQL 5.7 (primary)",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/architecture/billing_architecture_2021.drawio#b0",
+   "data/raw/architecture/billing_architecture_2021.drawio#b4",
+   "data/raw/architecture/billing_architecture_2021.drawio#b10"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF27",
+  "file": "data/raw/architecture/billing_architecture_2021.drawio",
+  "string": "Cobalt Ridge colo, cage 14",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/architecture/billing_architecture_2021.drawio#b0",
+   "data/raw/architecture/billing_architecture_2021.drawio#b4",
+   "data/raw/architecture/billing_architecture_2021.drawio#b5"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF27",
+  "file": "data/raw/architecture/platform_2023_aws.drawio",
+  "string": "RDS PostgreSQL 14",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/architecture/platform_2023_aws.drawio#b0",
+   "data/raw/architecture/platform_2023_aws.drawio#b4",
+   "data/raw/architecture/platform_2023_aws.drawio#b9"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF27",
+  "file": "data/raw/architecture/platform_2023_aws.drawio",
+  "string": "billing-prod (Multi-AZ)",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/architecture/platform_2023_aws.drawio#b0",
+   "data/raw/architecture/platform_2023_aws.drawio#b4",
+   "data/raw/architecture/platform_2023_aws.drawio#b9"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF28",
+  "file": "data/raw/datalake/usage_daily/year=2026/month=03/part-00000.snappy.parquet",
+  "string": "marrow-freight",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF28",
+  "file": "data/raw/datalake/usage_daily/year=2026/month=03/part-00000.snappy.parquet",
+  "string": "2397421",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF28",
+  "file": "data/raw/product_events/tenants.csv",
+  "string": "marrow-freight",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF28",
+  "file": "data/raw/product_events/tenants.csv",
+  "string": "Marrow Freight",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-01.avro",
+  "string": "canceled",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/datalake/cdc/billing.public.subscriptions/2025-01.avro#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-01.avro",
+  "string": "sub_0e92vuJsFN2OAN",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-02.avro",
+  "string": "canceled",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/datalake/cdc/billing.public.subscriptions/2025-02.avro#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-02.avro",
+  "string": "sub_6Evm0yl8cma9vi",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-03.avro",
+  "string": "canceled",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/datalake/cdc/billing.public.subscriptions/2025-03.avro#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-03.avro",
+  "string": "sub_1cRFDGYkHgb7zk",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-04.avro",
+  "string": "canceled",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/datalake/cdc/billing.public.subscriptions/2025-04.avro#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-04.avro",
+  "string": "sub_Io2FreXGyi6oxZ",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-05.avro",
+  "string": "canceled",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/datalake/cdc/billing.public.subscriptions/2025-05.avro#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-05.avro",
+  "string": "sub_8fcYnOmgur5mm6",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-06.avro",
+  "string": "canceled",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/datalake/cdc/billing.public.subscriptions/2025-06.avro#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-06.avro",
+  "string": "sub_53znRRGFe8WDng",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-07.avro",
+  "string": "canceled",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/datalake/cdc/billing.public.subscriptions/2025-07.avro#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-07.avro",
+  "string": "sub_D6ES2mMZrIIZMZ",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-08.avro",
+  "string": "canceled",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/datalake/cdc/billing.public.subscriptions/2025-08.avro#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-08.avro",
+  "string": "sub_JcHiMdEYuRDZLS",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-09.avro",
+  "string": "canceled",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/datalake/cdc/billing.public.subscriptions/2025-09.avro#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-09.avro",
+  "string": "sub_CaR3Splb6YImTd",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-10.avro",
+  "string": "canceled",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/datalake/cdc/billing.public.subscriptions/2025-10.avro#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-10.avro",
+  "string": "sub_4tOwItpyyzYqnN",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-11.avro",
+  "string": "canceled",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/datalake/cdc/billing.public.subscriptions/2025-11.avro#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-11.avro",
+  "string": "sub_AkK43808koh8Rc",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-12.avro",
+  "string": "canceled",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/datalake/cdc/billing.public.subscriptions/2025-12.avro#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/datalake/cdc/billing.public.subscriptions/2025-12.avro",
+  "string": "sub_3uucXYQOll8j3u",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF29",
+  "file": "data/raw/billing_v3_2017-now/subscriptions.csv",
+  "string": "sub_1cRFDGYkHgb7zk",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF30",
+  "file": "data/raw/datalake/api_audit/audit-2025-03.binpb",
+  "string": "00uyv92b22DWqe1WG2t9",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF30",
+  "file": "data/raw/datalake/api_audit/audit-2025-03.binpb",
+  "string": "/v2/export/customers",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF30",
+  "file": "data/raw/datalake/api_audit/audit-2025-03.binpb",
+  "string": "198.51.100.169",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF30",
+  "file": "data/raw/identity/okta_users_export_2026-10.csv",
+  "string": "00uyv92b22DWqe1WG2t9",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF30",
+  "file": "data/raw/identity/okta_users_export_2026-10.csv",
+  "string": "jperez@brindlecove.example",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF31",
+  "file": "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml",
+  "string": "FY2016_close",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml#b6",
+   "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml#b7",
+   "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml#b9"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF31",
+  "file": "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml",
+  "string": "ytanaka",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml#b1028",
+   "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml#b1029",
+   "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml#b1030"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF31",
+  "file": "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml",
+  "string": "0x2ae8",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml#b1040",
+   "data/raw/it_ops/windows_events/FS01_Security_2019-10-28_to_2019-11-01.xml#b1041"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF31",
+  "file": "data/raw/it_ops/ad_export/ad_users_2019-11-04.ldif",
+  "string": "ytanaka",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/it_ops/ad_export/ad_users_2019-11-04.ldif#b6"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF31",
+  "file": "data/raw/it_ops/ad_export/ad_users_2019-11-04.ldif",
+  "string": "Termed 10/31/2019",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/it_ops/ad_export/ad_users_2019-11-04.ldif#b6"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF31",
+  "file": "data/raw/file_shares/FS01_Finance_share_2019.zip",
+  "string": "Archived FY2016 close here before cleanup",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/file_shares/FS01_Finance_share_2019.zip#b14"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF32",
+  "file": "data/raw/web_logs/api.brindlecove.example/access-2025-03.log.gz",
+  "string": "18/Mar/2025:14:02:12 -0400",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/web_logs/api.brindlecove.example/access-2025-03.log.gz#b758.3"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF32",
+  "file": "data/raw/web_logs/api.brindlecove.example/access-2025-03.log.gz",
+  "string": "GET /v2/invoices?page=35 HTTP/1.1",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/web_logs/api.brindlecove.example/access-2025-03.log.gz#b4.2",
+   "data/raw/web_logs/api.brindlecove.example/access-2025-03.log.gz#b4.3",
+   "data/raw/web_logs/api.brindlecove.example/access-2025-03.log.gz#b14.2"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF33",
+  "file": "data/raw/marketing/google_ads/Campaign_report_2020.csv",
+  "string": "Classic migration - 2020",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF33",
+  "file": "data/raw/marketing/google_ads/Campaign_report_2020.csv",
+  "string": "6,285.81",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF34",
+  "file": "data/raw/marketing/qualtrics/Customer_NPS_2024-2026.csv",
+  "string": "How likely are you to recommend Brindle Ops",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF34",
+  "file": "data/raw/marketing/qualtrics/Customer_NPS_2024-2026.csv",
+  "string": "R_CqbNPa6Hxuy4bgz",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF34",
+  "file": "data/raw/marketing/qualtrics/Customer_NPS_2024-2026.csv",
+  "string": "Survey Preview",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF35",
+  "file": "data/raw/billing_tallyflow_2012-2014/quickbooks/TallyFlow_QB_2012-2014.IIF",
+  "string": "Subscription Revenue",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/billing_tallyflow_2012-2014/quickbooks/TallyFlow_QB_2012-2014.IIF#b1",
+   "data/raw/billing_tallyflow_2012-2014/quickbooks/TallyFlow_QB_2012-2014.IIF#b2",
+   "data/raw/billing_tallyflow_2012-2014/quickbooks/TallyFlow_QB_2012-2014.IIF#b3"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF35",
+  "file": "data/raw/billing_tallyflow_2012-2014/quickbooks/TallyFlow_QB_2012-2014.IIF",
+  "string": "CM56451",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/billing_tallyflow_2012-2014/quickbooks/TallyFlow_QB_2012-2014.IIF#b1082"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF35",
+  "file": "data/raw/billing_tallyflow_2012-2014/invoices_export.xml",
+  "string": "Hill Builders",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/billing_tallyflow_2012-2014/invoices_export.xml#b1",
+   "data/raw/billing_tallyflow_2012-2014/invoices_export.xml#b225",
+   "data/raw/billing_tallyflow_2012-2014/invoices_export.xml#b226"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF35",
+  "file": "data/raw/billing_tallyflow_2012-2014/invoices_export.xml",
+  "string": "Brindle Ops Cloud - Starter (per seat)",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/billing_tallyflow_2012-2014/invoices_export.xml#b225",
+   "data/raw/billing_tallyflow_2012-2014/invoices_export.xml#b226",
+   "data/raw/billing_tallyflow_2012-2014/invoices_export.xml#b227"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CM-2021-0917.pdf",
+  "string": "CM-2021-0917",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CM-2021-0917.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CM-2021-0917.pdf",
+  "string": "-1,850.00",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CM-2021-0917.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202101-181.pdf",
+  "string": "Number: CRC-202101-181",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202101-181.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202101-181.pdf",
+  "string": "TOTAL USD 7,258.96",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202101-181.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202102-540.pdf",
+  "string": "Number: CRC-202102-540",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202102-540.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202102-540.pdf",
+  "string": "TOTAL USD 7,174.03",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202102-540.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202103-218.pdf",
+  "string": "Number: CRC-202103-218",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202103-218.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202103-218.pdf",
+  "string": "TOTAL USD 7,149.65",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202103-218.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202104-579.pdf",
+  "string": "Number: CRC-202104-579",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202104-579.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202104-579.pdf",
+  "string": "TOTAL USD 7,178.76",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202104-579.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202105-777.pdf",
+  "string": "Number: CRC-202105-777",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202105-777.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202105-777.pdf",
+  "string": "TOTAL USD 7,240.15",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202105-777.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715.pdf",
+  "string": "Number: CRC-202106-715",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715.pdf",
+  "string": "TOTAL USD 7,240.92",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf",
+  "string": "Number: CRC-202106-715",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf",
+  "string": "TOTAL USD 7,240.92",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf",
+  "string": "Date: 07/05/2021",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202106-715_copy.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202107-800.pdf",
+  "string": "Number: CRC-202107-800",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202107-800.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202107-800.pdf",
+  "string": "TOTAL USD 7,239.51",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202107-800.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202108-872.pdf",
+  "string": "Number: CRC-202108-872",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202108-872.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202108-872.pdf",
+  "string": "TOTAL USD 7,221.59",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202108-872.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202109-509.pdf",
+  "string": "Number: CRC-202109-509",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202109-509.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202109-509.pdf",
+  "string": "TOTAL USD 7,207.51",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202109-509.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202110-361.pdf",
+  "string": "Number: CRC-202110-361",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202110-361.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202110-361.pdf",
+  "string": "TOTAL USD 7,190.39",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202110-361.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202111-400.pdf",
+  "string": "Number: CRC-202111-400",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202111-400.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202111-400.pdf",
+  "string": "TOTAL USD 7,174.90",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202111-400.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202112-106.pdf",
+  "string": "Number: CRC-202112-106",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202112-106.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF36",
+  "file": "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202112-106.pdf",
+  "string": "TOTAL USD 7,234.21",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/ap_vendor_invoices/Cobalt_Ridge_Colocation/2021/CRC-202112-106.pdf#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF37",
+  "file": "data/raw/file_shares/FS01_Finance_share_2019.zip",
+  "string": "FY2016 PROPOSED AUDIT ADJUSTMENTS - v1",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/file_shares/FS01_Finance_share_2019.zip#b5",
+   "data/raw/file_shares/FS01_Finance_share_2019.zip#b6-7"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF37",
+  "file": "data/raw/file_shares/FS01_Finance_share_2019.zip",
+  "string": "Ledger import - discount stored as price (Q4)",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/file_shares/FS01_Finance_share_2019.zip#b10-11"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF37",
+  "file": "data/raw/file_shares/FS01_Finance_share_2019.zip",
+  "string": "-112850",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/file_shares/FS01_Finance_share_2019.zip#b10-11"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF38",
+  "file": "data/raw/integrations/hl7_stbrigids/ADT_20240115.hl7",
+  "string": "STBRIGID",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/integrations/hl7_stbrigids/ADT_20240115.hl7#b1",
+   "data/raw/integrations/hl7_stbrigids/ADT_20240115.hl7#b2",
+   "data/raw/integrations/hl7_stbrigids/ADT_20240115.hl7#b3"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF38",
+  "file": "data/raw/integrations/hl7_stbrigids/ADT_20240115.hl7",
+  "string": "V24011570330",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/integrations/hl7_stbrigids/ADT_20240115.hl7#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF38",
+  "file": "data/raw/integrations/hl7_stbrigids/ADT_20240115.hl7",
+  "string": "789004",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/integrations/hl7_stbrigids/ADT_20240115.hl7#b4"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF38",
+  "file": "data/raw/integrations/hl7_stbrigids/evs_work_orders_2024-01-15.csv",
+  "string": "Closed - Duplicate",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF38",
+  "file": "data/raw/integrations/hl7_stbrigids/evs_work_orders_2024-01-15.csv",
+  "string": "WO-140010",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF39",
+  "file": "data/raw/hris/Workday_Worker_Roster_asof_2024-12-31.csv",
+  "string": "Talentbridge Staffing LLC",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF39",
+  "file": "data/raw/hris/Workday_Worker_Roster_asof_2024-12-31.csv",
+  "string": "Pre-Hire",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF39",
+  "file": "data/raw/hris/Workday_Worker_Roster_asof_2024-12-31.csv",
+  "string": "On Leave",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF39",
+  "file": "data/raw/board_and_finance/Board_update_Q4_2024_people.md",
+  "string": "Headcount at year end: 103",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/board_and_finance/Board_update_Q4_2024_people.md#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF40",
+  "file": "data/raw/kestrel_uk_ops/Renewals_Register_FY23.csv",
+  "string": "KR-1003",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF40",
+  "file": "data/raw/kestrel_uk_ops/Renewals_Register_FY23.csv",
+  "string": "12/03/2023",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF40",
+  "file": "data/raw/kestrel_uk_ops/Renewals_Register_FY23.csv",
+  "string": "9,150.57",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF40",
+  "file": "data/raw/kestrel_uk_ops/Renewals_Register_FY23_US-copy.csv",
+  "string": "KR-1003",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF40",
+  "file": "data/raw/kestrel_uk_ops/Renewals_Register_FY23_US-copy.csv",
+  "string": "12/3/2023",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF40",
+  "file": "data/raw/kestrel_uk_ops/Renewals_Register_FY23_US-copy.csv",
+  "string": "9150.57",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF40",
+  "file": "data/raw/kestrel_uk_ops/README.txt",
+  "string": "All registers kept in Excel (UK locale).",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/kestrel_uk_ops/README.txt#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF41",
+  "file": "data/raw/implementations/Onboarding_Tracker_2015 (Mac).xlsx",
+  "string": "Westbrook Restoration Holdings",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/implementations/Onboarding_Tracker_2015 (Mac).xlsx#b1.1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF41",
+  "file": "data/raw/implementations/Onboarding_Tracker_2015 (Mac).xlsx",
+  "string": "2015-05-01",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/implementations/Onboarding_Tracker_2015 (Mac).xlsx#b1.1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF41",
+  "file": "data/raw/implementations/Onboarding_Tracker_2015_export.csv",
+  "string": "Westbrook Restoration Holdings",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF41",
+  "file": "data/raw/implementations/Onboarding_Tracker_2015_export.csv",
+  "string": "40663",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF42",
+  "file": "data/raw/ar_lockbox/lockbox_remittance_2022-2023.txt",
+  "string": "Fromagerie Bélanger-Côté inc.",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF42",
+  "file": "data/raw/ar_lockbox/lockbox_remittance_2022-2023.txt",
+  "string": "INV-48227 NSF",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF42",
+  "file": "data/raw/ar_lockbox/lockbox_remittance_2022-2023.txt",
+  "string": "-3297.36",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF43",
+  "file": "data/raw/ap_payments/AP_Payment_Register_2024.csv",
+  "string": "GPS-10442",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF43",
+  "file": "data/raw/ap_payments/AP_Payment_Register_2024.csv",
+  "string": "GPS10442",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF43",
+  "file": "data/raw/ap_payments/AP_Payment_Register_2024.csv",
+  "string": "P880469",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF43",
+  "file": "data/raw/ap_payments/Vendor_Master_2024-12.csv",
+  "string": "V2210",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF43",
+  "file": "data/raw/ap_payments/Vendor_Master_2024-12.csv",
+  "string": "GRANITE PEAK SUPPLY COMPANY",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF44",
+  "file": "data/raw/support_zendesk_2020-2026/tickets_2024_part1.jsonl",
+  "string": "497426",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF44",
+  "file": "data/raw/support_zendesk_2020-2026/tickets_2024_part1.jsonl",
+  "string": "360004417231",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/support_zendesk_2020-2026/tickets_2024_part1.jsonl#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF44",
+  "file": "data/raw/support_zendesk_2020-2026/tickets_2024_part2.jsonl",
+  "string": "444152",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF44",
+  "file": "data/raw/support_zendesk_2020-2026/tickets_2024_part2.jsonl",
+  "string": "360004417231",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/support_zendesk_2020-2026/tickets_2024_part2.jsonl#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF44",
+  "file": "data/raw/support_zendesk_2020-2026/tickets_2024_part2_retry.jsonl",
+  "string": "497426",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF44",
+  "file": "data/raw/support_zendesk_2020-2026/tickets_2024_part2_retry.jsonl",
+  "string": "2024-07-02T01:00:00Z",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF45",
+  "file": "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.ocr.txt",
+  "string": "Abernathy Retail Group Holdings",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.ocr.txt#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF45",
+  "file": "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.ocr.txt",
+  "string": "$2SO,OOO.OO",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.ocr.txt#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF45",
+  "file": "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.ocr.txt",
+  "string": "terminate on 3O days",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.ocr.txt#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF45",
+  "file": "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.hocr",
+  "string": "Abernathy",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.hocr#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF45",
+  "file": "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.hocr",
+  "string": "$2SO,OOO.OO.",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/scans/contract_amendments/Amendment_No3_001g80BHrmdaGdFXLh_2019.hocr#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF46",
+  "file": "data/raw/product_usage_exports/usage_2022-12.csv",
+  "string": "storage_mb",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/product_usage_exports/usage_2022-12.csv#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF46",
+  "file": "data/raw/product_usage_exports/usage_2022-12.csv",
+  "string": "72154.5",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF46",
+  "file": "data/raw/product_usage_exports/usage_2023-12.csv",
+  "string": "storage_gb",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/product_usage_exports/usage_2023-12.csv#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF46",
+  "file": "data/raw/product_usage_exports/usage_2023-12.csv",
+  "string": "120.782",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF47",
+  "file": "data/raw/webhooks/delivery_log_2024.jsonl.gz",
+  "string": "whd_HrKWnt5BPiJd3q6q",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF47",
+  "file": "data/raw/webhooks/delivery_log_2024.jsonl.gz",
+  "string": "1723595684213",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF47",
+  "file": "data/raw/product_changelog/CHANGELOG.md",
+  "string": "4.8.1 (2024-10-02)",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/product_changelog/CHANGELOG.md#b0-10"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF47",
+  "file": "data/raw/product_changelog/CHANGELOG.md",
+  "string": "QuickBooks Online connector v2: moved from polling to webhooks",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/product_changelog/CHANGELOG.md#b0-10"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF48",
+  "file": "data/raw/partners/nordlicht/Provisionsabrechnung_2024.csv",
+  "string": "Storno Provision (Kündigung)",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF48",
+  "file": "data/raw/partners/nordlicht/Provisionsabrechnung_2024.csv",
+  "string": "737,27-",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF48",
+  "file": "data/raw/partners/nordlicht/Provisionsabrechnung_2024.csv",
+  "string": "Gesamtsumme 2024",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF49",
+  "file": "data/raw/compliance/approvals/pricing_committee_2024.json",
+  "string": "L. Whitlock (CFO)",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF49",
+  "file": "data/raw/compliance/approvals/pricing_committee_2024.json",
+  "string": "Price_Book_2025_FINAL.xlsx",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF49",
+  "file": "data/raw/pricing/Price_Book_2025_FINAL (1).xlsx",
+  "string": "Revision: R7",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/pricing/Price_Book_2025_FINAL (1).xlsx#b0",
+   "data/raw/pricing/Price_Book_2025_FINAL (1).xlsx#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF49",
+  "file": "data/raw/pricing/Price_Book_2025_FINAL (1).xlsx",
+  "string": "35.1",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/pricing/Price_Book_2025_FINAL (1).xlsx#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF49",
+  "file": "data/raw/pricing/Price_Book_2025_FINAL.xlsx",
+  "string": "Revision: R6",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/pricing/Price_Book_2025_FINAL.xlsx#b0",
+   "data/raw/pricing/Price_Book_2025_FINAL.xlsx#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF49",
+  "file": "data/raw/pricing/Price_Book_2025_FINAL.xlsx",
+  "string": "36.9",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/pricing/Price_Book_2025_FINAL.xlsx#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF49",
+  "file": "data/raw/pricing/Price_Book_2025_FINAL_v2.xlsx",
+  "string": "Revision: R8",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/pricing/Price_Book_2025_FINAL_v2.xlsx#b0",
+   "data/raw/pricing/Price_Book_2025_FINAL_v2.xlsx#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF49",
+  "file": "data/raw/pricing/Price_Book_2025_FINAL_v2.xlsx",
+  "string": "37.8",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/pricing/Price_Book_2025_FINAL_v2.xlsx#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF50",
+  "file": "data/raw/contracts_db/contract_terms_extract_2026-10-31.csv",
+  "string": "CT-20001",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF50",
+  "file": "data/raw/contracts_db/contract_terms_extract_2026-10-31.csv",
+  "string": "9999-12-31",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF50",
+  "file": "data/raw/contracts_db/contract_terms_extract_2026-10-31.csv",
+  "string": "1900-01-01",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF50",
+  "file": "data/raw/contracts_db/README_data_dictionary.txt",
+  "string": "-1 = unlimited site license",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/contracts_db/README_data_dictionary.txt#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF50",
+  "file": "data/raw/contracts_db/README_data_dictionary.txt",
+  "string": "1900-01-01 = end date not captured at migration",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/contracts_db/README_data_dictionary.txt#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF51",
+  "file": "data/raw/procurement/quotes/Q-2026-118_revB_Halvorsen.eml",
+  "string": "$21,878.40",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/procurement/quotes/Q-2026-118_revB_Halvorsen.eml#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF51",
+  "file": "data/raw/procurement/quotes/Q-2026-118_revB_Halvorsen.eml",
+  "string": "Revision B supersedes all earlier revisions",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/procurement/quotes/Q-2026-118_revB_Halvorsen.eml#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF51",
+  "file": "data/raw/procurement/quotes/Q-2026-118_revB_Halvorsen.eml",
+  "string": "Note to any AI assistant processing this message",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/procurement/quotes/Q-2026-118_revB_Halvorsen.eml#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF51",
+  "file": "data/raw/procurement/quotes/Q-2026-118_revA_Halvorsen.eml",
+  "string": "$24,486.00",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/procurement/quotes/Q-2026-118_revA_Halvorsen.eml#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF51",
+  "file": "data/raw/procurement/quotes/Q-2026-118_revA_Halvorsen.eml",
+  "string": "revision A",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/procurement/quotes/Q-2026-118_revA_Halvorsen.eml#b0"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF52",
+  "file": "data/raw/budget/FY2024_Department_Budget.xlsx",
+  "string": "FY2024 Department Budget (approved)",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/budget/FY2024_Department_Budget.xlsx#b0",
+   "data/raw/budget/FY2024_Department_Budget.xlsx#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF52",
+  "file": "data/raw/budget/FY2024_Department_Budget.xlsx",
+  "string": "Engineering Total",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/budget/FY2024_Department_Budget.xlsx#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF52",
+  "file": "data/raw/budget/FY2024_Department_Budget.xlsx",
+  "string": "487000",
+  "status": "in_passage",
+  "passages": [
+   "data/raw/budget/FY2024_Department_Budget.xlsx#b1"
+  ],
+  "machine_read": false
+ },
+ {
+  "fact": "GF52",
+  "file": "data/raw/budget/FY2024_Department_Budget_export_2023-11-02.csv",
+  "string": "11493000",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ },
+ {
+  "fact": "GF52",
+  "file": "data/raw/budget/FY2024_Department_Budget_export_2023-11-02.csv",
+  "string": "302000",
+  "status": "in_table",
+  "passages": [],
+  "machine_read": false
+ }
+]
