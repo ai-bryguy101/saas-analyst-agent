@@ -46,7 +46,7 @@ def connect(dsn_env: str = "HARNESS_PG_DSN", autocommit: bool = False):
     d = os.environ.get(dsn_env)
     if not d:
         raise RuntimeError(f"Set {dsn_env} to a Postgres database, for example "
-                           f"{dsn_env}=postgresql://postgres:postgres@localhost/saas_analyst")
+                           f"{dsn_env}=postgresql://postgres:PASSWORD@localhost:5432/saas_analyst")
     import psycopg
     return psycopg.connect(d, autocommit=autocommit)
 
