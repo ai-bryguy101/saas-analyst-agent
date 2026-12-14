@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS blocks (
 CREATE INDEX IF NOT EXISTS blocks_by_path ON blocks(path);
 CREATE TABLE IF NOT EXISTS tables_index (
   table_name TEXT PRIMARY KEY, path TEXT NOT NULL, source_table TEXT NOT NULL,
-  columns TEXT NOT NULL, rows INTEGER NOT NULL);
+  columns TEXT NOT NULL, rows INTEGER NOT NULL, types TEXT, family TEXT);
 CREATE INDEX IF NOT EXISTS tables_by_path ON tables_index(path);
 CREATE TABLE IF NOT EXISTS code_checks (
   path TEXT NOT NULL, locator TEXT NOT NULL, read_value TEXT NOT NULL, records_value TEXT NOT NULL,
@@ -94,6 +94,10 @@ class ParseStore:
         self.path = path
         self.db = sqlite3.connect(path)
         self.db.executescript(SCHEMA)
+        have = {r[1] for r in self.db.execute("PRAGMA table_info(tables_index)")}
+        for col in ("types", "family"):          # stores made before step 2
+            if col not in have:
+                self.db.execute(f"ALTER TABLE tables_index ADD COLUMN {col} TEXT")
 
     def known(self) -> dict[str, tuple]:
         return {r[0]: r[1:] for r in self.db.execute(
@@ -133,8 +137,13 @@ class ParseStore:
                     rows.append([path, line, *vals])
                 if rows:
                     self.db.executemany(f"INSERT INTO {q(name)} VALUES ({', '.join('?' * (width + 2))})", rows)
-                self.db.execute("INSERT INTO tables_index VALUES (?,?,?,?,?)",
-                                (name, path, t.name, json.dumps(cols, ensure_ascii=False), len(rows)))
+                types = [t.types.get(c, "text") for c in t.columns][:width]
+                types += ["text"] * (width - len(types))
+                self.db.execute("INSERT INTO tables_index (table_name, path, source_table, columns, rows, "
+                                "types, family) VALUES (?,?,?,?,?,?,?)",
+                                (name, path, t.name, json.dumps(cols, ensure_ascii=False), len(rows),
+                                 json.dumps(types) if any(x != "text" for x in types) else None,
+                                 t.family or None))
                 nt += 1
                 nr += len(rows)
         notes = parsed.notes if parsed is not None else []

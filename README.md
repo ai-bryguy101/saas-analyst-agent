@@ -95,6 +95,18 @@ export HARNESS_PG_DSN=postgresql://postgres:PASSWORD@localhost:5432/saas_analyst
 ./harness exam setups/pg-standin-hybrid.yaml              # the agent reads from Postgres
 ```
 
+Log files are read into SQL rows (ADR-0022), and the agent's SQL can reach
+every loaded table through a read-only role and a table finder (ADR-0023):
+
+```bash
+./harness ask setups/pg-standin-analytics.yaml "How many web requests returned 503 in March 2025?"
+./harness sql-exam make-real setups/pg-standin-analytics.yaml    # write the real-table SQL exam from the database
+./harness sql-exam check-real setups/pg-standin-analytics.yaml   # gold rows still match? finder recall
+./harness sql-exam run setups/pg-standin-analytics.yaml          # score a setup on it
+```
+
+After a new parse, load again with `--fresh` (ingest stops and says so).
+
 Install steps for Postgres with both extensions (Mac via Docker, Ubuntu
 server via packages) are in `docs/setup/postgres.md`. Reports are in
 `results/ingest/`. The three `pg-standin-*` setups share one index; they

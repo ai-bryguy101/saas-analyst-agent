@@ -1,0 +1,22 @@
+# Spec 004 US6-US7 (ADR-0023): the agent's SQL reads the analytics tables
+# step 2 loaded (980 tables, 4.9M rows), found by the table finder.
+# Free stand-ins, so it runs with no keys. Shares the pg-standin-* index.
+#   ./harness sql-exam make-real setups/pg-standin-analytics.yaml    (writes the real-table exam)
+#   ./harness sql-exam check-real setups/pg-standin-analytics.yaml   (no model: gold SQL, finder recall)
+#   ./harness sql-exam run setups/pg-standin-analytics.yaml          (the exam; the stand-in reads the key)
+name: pg-standin-analytics
+description: "Analytics tables for SQL, table finder k=6; stand-in model and embedder."
+corpus: {files: all}
+sql: {tables: analytics, find_tables: 6}
+parts:
+  parser: {part: own_readers, settings: {vision: standin}}
+  llm: stand_in_perfect
+  embedder: hashed_words
+  tokenizer: whitespace
+  chunker: router
+  retriever: hybrid
+  reranker: none
+  store: postgres
+  tools: doc_sql_tools
+  prompts: minimal_v1
+  loop: tool_loop

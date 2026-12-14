@@ -1,0 +1,93 @@
+{
+ "question": "How much BRIX receivables were more than 90 days old at the end of 2009?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "router",
+    "retriever": "hybrid",
+    "reranker": "none",
+    "store": "postgres",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop",
+    "parser": "own_readers (vision=standin)"
+   },
+   "fingerprint": "af0f3d5b1cd6"
+  },
+  {
+   "t": 0.0,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0005,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN",
+   "passages": [
+    "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b0",
+    "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b1",
+    "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b2",
+    "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b3"
+   ]
+  },
+  {
+   "t": 0.0008,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/brix_mainframe/reports/README.TXT",
+   "passages": [
+    "data/raw/brix_mainframe/reports/README.TXT#b0"
+   ]
+  },
+  {
+   "t": 0.0009,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0018,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b0",
+    "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b1",
+    "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b2",
+    "data/raw/brix_mainframe/reports/AGEDAR_091231.PRN#b3",
+    "data/raw/brix_mainframe/reports/README.TXT#b0"
+   ],
+   "dropped": []
+  }
+ ]
+}

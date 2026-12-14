@@ -1,0 +1,169 @@
+{
+ "questions": 21,
+ "gold_sql_ok": 21,
+ "finder_recall": {
+  "@1": 0.714,
+  "@3": 0.952,
+  "@6": 1.0,
+  "@10": 1.0
+ },
+ "finder_hits": {
+  "@1": 15,
+  "@3": 20,
+  "@6": 21,
+  "@10": 21
+ },
+ "rows": [
+  {
+   "id": "RQ01",
+   "template": "count_distinct",
+   "gold_table": "split_brix_mainframe_reports_agedar_prn_totals",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ02",
+   "template": "top_value",
+   "gold_table": "split_brix_mainframe_reports_agedar_prn_totals",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ03",
+   "template": "count_where",
+   "gold_table": "split_billing_meridian_factures_csv",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ04",
+   "template": "count_distinct",
+   "gold_table": "split_billing_meridian_factures_csv",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ05",
+   "template": "count_where",
+   "gold_table": "t_support_helpdesk_2011_2019_tickets_expor__records_c581c0",
+   "gold_rows_still_match": true,
+   "finder_rank": 2
+  },
+  {
+   "id": "RQ06",
+   "template": "top_value",
+   "gold_table": "t_support_helpdesk_2011_2019_tickets_expor__records_c581c0",
+   "gold_rows_still_match": true,
+   "finder_rank": 2
+  },
+  {
+   "id": "RQ07",
+   "template": "count_distinct",
+   "gold_table": "t_billing_ledger_mysql_2011_2017_ledger_du__invoices_eaae1c",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ08",
+   "template": "top_value",
+   "gold_table": "t_billing_ledger_mysql_2011_2017_ledger_du__invoices_eaae1c",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ09",
+   "template": "count_where",
+   "gold_table": "t_it_ops_windows_events_fs01_security_2019__event_3ec0bf",
+   "gold_rows_still_match": true,
+   "finder_rank": 3
+  },
+  {
+   "id": "RQ10",
+   "template": "top_value",
+   "gold_table": "t_it_ops_windows_events_fs01_security_2019__event_3ec0bf",
+   "gold_rows_still_match": true,
+   "finder_rank": 3
+  },
+  {
+   "id": "RQ11",
+   "template": "top_value",
+   "gold_table": "t_crm_sugar_export_2016_opportunities_csv__rows_dcf483",
+   "gold_rows_still_match": true,
+   "finder_rank": 4
+  },
+  {
+   "id": "RQ12",
+   "template": "count_distinct",
+   "gold_table": "t_crm_sugar_export_2016_opportunities_csv__rows_dcf483",
+   "gold_rows_still_match": true,
+   "finder_rank": 3
+  },
+  {
+   "id": "RQ13",
+   "template": "count_where",
+   "gold_table": "split_product_usage_exports_usage_csv_2",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ14",
+   "template": "count_where",
+   "gold_table": "split_brix_mainframe_brxinv_y_brx_inv_rec",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ15",
+   "template": "count_where",
+   "gold_table": "split_product_events_events_jsonl_gz",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ16",
+   "template": "month_where",
+   "gold_table": "log_syslog",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ17",
+   "template": "per_month",
+   "gold_table": "log_syslog",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ18",
+   "template": "max_value",
+   "gold_table": "log_app_log",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ19",
+   "template": "month_where",
+   "gold_table": "log_app_log",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ20",
+   "template": "per_month",
+   "gold_table": "log_web_access",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  },
+  {
+   "id": "RQ21",
+   "template": "month_where",
+   "gold_table": "log_web_access",
+   "gold_rows_still_match": true,
+   "finder_rank": 1
+  }
+ ],
+ "setup": "pg-standin-analytics",
+ "setup_id": "s-04d359b3",
+ "cards": 203,
+ "allowed": 1028
+}

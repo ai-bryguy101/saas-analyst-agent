@@ -13,6 +13,9 @@
   harness sql-exam load              load the 10 exam tables into Postgres (HARNESS_PG_DSN)
   harness sql-exam freeze            run the gold SQL once and save the correct rows
   harness sql-exam run SETUP         run the 20-question SQL exam, score it, log it
+                                     (a setup with sql.tables: analytics runs the real-table exam)
+  harness sql-exam make-real SETUP   write the real-table SQL exam from the database (ADR-0023)
+  harness sql-exam check-real SETUP  check it without a model: gold SQL, table finder recall
   harness parse                      parse data/raw into blocks and rows, then run the checks
   harness parse --vision haiku       same, with Haiku reading images (needs your key; cap $2)
   harness ingest SETUP               chunk, embed and load the parsed corpus into Postgres, then check it
@@ -281,12 +284,21 @@ def cmd_sql_exam(a) -> int:
             print(f"Froze the correct rows in {p.relative_to(repo_root())}")
             return 0
         if not a.setup:
-            print("sql-exam run needs a setup file")
+            print(f"sql-exam {a.action} needs a setup file")
             return 2
         setup = load_setup(a.setup)
-        qs = sq.load_questions(repo_root(), a.only.split(",") if a.only else None)
-        expected = sq.load_expected(repo_root(), qs)
-        frame = _frame(setup, a.budget)
+        if a.action in ("make-real", "check-real"):
+            return _sql_real(a, setup)
+        if setup.sql.tables == "analytics":       # the real-table exam (ADR-0023)
+            from harness.sqlexam import realgen
+            frame = _frame(setup, a.budget)
+            frame.open_analytics()
+            qs = realgen.load_questions(repo_root(), a.only.split(",") if a.only else None)
+            expected = realgen.load_expected(repo_root(), qs, frame.analytics.sig)
+        else:
+            qs = sq.load_questions(repo_root(), a.only.split(",") if a.only else None)
+            expected = sq.load_expected(repo_root(), qs)
+            frame = _frame(setup, a.budget)
         if not _gate(frame, len(qs), a.budget):
             return 2
         run_dir = sr.new_run_dir(results_dir(), setup.name)
@@ -306,6 +318,40 @@ def cmd_sql_exam(a) -> int:
     except (db.NoDatabase, sq.NotFrozen) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
+
+
+def _sql_real(a, setup) -> int:
+    """make-real: write the real-table SQL exam from the database. check-real:
+    the checks that need no model (gold SQL still right, finder recall@k)."""
+    from harness.analytics import Analytics
+    from harness.paths import index_root, repo_root
+    from harness.sqlexam import db, realgen
+    if setup.sql.tables != "analytics":
+        print("the setup needs `sql: {tables: analytics}`", file=sys.stderr)
+        return 2
+    frame = _frame(setup, 0.0)
+    an = Analytics.open(setup, repo_root(), frame.parts["embedder"], index_root())
+    if a.action == "make-real":
+        with db.connect() as con:
+            p = realgen.make(con, an, repo_root())
+        print(f"Wrote the real-table SQL exam: {p.parent.relative_to(repo_root())} "
+              f"({len(realgen.load_questions(repo_root()))} questions, tables {an.sig})")
+        return 0
+    qs = realgen.load_questions(repo_root(), a.only.split(",") if a.only else None)
+    expected = realgen.load_expected(repo_root(), qs, an.sig)
+    rep = realgen.check(an, qs, expected)
+    rep.update(setup=setup.name, setup_id=setup.setup_id(), cards=len(an.cards), allowed=len(an.allowed))
+    out = results_dir() / "sql_real_check"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{setup.name}.json").write_text(json.dumps(rep, indent=1) + "\n")
+    print(f"Real-table SQL exam checks, setup {setup.name} ({setup.setup_id()})")
+    print(f"  Questions          {rep['questions']}; gold SQL gives the frozen rows: {rep['gold_sql_ok']}")
+    print(f"  Table cards        {rep['cards']} (allowlist {rep['allowed']} tables and views)")
+    print("  Finder recall      " + ", ".join(f"{k} {v:.0%}" for k, v in rep["finder_recall"].items()))
+    missed = [r for r in rep["rows"] if not r["finder_rank"] or r["finder_rank"] > an.find_k]
+    for r in missed:
+        print(f"    {r['id']} not in top {an.find_k}: {r['gold_table']}")
+    return 0
 
 
 def cmd_parse(a) -> int:
@@ -423,8 +469,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("setups").set_defaults(fn=cmd_setups)
     c = sub.add_parser("log"); c.add_argument("action", nargs="?", choices=["rebuild"])
     c.set_defaults(fn=cmd_log)
-    c = sub.add_parser("sql-exam", help="SQL exam: load | freeze | run SETUP")
-    c.add_argument("action", choices=["load", "freeze", "run"])
+    c = sub.add_parser("sql-exam", help="SQL exam: load | freeze | run SETUP | make-real SETUP | check-real SETUP")
+    c.add_argument("action", choices=["load", "freeze", "run", "make-real", "check-real"])
     c.add_argument("setup", nargs="?")
     c.add_argument("--only", help="comma list of question ids, e.g. SQ01,SQ09")
     c.add_argument("--budget", type=float, default=0.0, help="USD this run may spend")

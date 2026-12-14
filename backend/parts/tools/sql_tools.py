@@ -6,8 +6,10 @@ database role, with a 5 s timeout, and shows the model at most 20 rows
 (ADR-0015). Every query, right or failed, is kept on the answer
 (Answer.queries), so the person can see the exact SQL beside the answer.
 
-Until step 1 (parsing) builds the analytics tables, the tables are the SQL
-exam's lightly loaded v0 tables (schema sqlexam, HARNESS_PG_DSN)."""
+The setup's sql.tables picks the tables (ADR-0023): "exam" = the SQL exam's
+10 tables (schema sqlexam); "analytics" = every table step 2 loaded. With
+analytics, describe_schema takes a topic and shows the k tables the table
+finder picks for it, and run_sql runs as the read-only role analyst_reader."""
 from __future__ import annotations
 
 from pydantic import ConfigDict
@@ -38,8 +40,12 @@ class DocSqlTools(DocTools):
 
     def specs(self, ctx):
         return super().specs(ctx) + [
-            ToolSpec("describe_schema", "List the database tables, their columns and types, "
-                     "with 2 sample rows each.", {"type": "object", "properties": {}}),
+            ToolSpec("describe_schema", "Show database tables that fit a topic: their columns, "
+                     "types and sample rows. Call it before run_sql.",
+                     {"type": "object", "properties": {
+                         "topic": {"type": "string",
+                                   "description": "What the tables should hold, e.g. 'invoices and "
+                                                  "refunds' (empty = the question)"}}}),
             ToolSpec("run_sql", "Run one read-only PostgreSQL SELECT on those tables. Returns at "
                      f"most {self.s.sql_rows_shown} rows. Use it for counts, sums and other math. "
                      "Write the plan first: Tables, Join (which column equals which), One row "
@@ -51,6 +57,11 @@ class DocSqlTools(DocTools):
         ]
 
     def run(self, call, ctx):
+        if call.name == "describe_schema" and ctx.analytics is not None:
+            topic = str(call.args.get("topic") or "").strip() or ctx.trace.question
+            text = ctx.analytics.describe(topic)
+            ctx.trace.add("tool", "tools", name="describe_schema", topic=topic)
+            return ToolResult(call.id, text, [])
         if call.name == "describe_schema":
             from harness.paths import index_root, repo_root
             from harness.sqlexam import db, questions, tables
@@ -71,7 +82,8 @@ class DocSqlTools(DocTools):
             from harness.sqlexam.runner import check_plan, run_query
             sql = str(call.args.get("sql", "")).strip().rstrip(";")
             plan = str(call.args.get("plan", "")).strip()
-            q = run_query(sql, ctx.sql_guard)
+            q = run_query(sql, ctx.sql_guard,
+                          ctx.analytics.run_select if ctx.analytics is not None else None)
             q["plan"] = plan
             q["plan_warnings"] = check_plan(plan if plan.lower().startswith("plan") else "PLAN:\n" + plan,
                                             sql, ctx.sql_guard.allowed_tables)

@@ -57,11 +57,21 @@ class Frame:
                       for slot, c in setup.parts.items()}
         self.spend = spend or SpendMeter(load_prices(), run_cap_usd=0.0,
                                          monthly_cap_usd=setup.budget.monthly_cap_usd)
-        # Until step 1 (parsing) builds the analytics tables, the only tables
-        # are the SQL exam's (schema sqlexam), so run_sql may read those.
+        # sql.tables picks what run_sql may read (ADR-0023): the SQL exam's
+        # 10 tables, or every analytics table step 2 loaded. The analytics
+        # allowlist needs the database, so it is read on the first question.
         from harness.sqlexam.tables import TABLES
         self.sql_guard = SqlGuard(allowed_tables=set(TABLES))
+        self.analytics = None
         self.index: IndexInfo | None = None
+
+    def open_analytics(self, log=print):
+        if self.analytics is None and self.setup.sql.tables == "analytics":
+            from harness.analytics import Analytics
+            self.analytics = Analytics.open(self.setup, self.root, self.parts["embedder"],
+                                            index_root(), log)
+            self.sql_guard = SqlGuard(allowed_tables=set(self.analytics.allowed))
+        return self.analytics
 
     @property
     def model_id(self) -> str:
@@ -73,6 +83,9 @@ class Frame:
         store = self.parts["store"]
         t0 = time.perf_counter()
         if store.open(path):
+            if hasattr(store, "get_meta"):         # Postgres: stop on an index from an older parse
+                from harness.ingest.build import check_fresh
+                check_fresh(self.setup, store, self.root)
             self.index = IndexInfo(fp, True, store.count(), 0.0, path)
             return self.index
         if hasattr(store, "begin"):            # Postgres: built by `harness ingest` (spec 004)
@@ -106,6 +119,7 @@ class Frame:
     def ask(self, question: str) -> tuple[Answer, Trace]:
         if self.index is None:
             self.ensure_index()
+        self.open_analytics()
         trace = Trace(question=question)
         trace.add("setup", parts=self.setup.slot_lines(), fingerprint=self.index.fingerprint)
         p = self.parts
@@ -113,7 +127,8 @@ class Frame:
                                reranker=p["reranker"], sql_guard=self.sql_guard, trace=trace,
                                search_k=self.setup.run.search_k,
                                sql_profiler=self.setup.sql.profiler,
-                               sql_profile_tables=self.setup.sql.profile_tables)
+                               sql_profile_tables=self.setup.sql.profile_tables,
+                               analytics=self.analytics)
         ctx = LoopContext(model=p["llm"], tools=p["tools"], prompts=p["prompts"],
                           tool_ctx=tool_ctx, spend=self.spend, trace=trace,
                           max_steps=self.setup.run.max_steps, max_tokens=self.setup.run.max_tokens)

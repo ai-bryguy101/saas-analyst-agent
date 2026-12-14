@@ -1,0 +1,93 @@
+{
+ "question": "Who approved the September 2020 service credit for Juniper Fabrication Co., and for how much?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "router",
+    "retriever": "hybrid",
+    "reranker": "none",
+    "store": "postgres",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop",
+    "parser": "own_readers (vision=standin)"
+   },
+   "fingerprint": "af0f3d5b1cd6"
+  },
+  {
+   "t": 0.0,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc",
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0004,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json",
+   "passages": [
+    "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json#b0",
+    "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json#b1",
+    "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json#b2",
+    "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json#b3-6"
+   ]
+  },
+  {
+   "t": 0.0006,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/slack_export_2019-2026/users.json",
+   "passages": [
+    "data/raw/slack_export_2019-2026/users.json#b0"
+   ]
+  },
+  {
+   "t": 0.0007,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0015,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json#b0",
+    "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json#b1",
+    "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json#b2",
+    "data/raw/slack_export_2019-2026/cs-escalations/2020-09-17.json#b3-6",
+    "data/raw/slack_export_2019-2026/users.json#b0"
+   ],
+   "dropped": []
+  }
+ ]
+}

@@ -18,6 +18,7 @@ files_done, and a stopped run starts after the last committed file.
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import sqlite3
 import statistics
@@ -36,6 +37,37 @@ COMMIT_FILES = 200         # files per database commit
 
 class NoParseStore(RuntimeError):
     pass
+
+
+class StaleIndex(RuntimeError):
+    """The corpus was parsed again after this index was built, so its
+    passages may not match the parse store. Rebuild with --fresh."""
+
+
+def parse_signature(pdb: sqlite3.Connection, paths: list[str]) -> str:
+    """Which parse of the corpus an index came from: every file's SHA-256,
+    reader and reader version. A new reader version (the log reader's 2)
+    changes it."""
+    want = set(paths)
+    h = hashlib.sha1()
+    for row in pdb.execute("SELECT path, sha256, reader, reader_version FROM files WHERE status='parsed' ORDER BY path"):
+        if row[0] in want:
+            h.update(json.dumps(row).encode())
+    return h.hexdigest()[:16]
+
+
+def check_fresh(setup, store, root: Path) -> None:
+    """Stop when an index in Postgres was built from an older parse."""
+    from harness.frame import corpus_files
+    if not hasattr(store, "get_meta"):
+        return
+    pdb = sqlite3.connect(parse_store_for(setup, root))
+    in_corpus = set(corpus_files(setup, root))
+    paths = [r[0] for r in pdb.execute("SELECT path FROM files WHERE status='parsed'") if r[0] in in_corpus]
+    old = store.get_meta("parse_sig")
+    if store.has_rows() and old != parse_signature(pdb, paths):
+        raise StaleIndex(f"index {setup.fingerprint()} was built from an older parse of the corpus. "
+                         f"Rebuild it: ./harness ingest {setup.name} --fresh")
 
 
 def parse_store_for(setup, root: Path) -> Path:
@@ -101,7 +133,13 @@ def build(setup, parts, root: Path | None = None, fresh: bool = False, tables_on
         return report
 
     # --- 2. passages ---------------------------------------------------------
+    sig = parse_signature(pdb, paths)
+    if not fresh and store.has_rows() and store.get_meta("parse_sig") != sig:
+        raise StaleIndex(f"index {fp} was built from an older parse of the corpus "
+                         f"(a reader changed). Rebuild it: ./harness ingest {setup.name} --fresh")
     done = store.begin(emb.dims, fresh=fresh)
+    store.set_meta("parse_sig", sig)
+    report["parse_signature"] = sig
     todo = [p for p in paths if p not in done]
     log(f"index {fp} (schema {store.schema}): {len(done)} files already loaded, {len(todo)} to go")
     t = {"chunk": 0.0, "embed": 0.0, "load": 0.0}

@@ -45,10 +45,19 @@ def _hide_function_from(body: str) -> str:
     return "".join(out)
 
 
+def _unquote(m: re.Match) -> str:
+    """"Log_Web_Access" -> log_web_access. A quoted name is read as the plain
+    name, so a quoted table cannot slip past the allowlist and a quoted
+    function (\"pg_sleep\"(1)) cannot slip past the function check. Odd
+    characters become _, so a name like "a b" never matches an allowed table."""
+    return re.sub(r"\W", "_", m.group(1).replace('""', '"')).lower() or "_"
+
+
 def _strip(sql: str) -> str:
     sql = re.sub(r"--[^\n]*", " ", sql)
     sql = re.sub(r"/\*.*?\*/", " ", sql, flags=re.S)
-    return re.sub(r"'(?:[^']|'')*'", "''", sql)   # blank out string literals
+    sql = re.sub(r"'(?:[^']|'')*'", "''", sql)    # blank out string literals
+    return re.sub(r'"((?:[^"]|"")*)"', _unquote, sql)   # read quoted names as plain names
 
 
 _STOP = re.compile(r"\b(where|group|order|having|limit|offset|fetch|window|union|intersect|except|"

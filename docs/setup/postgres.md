@@ -35,7 +35,16 @@ export HARNESS_PG_DSN=postgresql://postgres:pick-a-local-password@localhost:5432
 ```
 
 Memory: the database needs about 1 GB of RAM while it builds indexes. The
-whole database is about 2.5 GB on disk with voyage-4 vectors (estimate).
+whole database is about 1.5 GB on disk with stand-in vectors, and should stay
+under 2 GB with voyage-4 vectors (estimate).
+
+After `./harness parse` changes the parse store, ingest stops with a message.
+Load again with `./harness ingest SETUP --fresh`.
+
+The loader creates the role `analyst_reader` (no login, SELECT on the tables
+schema only) and grants it to the user in `HARNESS_PG_DSN`, so the harness can
+switch to it for the agent's SQL. That user needs the right to create roles
+(the `postgres` user has it).
 
 ## On the server (Ubuntu 24.04, x86-64, e.g. Hostinger KVM 2)
 

@@ -33,6 +33,12 @@ class Table:
     rows: list[list] = field(default_factory=list)
     lines: list[str] = field(default_factory=list)
     tags: list[str] = field(default_factory=list)
+    # Optional (step 2, spec 004): a SQL type per column ("integer", "bigint",
+    # "numeric", "timestamp"; anything else stays text), and a family name.
+    # Tables of one family share their columns, so the loader also builds one
+    # view over all of them (log_web_access = every web access log).
+    types: dict[str, str] = field(default_factory=dict)
+    family: str = ""
 
     def add(self, values: list, line) -> None:
         self.rows.append(values)

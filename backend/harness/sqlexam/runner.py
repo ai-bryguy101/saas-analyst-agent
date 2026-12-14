@@ -52,8 +52,9 @@ SYSTEM = (
 SHOW_ROWS = 20          # rows kept in answers.jsonl for people to read (ADR-0015: 20)
 
 
-def user_message(schema: str, question: str, profiled: bool = False) -> str:
+def user_message(schema: str, question: str, profiled: bool = False, real: bool = False) -> str:
     head = ("Tables (notes written by the automatic table profiler)" if profiled
+            else "Tables (picked by the table finder, 1 sample row each)" if real
             else "Tables (with 2 sample rows each)")
     return f"{head}:\n\n{schema}\n\nQuestion: {question}"
 
@@ -63,6 +64,11 @@ def schema_source(frame: Frame, tables_version: str, log=print):
     schema text with 2 sample rows per table. Profiler on: the profiler's
     notes (ADR-0017), for every table or for the k closest to the question."""
     opts = frame.setup.sql
+    if frame.open_analytics(log) is not None:
+        # real tables: the finder's cards (or profiler notes) for each question
+        a = frame.analytics
+        return (lambda q: a.describe(q, tool=False)), (f"finder k={a.find_k}"
+                                                       + (", profiler" if a.profiler else ""))
     if not opts.profiler:
         text = schema_for_model(frame.root)
         return (lambda q: text), None
@@ -132,15 +138,17 @@ def new_run_dir(results: Path, setup_name: str) -> Path:
     return d
 
 
-def run_query(sql: str, g: SqlGuard) -> dict:
+def run_query(sql: str, g: SqlGuard, select=None) -> dict:
     """Guard, run and time one query. The same shape the website shows next
-    to an answer (spec 001 FR-SQL): sql, ok, columns, rows, row_count, error, ms."""
+    to an answer (spec 001 FR-SQL): sql, ok, columns, rows, row_count, error, ms.
+    `select(sql, timeout_s)` runs it; the default is the exam tables' reader,
+    the analytics tables pass their own (ADR-0023)."""
     q = {"sql": sql, "ok": False, "columns": [], "rows": [], "row_count": 0,
          "truncated": False, "error": None, "ms": 0}
     t0 = time.perf_counter()
     try:
         g.check(sql)
-        cols, rows, cut = run_select(sql, g.timeout_s)
+        cols, rows, cut = (select or run_select)(sql, g.timeout_s)
         q.update(ok=True, columns=cols, rows=rows, row_count=len(rows), truncated=cut)
     except SqlRejected as e:
         q["error"] = f"blocked by the SQL guard: {e}"
@@ -151,8 +159,13 @@ def run_query(sql: str, g: SqlGuard) -> dict:
 
 
 def answer_one(frame: Frame, q: SqlQuestion, schema: str, expected: dict) -> dict:
+    """One question. With sql.tables = analytics the guard, the reader and
+    the plan check use the analytics tables (ADR-0023)."""
+    a = frame.analytics
+    g = SqlGuard(allowed_tables=set(a.allowed), max_rows=MAX_ROWS, timeout_s=5.0) if a else guard()
+    allowed = set(a.allowed) if a else set(tables.TABLES)
     model = frame.parts["llm"]
-    msgs = [Message("user", user_message(schema, q.question, frame.setup.sql.profiler))]
+    msgs = [Message("user", user_message(schema, q.question, frame.setup.sql.profiler, a is not None))]
     max_tokens = min(frame.setup.run.max_tokens, 800)
     t0 = time.perf_counter()
     frame.spend.check(model.model_id, (len(SYSTEM) + len(msgs[0].text)) // 4 + 1, max_tokens)
@@ -160,11 +173,11 @@ def answer_one(frame: Frame, q: SqlQuestion, schema: str, expected: dict) -> dic
     cost = frame.spend.record(model.model_id, reply.usage, "sql-exam")
     sql = extract_sql(reply.text)
     plan = extract_plan(reply.text)
-    query = run_query(sql, guard()) if sql else {
+    query = run_query(sql, g, a.run_select if a else None) if sql else {
         "sql": "", "ok": False, "columns": [], "rows": [], "row_count": 0, "truncated": False,
         "error": "the reply had no SQL", "ms": 0}
     query["plan"] = plan
-    query["plan_warnings"] = check_plan(plan, sql, set(tables.TABLES))
+    query["plan_warnings"] = check_plan(plan, sql, allowed)
     seconds = time.perf_counter() - t0
     want = expected["answers"][q.id]
     if not query["ok"]:
@@ -185,7 +198,7 @@ def answer_one(frame: Frame, q: SqlQuestion, schema: str, expected: dict) -> dic
 
 
 def write_meta(run_dir: Path, frame: Frame, expected: dict, budget: float, n: int) -> None:
-    meta = {"kind": "sql_exam", "setup": frame.setup.name, "setup_id": frame.setup.setup_id(),
+    meta = {"kind": expected.get("kind", "sql_exam"), "setup": frame.setup.name, "setup_id": frame.setup.setup_id(),
             "slots": frame.setup.slot_lines(), "sql_options": frame.setup.sql_line(),
             "model_ids": [frame.model_id],
             "prompt_version": PROMPT_VERSION, "tables_version": expected["tables_version"],

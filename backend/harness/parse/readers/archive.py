@@ -164,7 +164,9 @@ def gzip_name(path: str, data: bytes) -> str:
 @reader
 class GzipReader(Reader):
     name = "gzip_stream"
-    version = 1
+    # 2: the file inside is read again when its own reader changes (the log
+    # reader's version 2, spec 004); a version bump here makes that happen.
+    version = 2
     types = ("gzip",)
     family = "archive"
 

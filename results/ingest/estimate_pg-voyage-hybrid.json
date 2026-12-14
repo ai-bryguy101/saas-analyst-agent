@@ -1,0 +1,47 @@
+{
+ "files": 8308,
+ "passages": 49816,
+ "per_chunker": {
+  "record_card": 32085,
+  "time_window": 12944,
+  "message": 2614,
+  "section": 1301,
+  "page": 640,
+  "turn": 232
+ },
+ "tokens": {
+  "record_card": {
+   "median": 46,
+   "max": 225,
+   "sum": 1896311
+  },
+  "page": {
+   "median": 40.5,
+   "max": 313,
+   "sum": 28976
+  },
+  "time_window": {
+   "median": 22.0,
+   "max": 498,
+   "sum": 385190
+  },
+  "section": {
+   "median": 47,
+   "max": 499,
+   "sum": 75080
+  },
+  "message": {
+   "median": 86.0,
+   "max": 240,
+   "sum": 213885
+  },
+  "turn": {
+   "median": 213.0,
+   "max": 421,
+   "sum": 49317
+  }
+ },
+ "embed_tokens_estimate": 3470686,
+ "voyage_4_usd_if_no_free_tier": 0.21,
+ "seconds": 1.7
+}

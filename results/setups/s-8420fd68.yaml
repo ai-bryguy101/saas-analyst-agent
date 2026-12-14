@@ -1,0 +1,72 @@
+# Setup key: this hash ID and label always mean exactly these parts.
+setup_id: s-8420fd68
+label: S010
+name: pg-standin-analytics-profiler
+first_used: '2026-12-14T16:48:21'
+index_fingerprint: af0f3d5b1cd6
+canonical:
+  parts:
+    llm:
+      part: stand_in_perfect
+      settings: {}
+    embedder:
+      part: hashed_words
+      settings:
+        dims: 256
+    tokenizer:
+      part: whitespace
+      settings: {}
+    chunker:
+      part: router
+      settings:
+        max_tokens: 500
+        overlap: 50
+        gap_minutes: 60
+        rule_set: v1
+        rules: null
+        fallback: fallback_window
+    retriever:
+      part: hybrid
+      settings:
+        keyword: bm25
+        rrf_k: 60
+        depth: 3
+    reranker:
+      part: none
+      settings: {}
+    store:
+      part: postgres
+      settings:
+        dsn_env: HARNESS_PG_DSN
+        keyword: bm25
+    tools:
+      part: doc_sql_tools
+      settings:
+        snippet_chars: 600
+        open_chars: 4000
+        open_max_passages: 6
+        sql_rows_shown: 20
+    prompts:
+      part: minimal_v1
+      settings: {}
+    loop:
+      part: tool_loop
+      settings: {}
+    parser:
+      part: own_readers
+      settings:
+        vision: standin
+        vision_cap_usd: 2.0
+  corpus:
+    root: data/raw
+    files: all
+    max_files: null
+    max_bytes_per_file: 200000
+  run:
+    max_steps: 8
+    max_tokens: 1500
+    search_k: 8
+  sql:
+    profiler: true
+    profile_tables: 0
+    tables: analytics

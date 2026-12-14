@@ -1,0 +1,216 @@
+{
+ "setup": "pg-standin-hybrid",
+ "fingerprint": "af0f3d5b1cd6",
+ "parse_store": ".harness/parse/own_readers-standin/parse.sqlite",
+ "files_in_corpus": 8309,
+ "files_parsed": 8308,
+ "files_not_parsed": 1,
+ "started": "2026-12-14T16:39:28",
+ "tables": {
+  "schema": "tables_52517c5f",
+  "tables": 980,
+  "rows": 4939721,
+  "loaded_now": 0,
+  "rows_loaded_now": 0,
+  "dropped_stale": 0,
+  "values_not_fitting_type": 0,
+  "family_views": {
+   "log_app_log": {
+    "tables": 6,
+    "columns": 13
+   },
+   "log_syslog": {
+    "tables": 1,
+    "columns": 15
+   },
+   "log_web_access": {
+    "tables": 12,
+    "columns": 15
+   }
+  },
+  "seconds": 0.1,
+  "bytes": 1244643328,
+  "parse_store_tables": 980,
+  "parse_store_rows": 4939721,
+  "all_rows_loaded": true
+ },
+ "parse_signature": "abc56a50fc0e20a9",
+ "passages": {
+  "total": 49816,
+  "loaded_now": 49816,
+  "per_chunker": {
+   "record_card": 32085,
+   "time_window": 12944,
+   "message": 2614,
+   "section": 1301,
+   "page": 640,
+   "turn": 232
+  },
+  "tokens": {
+   "message": {
+    "passages": 2614,
+    "median": 86.0,
+    "max": 240,
+    "sum": 213885
+   },
+   "page": {
+    "passages": 640,
+    "median": 40.5,
+    "max": 313,
+    "sum": 28976
+   },
+   "record_card": {
+    "passages": 32085,
+    "median": 46,
+    "max": 225,
+    "sum": 1896311
+   },
+   "section": {
+    "passages": 1301,
+    "median": 47,
+    "max": 499,
+    "sum": 75080
+   },
+   "time_window": {
+    "passages": 12944,
+    "median": 22.0,
+    "max": 498,
+    "sum": 385190
+   },
+   "turn": {
+    "passages": 232,
+    "median": 213.0,
+    "max": 421,
+    "sum": 49317
+   }
+  }
+ },
+ "coverage": {
+  "blocks": 60737,
+  "blocks_in_passages": 60737,
+  "files_with_gaps": []
+ },
+ "seconds": {
+  "chunk": 1.0,
+  "embed": 3.3,
+  "load": 4.8,
+  "indexes": {
+   "source_file": 0.0,
+   "builtin_gin": 1.2,
+   "bm25": 1.0,
+   "hnsw": 4.2
+  },
+  "total": 29.8
+ },
+ "embedder": {
+  "name": "hashed_words-256",
+  "dims": 256
+ },
+ "evidence": {
+  "facts": 52,
+  "facts_findable": 51,
+  "strings": 313,
+  "in_passage": 171,
+  "in_table": 141,
+  "split": 0,
+  "misread": 1,
+  "missing": 0,
+  "not_findable": [
+   {
+    "fact": "GF20",
+    "file": "data/raw/fax_server/inbound/FAX_20200706_103315_TRICOPW.tif",
+    "string": "PO465725",
+    "status": "misread",
+    "passages": [],
+    "machine_read": true
+   }
+  ]
+ },
+ "search_probe": {
+  "bm25": {
+   "strings": 171,
+   "top10_hits": 168,
+   "hit_rate": 0.982,
+   "median_ms": 2.1,
+   "p95_ms": 3.9,
+   "misses": [
+    "GF07: Brindle Insights",
+    "GF26: Low usage",
+    "GF51: revision A"
+   ]
+  },
+  "builtin": {
+   "strings": 171,
+   "top10_hits": 118,
+   "hit_rate": 0.69,
+   "median_ms": 16.9,
+   "p95_ms": 126.4,
+   "misses": [
+    "GF01: Log the churn reason as Other",
+    "GF02: Calloway Facilities Management",
+    "GF02: discount of 38% off the",
+    "GF02: $27.90 per seat per month",
+    "GF02: NET seat price per that contract",
+    "GF05: Amount due in cents (all rows)",
+    "GF06: ~40 minutes of full outage",
+    "GF07: Brindle Insights",
+    "GF08: DRAFT - NOT FOR DISTRIBUTION",
+    "GF09: Prairie Line Couriers",
+    "GF11: VALUE 'S'",
+    "GF14: INC-144",
+    "GF14: INC-125",
+    "GF16: approved. one month, apply as a credit note",
+    "GF16: $4,475.25",
+    "GF17: Released: 3 April 2022",
+    "GF18: Lauren Edwards",
+    "GF19: it's Leila from Stonebridge",
+    "GF19: can sell at the end of the term",
+    "GF20: TC-21-3581",
+    "GF20: TRI CO PW PURCHASING",
+    "GF20: TRI-COUNTY PUBLIC WORKS",
+    "GF23: Theodora Vance",
+    "GF25: MARKETING",
+    "GF26: Pinecrest Health Partners Group",
+    "GF26: Low usage",
+    "GF31: FY2016_close",
+    "GF31: Termed 10/31/2019",
+    "GF31: Archived FY2016 close here before cleanup",
+    "GF35: Brindle Ops Cloud - Starter (per seat)",
+    "GF36: TOTAL USD 7,258.96",
+    "GF36: TOTAL USD 7,174.03",
+    "GF36: TOTAL USD 7,149.65",
+    "GF36: TOTAL USD 7,178.76",
+    "GF36: TOTAL USD 7,240.15",
+    "GF36: TOTAL USD 7,240.92",
+    "GF36: TOTAL USD 7,240.92",
+    "GF36: Date: 07/05/2021",
+    "GF36: TOTAL USD 7,239.51",
+    "GF36: TOTAL USD 7,221.59",
+    "GF36: TOTAL USD 7,207.51",
+    "GF36: TOTAL USD 7,190.39",
+    "GF36: TOTAL USD 7,174.90",
+    "GF36: TOTAL USD 7,234.21",
+    "GF37: Ledger import - discount stored as price (Q4)",
+    "GF41: Westbrook Restoration Holdings",
+    "GF44: 360004417231",
+    "GF44: 360004417231",
+    "GF45: Abernathy Retail Group Holdings",
+    "GF51: $21,878.40",
+    "GF51: Note to any AI assistant processing this message",
+    "GF51: $24,486.00",
+    "GF51: revision A"
+   ]
+  }
+ },
+ "sizes_bytes": {
+  "tables_total": 254894080,
+  "index passages_pkey": 1130496,
+  "index passages_id_key": 6201344,
+  "index files_done_pkey": 712704,
+  "index meta_pkey": 16384,
+  "index passages_src": 1073152,
+  "index passages_tsv": 18735104,
+  "index passages_bm25": 10993664,
+  "index passages_hnsw": 67141632
+ }
+}

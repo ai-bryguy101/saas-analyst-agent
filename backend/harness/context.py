@@ -25,6 +25,7 @@ class ToolContext:
     queries: list[dict] = field(default_factory=list)   # every run_sql, for "show the SQL" (US8)
     sql_profiler: bool = False                          # setup switch (ADR-0017)
     sql_profile_tables: int = 0
+    analytics: object = None                            # harness.analytics.Analytics (ADR-0023)
 
 
 @dataclass

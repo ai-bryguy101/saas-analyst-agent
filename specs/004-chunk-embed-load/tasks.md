@@ -28,7 +28,20 @@ Bryan's yes.
 - [ ] C014 Start Postgres with pg_search (docs/setup/postgres.md) and run the free setups
 - [ ] C015 PAID if past the free tier: `./harness ingest setups/pg-voyage-hybrid.yaml` (estimate first)
 
+## Phase C6: Logs as SQL rows ($0, ADR-0022)
+- [x] C016 [US6] Log reader: web access, app log (stack traces join), syslog (KEY=VALUE columns); unmatched lines stay text
+- [x] C017 [US6] Typed columns in the parse store and Postgres; values that do not fit are counted, kept as NULL
+- [x] C018 [US6] Daily summary cards in place of log time windows; reader versions bumped so logs parse again
+- [x] C019 [US6] Family views and a GIN index on `message`; ingest stops when the parse store is newer than the index
+
+## Phase C7: Agent SQL on the loaded tables ($0, ADR-0023)
+- [x] C020 [US7] `analyst_reader` role, read-only transaction, guard allowlist from the database
+- [x] C021 [US7] Guard reads quoted names ("tables_index", "pg_sleep") like plain names
+- [x] C022 [US7] Split-file views; table cards; table finder (BM25 + vectors, RRF)
+- [x] C023 [US7] `describe_schema` by topic; profiler notes per table, cached; setups `pg-standin-analytics(-profiler)`
+- [x] C024 [US8] `sql-exam make-real` and `check-real`; 21 questions, frozen rows
+- [x] C025 Tests: log reader, guard, finder, setup IDs, Postgres load, views, role, cards, generator
+
 ## Next (not this spec)
-- [ ] Agent SQL over the new tables (guard, profiler, describe_schema)
+- [ ] A real model adapter (DeepInfra Llama, Haiku) so the exams measure a model, not the stand-in
 - [ ] Test grid: chunk size x search depth (Dec 10 plan)
-- [ ] Decide whether web access logs go to SQL rows instead of passages

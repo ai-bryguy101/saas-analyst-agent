@@ -225,6 +225,8 @@ class PostgresTests(unittest.TestCase):
         db = sqlite3.connect(":memory:")
         long_t = "t_" + "a" * 70
         db.execute("CREATE TABLE tables_index (table_name TEXT, path TEXT, source_table TEXT, columns TEXT, rows INT)")
+        db.execute("CREATE TABLE files (path TEXT, sha256 TEXT)")
+        db.execute("INSERT INTO files VALUES ('f.csv', 'x')")
         db.execute(f'CREATE TABLE "{long_t}" (source_file TEXT, source_line TEXT, "{"c" * 90}" TEXT)')
         db.execute(f'INSERT INTO "{long_t}" VALUES (\'f.csv\', \'2\', \'v\')')
         db.execute("INSERT INTO tables_index VALUES (?, 'f.csv', 'rows', ?, 1)", (long_t, f'["{"c" * 90}"]'))

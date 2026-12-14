@@ -16,6 +16,7 @@ from pathlib import PurePosixPath
 
 from harness.parse.model import Block, Parsed, ReadError
 from harness.parse.readers.base import Reader, line_blocks, reader
+from harness.parse.readers.logs import read_log
 from harness.parse.textcodec import decode
 
 CODE_EXT = {".tf", ".yaml", ".yml", ".ini", ".properties", ".dot", ".jcl", ".cpy", ".sql",
@@ -109,14 +110,21 @@ def _stamp(line: str) -> str | None:
 
 @reader
 class LogReader(Reader):
+    """Version 2 (spec 004, ADR-0022): a log of a known family (web access,
+    log4j, syslog) becomes SQL rows plus daily summary cards (readers/logs.py).
+    Any other log is cut into 100-line text blocks, as in version 1."""
     name = "log"
-    version = 1
+    version = 2
     types = ("log",)
     family = "text"
     LINES = 100
 
     def read(self, data, path, ctx):
         text, enc, notes = decode(data)
+        rows = read_log(text, path)
+        if rows is not None:
+            rows.notes = list(notes) + rows.notes
+            return rows
         out = Parsed(notes=list(notes))
         lines = text.splitlines()
         header: list[str] = []

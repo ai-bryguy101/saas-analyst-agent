@@ -1,0 +1,32 @@
+{
+ "kind": "sql_exam_real",
+ "setup": "pg-standin-analytics",
+ "setup_id": "s-04d359b3",
+ "slots": {
+  "llm": "stand_in_perfect",
+  "embedder": "hashed_words",
+  "tokenizer": "whitespace",
+  "chunker": "router",
+  "retriever": "hybrid",
+  "reranker": "none",
+  "store": "postgres",
+  "tools": "doc_sql_tools",
+  "prompts": "minimal_v1",
+  "loop": "tool_loop",
+  "parser": "own_readers (vision=standin)"
+ },
+ "sql_options": "analytics tables, finder k=6, profiler off, plan first",
+ "model_ids": [
+  "stand-in-perfect"
+ ],
+ "prompt_version": "sql_exam_v2_plan_first",
+ "tables_version": "real-90e2882e9df9",
+ "answer_key_frozen_at": "2026-12-14T16:48:13",
+ "questions": 21,
+ "budget_usd": 0.0,
+ "code_version": "unknown",
+ "python": "3.13.18",
+ "started": "2026-12-14T16:48:20",
+ "profile_version": "finder k=6",
+ "finished": "2026-12-14T16:48:20"
+}

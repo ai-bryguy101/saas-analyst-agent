@@ -11,6 +11,9 @@ One schema per index fingerprint, so two chunk settings never mix:
         embedding  the embedder's vector (pgvector)
     ix_<fingerprint>.files_done  files already loaded (an ingest can stop and resume)
     ix_<fingerprint>.manifest    one row, written when the index is complete
+    ix_<fingerprint>.meta        key/value notes, e.g. parse_sig: which parse of
+                                 the corpus the passages came from (a re-parse
+                                 makes the index stale, so the frame stops)
 
 Indexes, made after the load (faster than one by one):
     GIN on tsv                     built-in keyword search (ts_rank_cd)
@@ -127,10 +130,30 @@ class PostgresStore(Part):
               embedding vector({dims}) NOT NULL)""")
         self.con.execute(f"CREATE TABLE IF NOT EXISTS {s}.files_done (path text PRIMARY KEY, passages int NOT NULL)")
         self.con.execute(f"CREATE TABLE IF NOT EXISTS {s}.manifest (built_at timestamptz NOT NULL, info jsonb NOT NULL)")
+        self.con.execute(f"CREATE TABLE IF NOT EXISTS {s}.meta (k text PRIMARY KEY, v text NOT NULL)")
         done = {r[0] for r in self.con.execute(f"SELECT path FROM {s}.files_done")}
         self._n = self.con.execute(f"SELECT coalesce(max(n), 0) FROM {s}.passages").fetchone()[0]
         self.con.commit()
         return done
+
+    def get_meta(self, key: str) -> str | None:
+        row = self.con.execute("SELECT 1 FROM information_schema.tables WHERE table_schema=%s AND table_name='meta'",
+                               (self.schema,)).fetchone()
+        v = self.con.execute(f"SELECT v FROM {self.schema}.meta WHERE k=%s", (key,)).fetchone() if row else None
+        self.con.commit()
+        return v[0] if v else None
+
+    def set_meta(self, key: str, value: str) -> None:
+        self.con.execute(f"INSERT INTO {self.schema}.meta VALUES (%s, %s) ON CONFLICT (k) DO UPDATE SET v = EXCLUDED.v",
+                         (key, value))
+        self.con.commit()
+
+    def has_rows(self) -> bool:
+        row = self.con.execute("SELECT 1 FROM information_schema.tables WHERE table_schema=%s "
+                               "AND table_name='files_done'", (self.schema,)).fetchone()
+        n = self.con.execute(f"SELECT count(*) FROM {self.schema}.files_done").fetchone()[0] if row else 0
+        self.con.commit()
+        return n > 0
 
     def add(self, passages: list[Passage], vectors: list[list[float]]) -> None:
         if self.dims is None:

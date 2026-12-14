@@ -54,8 +54,13 @@ class PerfectModel(Part):
 
     def _gold_sql(self, question: str) -> str | None:
         if not hasattr(self, "_sql"):
-            from harness.sqlexam.questions import load_questions
+            from harness.sqlexam import realgen
+            from harness.sqlexam.questions import NotFrozen, load_questions
             self._sql = {q.question: q.gold_sql for q in load_questions(repo_root())}
+            try:                                    # the real-table exam too (ADR-0023)
+                self._sql.update({q.question: q.gold_sql for q in realgen.load_questions(repo_root())})
+            except NotFrozen:
+                pass
         return self._sql.get(question.strip())
 
     def complete(self, system, messages: list[Message], tools: list[ToolSpec], max_tokens) -> ModelReply:

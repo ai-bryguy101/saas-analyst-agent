@@ -55,6 +55,11 @@ class SqlOptions(BaseModel):
     model_config = ConfigDict(extra="forbid")
     profiler: bool = False        # automatic table profiler: notes replace the plain schema
     profile_tables: int = 0       # with the profiler on: notes for the k closest tables; 0 = all
+    # ADR-0023: which tables the agent's SQL reads. "exam" = the SQL exam's 10
+    # tables (schema sqlexam); "analytics" = every table step 2 loaded, found
+    # by the table finder (find_tables cards per describe_schema call).
+    tables: Literal["exam", "analytics"] = "exam"
+    find_tables: int = 6
 
 
 class Setup(BaseModel):
@@ -98,7 +103,10 @@ class Setup(BaseModel):
         if self.sql != SqlOptions():
             # only when a switch is moved, so every setup made before the
             # switches existed keeps its ID; profiler on gives a new ID
-            out["sql"] = self.sql.model_dump()
+            # fields added later count only when moved, for the same reason
+            later = {"tables": "exam", "find_tables": 6}
+            out["sql"] = self.sql.model_dump(
+                exclude={k for k, v in later.items() if getattr(self.sql, k) == v})
         return out
 
     def setup_id(self) -> str:
@@ -117,8 +125,11 @@ class Setup(BaseModel):
 
     def sql_line(self) -> str:
         s = self.sql
-        return ("profiler on" + (f", {s.profile_tables} tables" if s.profile_tables else ", all tables")
-                if s.profiler else "profiler off") + ", plan first"
+        out = (("profiler on" + (f", {s.profile_tables} tables" if s.profile_tables else ", all tables")
+                if s.profiler else "profiler off") + ", plan first")
+        if s.tables == "analytics":
+            out = f"analytics tables, finder k={s.find_tables}, " + out.replace(", all tables", "")
+        return out
 
 
 def _normalise(raw_parts: Any) -> dict[str, dict]:

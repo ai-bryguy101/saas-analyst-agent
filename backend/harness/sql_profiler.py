@@ -35,6 +35,7 @@ LOW_DISTINCT = 20            # at or below: show the values
 BIG_TABLE = 200_000          # above: read a sample
 JOIN_SAMPLE = 1_000          # values tested per join candidate
 JOIN_MIN_SHARE = 0.5
+MAX_JOIN_VALUES = 200_000     # distinct values kept per ID column for the join test
 ID_NAME = re.compile(r"(^id$|_id$|_no$|_num$|_number$|_key$|_code$|^cust_no$)", re.I)
 ID_TYPES = {"text", "character varying", "integer", "bigint", "uuid", "character"}
 
@@ -104,63 +105,100 @@ def _q(name: str) -> str:
     return '"' + name.replace('"', '""') + '"'
 
 
-def profile_schema(con, schema: str, log=lambda *_: None) -> list[TableNote]:
-    cur = con.cursor()
+def _columns(cur, schema: str, only: set[str] | None = None) -> dict[str, list[tuple[str, str]]]:
     cur.execute("""SELECT table_name, column_name, data_type FROM information_schema.columns
                    WHERE table_schema = %s AND table_name NOT LIKE '\\_%%'
                    ORDER BY table_name, ordinal_position""", (schema,))
     by_table: dict[str, list[tuple[str, str]]] = {}
     for t, c, ty in cur.fetchall():
-        by_table.setdefault(t, []).append((c, "text[]" if ty == "ARRAY" else ty))
+        if only is None or t in only:
+            by_table.setdefault(t, []).append((c, "text[]" if ty == "ARRAY" else ty))
+    return by_table
+
+
+def profile_table(cur, schema: str, table: str, cols: list[tuple[str, str]],
+                  skip: set[str] = frozenset()) -> tuple[TableNote, dict[str, set[str]]]:
+    """Profile one table or view. Returns its note and, per ID-like column,
+    the column's distinct values (for the join test). Columns in `skip`
+    (source_file, source_line) are left out of the note."""
+    cols = [(c, ty) for c, ty in cols if c not in skip]
+    fq = f"{_q(schema)}.{_q(table)}"
+    cur.execute("SELECT relkind FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace "
+                "WHERE n.nspname = %s AND c.relname = %s", (schema, table))
+    kind = (cur.fetchone() or ["r"])[0]
+    cur.execute(f"SELECT count(*) FROM {fq}")
+    rows = cur.fetchone()[0]
+    sampled = rows > BIG_TABLE
+    frac = max(1, math.ceil(100 * BIG_TABLE / rows)) if sampled else 100
+    if not sampled:
+        src = fq
+    elif kind == "r":
+        src = f"{fq} TABLESAMPLE SYSTEM ({frac}) REPEATABLE (7)"
+    else:
+        # a view cannot use TABLESAMPLE: take a seeded random sample once
+        # into a temporary table, so every measure below reads the same rows
+        tmp = "_profile_sample"
+        cur.execute(f"DROP TABLE IF EXISTS pg_temp.{tmp}")
+        cur.execute("SELECT setseed(0.7)")
+        cur.execute(f"CREATE TEMP TABLE {tmp} AS SELECT * FROM {fq} WHERE random() < %s",
+                    (frac / 100.0,))
+        src = f"pg_temp.{tmp}"
+    parts = ["count(*)"]
+    for c, ty in cols:
+        parts.append(f"count({_q(c)})")
+        parts.append(f"count(DISTINCT {_q(c)})")
+        if ty not in ("text", "text[]", "boolean", "character varying", "jsonb", "json"):
+            parts += [f"min({_q(c)})::text", f"max({_q(c)})::text"]
+    cur.execute(f"SELECT {', '.join(parts)} FROM {src}")
+    r = list(cur.fetchone())
+    n = r.pop(0) or 1
+    columns = []
+    values: dict[str, set[str]] = {}
+    for c, ty in cols:
+        col = Column(c, ty, filled=r.pop(0) / n, distinct=r.pop(0))
+        if ty not in ("text", "text[]", "boolean", "character varying", "jsonb", "json"):
+            col.low, col.high = _short(r.pop(0)), _short(r.pop(0))
+        if 0 < col.distinct <= LOW_DISTINCT and ty != "text[]":
+            cur.execute(f"SELECT {_q(c)}::text, count(*) FROM {src} WHERE {_q(c)} IS NOT NULL "
+                        f"GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 5")
+            nn = max(1, round(col.filled * n))
+            col.values = [(_short(v), k / nn) for v, k in cur.fetchall()]
+        spaced = 0.0
+        if ty in ("text", "character varying") and col.distinct and not col.values:
+            cur.execute(f"SELECT {_q(c)} FROM {src} WHERE {_q(c)} IS NOT NULL ORDER BY md5({_q(c)}) LIMIT 400")
+            shapes: dict[str, int] = {}
+            got = [v for (v,) in cur.fetchall()]
+            spaced = sum(" " in v.strip() for v in got) / len(got)
+            for v in got:
+                shapes[shape_of(v)] = shapes.get(shape_of(v), 0) + 1
+            top, k = max(shapes.items(), key=lambda kv: kv[1])
+            if k / len(got) >= 0.6 and len(top) <= 16 and "a+" not in top:
+                col.shape = (top, k / len(got))
+        # an ID: a key-like name, or nearly every value different and no
+        # spaces in the values (so names and free text are not IDs)
+        col.id_like = (ty in ID_TYPES and col.distinct > LOW_DISTINCT
+                       and (bool(ID_NAME.search(c))
+                            or (col.distinct >= 0.95 * col.filled * n and spaced < 0.1)))
+        if col.id_like:
+            cur.execute(f"SELECT DISTINCT {_q(c)}::text FROM {fq} WHERE {_q(c)} IS NOT NULL "
+                        f"LIMIT {MAX_JOIN_VALUES}")
+            values[c] = {v for (v,) in cur.fetchall()}
+        columns.append(col)
+    if src.startswith("pg_temp."):
+        cur.execute(f"DROP TABLE IF EXISTS {src}")
+    return TableNote(table, rows, sampled, columns), values
+
+
+def profile_schema(con, schema: str, log=lambda *_: None, only: set[str] | None = None,
+                   skip: set[str] = frozenset()) -> list[TableNote]:
+    cur = con.cursor()
     notes: list[TableNote] = []
     values_for_joins: dict[tuple[str, str], set[str]] = {}
-    for table, cols in by_table.items():
-        fq = f"{_q(schema)}.{_q(table)}"
-        cur.execute(f"SELECT count(*) FROM {fq}")
-        rows = cur.fetchone()[0]
-        sampled = rows > BIG_TABLE
-        src = f"{fq} TABLESAMPLE SYSTEM ({max(1, math.ceil(100 * BIG_TABLE / rows))}) REPEATABLE (7)" if sampled else fq
-        parts = ["count(*)"]
-        for c, ty in cols:
-            parts.append(f"count({_q(c)})")
-            parts.append(f"count(DISTINCT {_q(c)})")
-            if ty not in ("text", "text[]", "boolean", "character varying", "jsonb", "json"):
-                parts += [f"min({_q(c)})::text", f"max({_q(c)})::text"]
-        cur.execute(f"SELECT {', '.join(parts)} FROM {src}")
-        r = list(cur.fetchone())
-        n = r.pop(0) or 1
-        columns = []
-        for c, ty in cols:
-            col = Column(c, ty, filled=r.pop(0) / n, distinct=r.pop(0))
-            if ty not in ("text", "text[]", "boolean", "character varying", "jsonb", "json"):
-                col.low, col.high = _short(r.pop(0)), _short(r.pop(0))
-            if 0 < col.distinct <= LOW_DISTINCT and ty != "text[]":
-                cur.execute(f"SELECT {_q(c)}::text, count(*) FROM {src} WHERE {_q(c)} IS NOT NULL "
-                            f"GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 5")
-                nn = max(1, round(col.filled * n))
-                col.values = [(_short(v), k / nn) for v, k in cur.fetchall()]
-            spaced = 0.0
-            if ty in ("text", "character varying") and col.distinct and not col.values:
-                cur.execute(f"SELECT {_q(c)} FROM {src} WHERE {_q(c)} IS NOT NULL ORDER BY md5({_q(c)}) LIMIT 400")
-                shapes: dict[str, int] = {}
-                got = [v for (v,) in cur.fetchall()]
-                spaced = sum(" " in v.strip() for v in got) / len(got)
-                for v in got:
-                    shapes[shape_of(v)] = shapes.get(shape_of(v), 0) + 1
-                top, k = max(shapes.items(), key=lambda kv: kv[1])
-                if k / len(got) >= 0.6 and len(top) <= 16 and "a+" not in top:
-                    col.shape = (top, k / len(got))
-            # an ID: a key-like name, or nearly every value different and no
-            # spaces in the values (so names and free text are not IDs)
-            col.id_like = (ty in ID_TYPES and col.distinct > LOW_DISTINCT
-                           and (bool(ID_NAME.search(c))
-                                or (col.distinct >= 0.95 * col.filled * n and spaced < 0.1)))
-            if col.id_like:
-                cur.execute(f"SELECT DISTINCT {_q(c)}::text FROM {fq} WHERE {_q(c)} IS NOT NULL")
-                values_for_joins[(table, c)] = {v for (v,) in cur.fetchall()}
-            columns.append(col)
-        notes.append(TableNote(table, rows, sampled, columns))
-        log(f"  profiled {table}: {rows:,} rows, {len(cols)} columns")
+    for table, cols in _columns(cur, schema, only).items():
+        note, vals = profile_table(cur, schema, table, cols, skip)
+        notes.append(note)
+        values_for_joins.update({(table, c): v for c, v in vals.items()})
+        log(f"  profiled {table}: {note.rows:,} rows, {len(note.columns)} columns")
     _find_joins(notes, values_for_joins)
     return notes
 

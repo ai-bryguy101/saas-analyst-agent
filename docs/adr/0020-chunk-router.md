@@ -53,4 +53,4 @@ Option 3.
   rules. Never edit `v1` in place; add `v2`, or an old index would be reused.
 - Watch: web access logs make 68% of all passages (78,444 time windows,
   26M of 28M tokens). They are structured lines, so a later option is to load
-  them as SQL rows instead and embed far less. Not decided.
+  them as SQL rows instead and embed far less. Decided in ADR-0022.

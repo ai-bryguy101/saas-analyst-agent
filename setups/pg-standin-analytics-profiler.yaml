@@ -1,0 +1,18 @@
+# Same as pg-standin-analytics with the table profiler switch on (ADR-0017):
+# the finder's tables are shown as profiler notes in place of plain cards.
+name: pg-standin-analytics-profiler
+description: "Analytics tables, finder k=6, profiler notes on; stand-in model and embedder."
+corpus: {files: all}
+sql: {tables: analytics, find_tables: 6, profiler: true}
+parts:
+  parser: {part: own_readers, settings: {vision: standin}}
+  llm: stand_in_perfect
+  embedder: hashed_words
+  tokenizer: whitespace
+  chunker: router
+  retriever: hybrid
+  reranker: none
+  store: postgres
+  tools: doc_sql_tools
+  prompts: minimal_v1
+  loop: tool_loop

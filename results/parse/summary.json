@@ -5,15 +5,16 @@
   "parsed": 8308,
   "skipped": 1
  },
- "blocks": 77293,
- "tables": 961,
- "rows": 3243151,
+ "blocks": 60737,
+ "tables": 980,
+ "rows": 4939721,
  "changes_this_run": {
-  "forced": 8309
+  "same": 8186,
+  "upgraded": 123
  },
- "seconds_this_run": 72.4,
+ "seconds_this_run": 65.7,
  "vision_cost_usd_this_run": 0.0,
- "vision_calls_this_run": 177,
+ "vision_calls_this_run": 0,
  "vision_cache_hits_this_run": 0,
  "failed": [],
  "skipped": [
@@ -86,9 +87,9 @@
   "gzip_stream": {
    "files": 120,
    "failed": 0,
-   "blocks": 16496,
-   "rows": 1048971,
-   "version": 1
+   "blocks": 490,
+   "rows": 2687333,
+   "version": 2
   },
   "hl7_v2": {
    "files": 3,
@@ -149,9 +150,9 @@
   "log": {
    "files": 3,
    "failed": 0,
-   "blocks": 585,
-   "rows": 0,
-   "version": 1
+   "blocks": 35,
+   "rows": 58208,
+   "version": 2
   },
   "lotus_wk1": {
    "files": 2,

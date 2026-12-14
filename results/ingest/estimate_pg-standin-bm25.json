@@ -1,9 +1,9 @@
 {
  "files": 8308,
- "passages": 114901,
+ "passages": 49816,
  "per_chunker": {
-  "time_window": 78444,
-  "record_card": 31670,
+  "record_card": 32085,
+  "time_window": 12944,
   "message": 2614,
   "section": 1301,
   "page": 640,
@@ -11,9 +11,9 @@
  },
  "tokens": {
   "record_card": {
-   "median": 46.0,
+   "median": 46,
    "max": 225,
-   "sum": 1859150
+   "sum": 1896311
   },
   "page": {
    "median": 40.5,
@@ -21,9 +21,9 @@
    "sum": 28976
   },
   "time_window": {
-   "median": 489.0,
-   "max": 500,
-   "sum": 26438740
+   "median": 22.0,
+   "max": 498,
+   "sum": 385190
   },
   "section": {
    "median": 47,
@@ -41,7 +41,7 @@
    "sum": 49317
   }
  },
- "embed_tokens_estimate": 37329313,
- "voyage_4_usd_if_no_free_tier": 2.24,
- "seconds": 10.9
+ "embed_tokens_estimate": 3470686,
+ "voyage_4_usd_if_no_free_tier": 0.21,
+ "seconds": 1.6
 }

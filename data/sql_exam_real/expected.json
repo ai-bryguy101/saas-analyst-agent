@@ -1,0 +1,307 @@
+{
+ "kind": "sql_exam_real",
+ "generator": "r1",
+ "seed": 20261214,
+ "schema": "tables_52517c5f",
+ "tables_version": "real-90e2882e9df9",
+ "frozen_at": "2026-12-14T16:48:13",
+ "answers": {
+  "RQ01": {
+   "gold_sha": "19a05498973d",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     57
+    ]
+   ]
+  },
+  "RQ02": {
+   "gold_sha": "a1b9d0de21a5",
+   "columns": [
+    "CURRENT",
+    "count"
+   ],
+   "rows": [
+    [
+     "0.00",
+     65
+    ]
+   ]
+  },
+  "RQ03": {
+   "gold_sha": "3001b932c058",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     92
+    ]
+   ]
+  },
+  "RQ04": {
+   "gold_sha": "449a51e9dc01",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     7637
+    ]
+   ]
+  },
+  "RQ05": {
+   "gold_sha": "c35b6e847c8e",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     450
+    ]
+   ]
+  },
+  "RQ06": {
+   "gold_sha": "ca39f8eb9349",
+   "columns": [
+    "custom_fields.product_area",
+    "count"
+   ],
+   "rows": [
+    [
+     "Account",
+     456
+    ]
+   ]
+  },
+  "RQ07": {
+   "gold_sha": "4921a5a73f99",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     2678
+    ]
+   ]
+  },
+  "RQ08": {
+   "gold_sha": "8f832e5b3ce7",
+   "columns": [
+    "status",
+    "count"
+   ],
+   "rows": [
+    [
+     "paid",
+     41359
+    ]
+   ]
+  },
+  "RQ09": {
+   "gold_sha": "9195e18cea2c",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     7
+    ]
+   ]
+  },
+  "RQ10": {
+   "gold_sha": "6eb3a7d21b7f",
+   "columns": [
+    "EventData.AccessMask",
+    "count"
+   ],
+   "rows": [
+    [
+     "0x1",
+     1360
+    ]
+   ]
+  },
+  "RQ11": {
+   "gold_sha": "4e8c5dc9da2d",
+   "columns": [
+    "sales_stage",
+    "count"
+   ],
+   "rows": [
+    [
+     "Closed Won",
+     1091
+    ]
+   ]
+  },
+  "RQ12": {
+   "gold_sha": "0614e176b346",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     1535
+    ]
+   ]
+  },
+  "RQ13": {
+   "gold_sha": "37b093825756",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     1386
+    ]
+   ]
+  },
+  "RQ14": {
+   "gold_sha": "3c17c3db0237",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     18625
+    ]
+   ]
+  },
+  "RQ15": {
+   "gold_sha": "4e73af39bc93",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     4844
+    ]
+   ]
+  },
+  "RQ16": {
+   "gold_sha": "fbe9bf1aad74",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     28345
+    ]
+   ]
+  },
+  "RQ17": {
+   "gold_sha": "a8afb8b862d9",
+   "columns": [
+    "month",
+    "count"
+   ],
+   "rows": [
+    [
+     "2022-06",
+     56894
+    ],
+    [
+     "2022-07",
+     1
+    ]
+   ]
+  },
+  "RQ18": {
+   "gold_sha": "7d6cfa5b9717",
+   "columns": [
+    "max"
+   ],
+   "rows": [
+    [
+     200
+    ]
+   ]
+  },
+  "RQ19": {
+   "gold_sha": "2cc4242db41d",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     1313
+    ]
+   ]
+  },
+  "RQ20": {
+   "gold_sha": "5ade9678b406",
+   "columns": [
+    "month",
+    "count"
+   ],
+   "rows": [
+    [
+     "2025-01",
+     133708
+    ],
+    [
+     "2025-02",
+     121188
+    ],
+    [
+     "2025-03",
+     133678
+    ],
+    [
+     "2025-04",
+     130174
+    ],
+    [
+     "2025-05",
+     133799
+    ],
+    [
+     "2025-06",
+     130253
+    ],
+    [
+     "2025-07",
+     133327
+    ],
+    [
+     "2025-08",
+     133997
+    ],
+    [
+     "2025-09",
+     129799
+    ],
+    [
+     "2025-10",
+     134028
+    ],
+    [
+     "2025-11",
+     130046
+    ],
+    [
+     "2025-12",
+     134364
+    ],
+    [
+     "2026-01",
+     1
+    ]
+   ]
+  },
+  "RQ21": {
+   "gold_sha": "9731dbe334d2",
+   "columns": [
+    "count"
+   ],
+   "rows": [
+    [
+     22339
+    ]
+   ]
+  }
+ }
+}
