@@ -45,27 +45,32 @@ facts:
   - data/raw/brix_mainframe/BRXCUST.TXT
   - data/raw/crm_salesforce_export_2026-10/Account.csv
 - id: GF04
-  difficulty: hard
+  difficulty: medium
   kind: conflicting-numbers
   question: Why does the Q4 2019 board deck ARR differ from finance's year-end ARR?
-  answer: Board deck uses contracted ARR $30,363,585; finance live ARR is $29,553,859. The $809,726 gap is 38 contracts signed
-    on or before Dec 31 2019 whose subscriptions start in 2020.
+  answer: They use two ARR definitions. The board deck reports contracted ARR, $30.36M. Finance's close workbook reports live
+    ARR, $29,553,859. Contracted ARR adds the first-year ARR of contracts signed on or before Dec 31 2019 whose service starts
+    in 2020 ('signed-not-started'); live ARR leaves them out. The gap is about $0.81M. The FIN ARR Definitions wiki page explains
+    both.
   trail:
-  - data/raw/board_and_finance/Board_Deck_Q4_2019_FINAL.pptx
+  - data/raw/board_and_finance/Board_Deck_Q4_2019_FINAL.pptx (slide 2 and its speaker note)
   - data/raw/board_and_finance/FY2019_ARR_close_finance.xlsx
   - data/raw/wiki_confluence_export/FIN/ARR-Definitions.html
-  - data/raw/crm_salesforce_export_2026-10/Opportunity.csv (CloseDate <= 2019-12-31, Contract_Start__c in 2020)
+  traps:
+  - the v6 DRAFT deck says $29.97M (numbers not final)
+  - 'the CRM Opportunity export can''t rebuild the gap deal by deal: it has signed-not-started rows only for brand-new deals,
+    not for Classic customers who moved to Ops Cloud'
   values:
     board: 30363585.31
     finance: 29553859.06
     gap: 809726.25
-    contracts: 38
 - id: GF05
   difficulty: medium
   kind: units-trap
   question: What unit are billing v3 invoice amounts in?
   answer: Cents (integers) for everything created in billing v3, but rows with metadata.source = ledger_import_2017 are in
-    dollars (11372 rows, Jan 2016 - Mar 2017). Those invoices also exist in the Ledger dump, so don't double count.
+    dollars (11372 rows, Jan 2016 - Mar 2017). The 57 credit_note rows that refund those imported invoices are in dollars
+    too (negative decimal strings). Those invoices also exist in the Ledger dump, so don't double count.
   trail:
   - data/raw/jira_export_2026-10/DATA.json (DATA-212 comments)
   - data/raw/billing_v3_2017-now/invoices.csv
@@ -258,12 +263,12 @@ facts:
   difficulty: medium
   kind: event-logs
   question: Which customer created the most work orders in 2024 (per product telemetry)?
-  answer: Rogers Construction Co. (tenant rogers-construction-co, 521 wo_created events in the sample, before de-duplicating
-    repeated deliveries).
+  answer: Rogers Construction Co. (tenant rogers-construction-co, 521 wo_created events in 2024 after removing repeated deliveries).
   trail:
   - data/raw/product_events/events_2024-*.jsonl.gz
   - data/raw/product_events/tenants.csv
-  notes: Event files include duplicated deliveries; the count above is raw. De-duplicated counts may differ slightly.
+  notes: Event files repeat some records exactly (duplicated delivery). The count above is after removing those copies; a
+    raw count is a little higher. The top customer is the same either way.
 - id: GF16
   difficulty: medium
   kind: chat-identity

@@ -11,7 +11,7 @@ wrong or to need a decision.
 1. **Golden facts are fair.** Pick 3 facts in `GOLDEN_FACTS.yaml` and try to
    answer them using only the files in their `trail`. Each one should be
    answerable, and each `traps` entry should really mislead.
-   `python -m generator.verify` re-derives 31 of the 52 facts, and 2 of the 4 patterns, from the raw files.
+   `python -m generator.verify` re-derives 33 of the 52 facts, and 2 of the 4 patterns, from the raw files.
 2. **Realism versus safety (decided by default, can be reversed).** Every
    email address and web domain now ends in the reserved `.example` suffix,
    phones are 555-01xx, IPs are from documentation ranges, and keys are

@@ -5,16 +5,16 @@
  "code_version": "4ca9be6+dirty",
  "fingerprint": "217672bfa6af",
  "answered": 52,
- "right": 20,
- "pending": 9,
+ "right": 27,
+ "pending": 2,
  "tuning": {
-  "right": 17,
-  "pending": 4,
+  "right": 20,
+  "pending": 1,
   "n": 37
  },
  "heldout": {
-  "right": 3,
-  "pending": 5,
+  "right": 7,
+  "pending": 1,
   "n": 15
  },
  "sources_ok_pct": 55.8,
@@ -24,18 +24,18 @@
  "p95_s": 0.005,
  "per_fact": {
   "GF01": {
-   "verdict": "pending",
-   "why": "waiting for your mark",
+   "verdict": "right",
+   "why": "your mark: Bryan, Dec 14 2026 grading page",
    "sources_ok": true
   },
   "GF02": {
-   "verdict": "pending",
-   "why": "waiting for your mark",
+   "verdict": "right",
+   "why": "your mark: Bryan, Dec 14 2026 grading page",
    "sources_ok": true
   },
   "GF03": {
-   "verdict": "pending",
-   "why": "waiting for your mark",
+   "verdict": "right",
+   "why": "your mark: Bryan, Dec 14 2026 grading page",
    "sources_ok": true
   },
   "GF04": {
@@ -49,8 +49,8 @@
    "sources_ok": true
   },
   "GF06": {
-   "verdict": "pending",
-   "why": "waiting for your mark",
+   "verdict": "right",
+   "why": "your mark: Bryan, Dec 14 2026 grading page",
    "sources_ok": true
   },
   "GF07": {
@@ -59,13 +59,13 @@
    "sources_ok": false
   },
   "GF08": {
-   "verdict": "pending",
-   "why": "waiting for your mark",
+   "verdict": "right",
+   "why": "your mark: Bryan, Dec 14 2026 grading page",
    "sources_ok": true
   },
   "GF09": {
-   "verdict": "pending",
-   "why": "waiting for your mark",
+   "verdict": "right",
+   "why": "your mark: Bryan, Dec 14 2026 grading page",
    "sources_ok": true
   },
   "GF10": {
@@ -74,8 +74,8 @@
    "sources_ok": false
   },
   "GF11": {
-   "verdict": "pending",
-   "why": "waiting for your mark",
+   "verdict": "right",
+   "why": "your mark: Bryan, Dec 14 2026 grading page",
    "sources_ok": true
   },
   "GF12": {

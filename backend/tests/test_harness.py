@@ -109,14 +109,36 @@ class RailTests(unittest.TestCase):
 class CodeCheckTests(unittest.TestCase):
     def test_numbers_dates_and_traps(self):
         from harness.exam.code_check import check
-        v = {"board": 30363585.31, "finance": 29553859.06, "gap": 809726.25, "contracts": 38}
-        self.assertTrue(check(v, "Board $30.36 million vs finance $29,553,859, gap $809,726, 38 contracts").passed)
+        v = {"board": 30363585.31, "finance": 29553859.06, "gap": 809726.25}
+        self.assertTrue(check(v, "Board $30.36 million vs finance $29,553,859, gap $809,726").passed)
+        self.assertTrue(check(v, "Board $30.36M vs finance $29,553,859, a gap of about $0.81M").passed)
         self.assertFalse(check(v, "Board $30.36 million vs finance $29,553,859").passed)
         d = {"go_live": "2015-05-01", "naive": "2011-04-30"}
         self.assertTrue(check(d, "Go-live was May 1, 2015.").passed)     # trap value is optional
         t = {"deleted_local": "2019-10-30T17:31:04"}
         self.assertTrue(check(t, "at 5:31 PM on October 30, 2019").passed)
         self.assertFalse(check(t, "on October 30, 2019").passed)
+
+
+class AnswerKeyTests(unittest.TestCase):
+    """The Dec 14 answer key fixes (GF04, GF05, GF15) must hold."""
+
+    def test_gf04_key_answer_passes_its_own_values(self):
+        from harness.exam.code_check import check
+        from harness.exam.facts import load_facts
+        gf04 = next(f for f in load_facts() if f.id == "GF04")
+        self.assertEqual(gf04.mode, "both")
+        self.assertTrue(check(gf04.values, gf04.answer).passed)
+
+    def test_dec14_key_fixes(self):
+        from harness.exam.facts import load_facts
+        facts = {f.id: f for f in load_facts()}
+        gf04, gf05, gf15 = facts["GF04"], facts["GF05"], facts["GF15"]
+        self.assertNotIn("contracts", gf04.values)            # count can't be rebuilt from the documents
+        self.assertFalse(any("Opportunity.csv" in t for t in gf04.trail))
+        self.assertIn("credit_note", gf05.answer)             # refunds of imported rows are dollars too
+        self.assertIn("after removing repeated deliveries", gf15.answer)
+        self.assertNotIn("before de-duplicating", gf15.answer)
 
 
 class ExamTests(Env):

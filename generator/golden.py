@@ -102,19 +102,25 @@ def write_golden(world, out_root: Path, path: Path):
          "trail": [f"{RAW}/crm_migration_2016/Sugar_to_SFDC_crosswalk_FINAL_v3.xlsx (yellow row, wrong)",
                    f"{RAW}/wiki_confluence_export/DATA/CRM-Migration-Known-Issues.html",
                    f"{RAW}/brix_mainframe/BRXCUST.TXT", f"{RAW}/crm_salesforce_export_2026-10/Account.csv"]},
-        {"id": "GF04", "difficulty": "hard", "kind": "conflicting-numbers",
+        {"id": "GF04", "difficulty": "medium", "kind": "conflicting-numbers",
          "question": "Why does the Q4 2019 board deck ARR differ from finance's year-end ARR?",
-         "answer": f"Board deck uses contracted ARR ${f['arr_board_2019']:,.0f}; finance live ARR is ${f['arr_finance_2019']:,.0f}. "
-                   f"The ${f['sns_arr']:,.0f} gap is {f['sns_count']} contracts signed on or before Dec 31 2019 whose subscriptions start in 2020.",
-         "trail": [f"{RAW}/board_and_finance/Board_Deck_Q4_2019_FINAL.pptx",
+         "answer": f"They use two ARR definitions. The board deck reports contracted ARR, ${f['arr_board_2019'] / 1e6:.2f}M. "
+                   f"Finance's close workbook reports live ARR, ${f['arr_finance_2019']:,.0f}. Contracted ARR adds the first-year ARR "
+                   "of contracts signed on or before Dec 31 2019 whose service starts in 2020 ('signed-not-started'); live ARR leaves them out. "
+                   f"The gap is about ${f['sns_arr'] / 1e6:.2f}M. The FIN ARR Definitions wiki page explains both.",
+         "trail": [f"{RAW}/board_and_finance/Board_Deck_Q4_2019_FINAL.pptx (slide 2 and its speaker note)",
                    f"{RAW}/board_and_finance/FY2019_ARR_close_finance.xlsx",
-                   f"{RAW}/wiki_confluence_export/FIN/ARR-Definitions.html",
-                   f"{RAW}/crm_salesforce_export_2026-10/Opportunity.csv (CloseDate <= 2019-12-31, Contract_Start__c in 2020)"],
-         "values": {"board": f["arr_board_2019"], "finance": f["arr_finance_2019"], "gap": f["sns_arr"], "contracts": f["sns_count"]}},
+                   f"{RAW}/wiki_confluence_export/FIN/ARR-Definitions.html"],
+         "traps": [f"the v6 DRAFT deck says ${f['arr_board_2019'] * 0.987 / 1e6:.2f}M (numbers not final)",
+                   "the CRM Opportunity export can't rebuild the gap deal by deal: it has signed-not-started rows only for "
+                   "brand-new deals, not for Classic customers who moved to Ops Cloud"],
+         "values": {"board": f["arr_board_2019"], "finance": f["arr_finance_2019"], "gap": f["sns_arr"]}},
         {"id": "GF05", "difficulty": "medium", "kind": "units-trap",
          "question": "What unit are billing v3 invoice amounts in?",
          "answer": "Cents (integers) for everything created in billing v3, but rows with metadata.source = ledger_import_2017 are in dollars "
-                   f"({getattr(world, 'legacy_import_count', 0)} rows, Jan 2016 - Mar 2017). Those invoices also exist in the Ledger dump, so don't double count.",
+                   f"({getattr(world, 'legacy_import_count', 0)} rows, Jan 2016 - Mar 2017). The "
+                   f"{getattr(world, 'legacy_credit_note_count', 0)} credit_note rows that refund those imported invoices are in dollars too "
+                   "(negative decimal strings). Those invoices also exist in the Ledger dump, so don't double count.",
          "trail": [f"{RAW}/jira_export_2026-10/DATA.json (DATA-212 comments)", f"{RAW}/billing_v3_2017-now/invoices.csv",
                    f"{RAW}/wiki_confluence_export/DATA/Data-Dictionary-Billing.html (says cents for all rows - wrong)"]},
         {"id": "GF06", "difficulty": "hard", "kind": "timezone-dst",
@@ -169,9 +175,11 @@ def write_golden(world, out_root: Path, path: Path):
     if "wo_2024_top" in f:
         facts.append({"id": "GF15", "difficulty": "medium", "kind": "event-logs",
                       "question": "Which customer created the most work orders in 2024 (per product telemetry)?",
-                      "answer": f"{f['wo_2024_top']['name']} (tenant {f['wo_2024_top']['tenant_id']}, {f['wo_2024_top']['events']} wo_created events in the sample, before de-duplicating repeated deliveries).",
+                      "answer": f"{f['wo_2024_top']['name']} (tenant {f['wo_2024_top']['tenant_id']}, {f['wo_2024_top']['events']} wo_created events in 2024 "
+                                "after removing repeated deliveries).",
                       "trail": [f"{RAW}/product_events/events_2024-*.jsonl.gz", f"{RAW}/product_events/tenants.csv"],
-                      "notes": "Event files include duplicated deliveries; the count above is raw. De-duplicated counts may differ slightly."})
+                      "notes": "Event files repeat some records exactly (duplicated delivery). The count above is after removing those copies; "
+                               "a raw count is a little higher. The top customer is the same either way."})
     facts += sorted(getattr(world, "extra_facts", []), key=lambda x: int(x["id"][2:]))
     doc = {"description": "Answer key for agent evaluation. Every value is computed by generator/golden.py from the same seeded world that produced data/raw.",
            "seed": world.seed, "facts": facts,
