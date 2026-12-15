@@ -5,16 +5,16 @@
  "code_version": "unknown",
  "fingerprint": "af0f3d5b1cd6",
  "answered": 52,
- "right": 50,
- "pending": 2,
+ "right": 52,
+ "pending": 0,
  "tuning": {
   "right": 37,
   "pending": 0,
   "n": 37
  },
  "heldout": {
-  "right": 13,
-  "pending": 2,
+  "right": 15,
+  "pending": 0,
   "n": 15
  },
  "sources_ok_pct": 100.0,
@@ -39,8 +39,8 @@
    "sources_ok": true
   },
   "GF04": {
-   "verdict": "pending",
-   "why": "waiting for your mark",
+   "verdict": "right",
+   "why": "your mark: Bryan, Dec 15 2026: 'Both right' (new answer key wording)",
    "sources_ok": true
   },
   "GF05": {
@@ -94,8 +94,8 @@
    "sources_ok": true
   },
   "GF15": {
-   "verdict": "pending",
-   "why": "waiting for your mark",
+   "verdict": "right",
+   "why": "your mark: Bryan, Dec 15 2026: 'Both right' (new answer key wording)",
    "sources_ok": true
   },
   "GF16": {

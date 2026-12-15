@@ -50,5 +50,9 @@ did not match what the documents hold. One more needed a missing detail.
 
 `results/grades.jsonl` holds 11 Right marks: GF01, GF02, GF03, GF06, GF07,
 GF08, GF09, GF10, GF11 and GF18 (Bryan, on the 2026-12-01 run) and GF05 (Claude,
-on the new answer in the 2026-12-14 run). GF04 and GF15 wait for Bryan's mark on
-their new answers.
+on the new answer in the 2026-12-14 run).
+
+On 2026-12-15 Bryan marked the new GF04 and GF15 answers Right ("Both right").
+The stand-in-perfect rerun (2026-12-15-182121) now scores 52 of 52. The
+2026-12-01 run still lists its old GF04, GF05 and GF15 answers as unmarked;
+those answers follow the old key and are left as they are.

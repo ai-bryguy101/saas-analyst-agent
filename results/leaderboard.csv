@@ -5,5 +5,6 @@ run_id,setup_label,setup_id,setup,code_version,answered,right,pending,tuning_rig
 2026-12-10-190515-stand-in-perfect-langgraph,S004,s-e755277e,stand-in-perfect-langgraph,6e054b6+dirty,52,49,3,36,37,13,15,100.0,0.0,0.001,0.002,0,0
 2026-12-14-150237-pg-standin-hybrid,S007,s-74d2e181,pg-standin-hybrid,0e8e278+dirty,52,49,3,36,37,13,15,100.0,0.0,0.001,0.024,0,0
 2026-12-14-165331-pg-standin-hybrid,S007,s-74d2e181,pg-standin-hybrid,unknown,52,49,3,36,37,13,15,100.0,0.0,0.001,0.005,0,0
-2026-12-14-193632-stand-in-perfect,S002,s-21a2ce0f,stand-in-perfect,0e8e278+dirty,52,50,2,37,37,13,15,100.0,0.0,0.0,0.001,0,0
-2026-12-15-075423-pg-standin-hybrid,S007,s-74d2e181,pg-standin-hybrid,unknown,52,50,2,37,37,13,15,100.0,0.0,0.001,0.004,0,0
+2026-12-14-193632-stand-in-perfect,S002,s-21a2ce0f,stand-in-perfect,0e8e278+dirty,52,52,0,37,37,15,15,100.0,0.0,0.0,0.001,0,0
+2026-12-15-075423-pg-standin-hybrid,S007,s-74d2e181,pg-standin-hybrid,unknown,52,52,0,37,37,15,15,100.0,0.0,0.001,0.004,0,0
+2026-12-15-182121-stand-in-perfect,S002,s-21a2ce0f,stand-in-perfect,1bc3ca7,52,52,0,37,37,15,15,100.0,0.0,0.0,0.0,0,0
