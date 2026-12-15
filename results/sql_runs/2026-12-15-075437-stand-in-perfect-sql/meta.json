@@ -1,0 +1,31 @@
+{
+ "kind": "sql_exam",
+ "setup": "stand-in-perfect-sql",
+ "setup_id": "s-311c5f53",
+ "slots": {
+  "llm": "stand_in_perfect",
+  "embedder": "hashed_words",
+  "tokenizer": "whitespace",
+  "chunker": "whole_file",
+  "retriever": "keyword",
+  "reranker": "none",
+  "store": "memory",
+  "tools": "doc_sql_tools",
+  "prompts": "minimal_v1",
+  "loop": "tool_loop",
+  "parser": "raw_text"
+ },
+ "sql_options": "profiler off, plan first",
+ "model_ids": [
+  "stand-in-perfect"
+ ],
+ "prompt_version": "sql_exam_v2_plan_first",
+ "tables_version": "bdc66b8200a8",
+ "answer_key_frozen_at": "2026-12-10T16:08:12",
+ "questions": 20,
+ "budget_usd": 0.0,
+ "code_version": "unknown",
+ "python": "3.13.18",
+ "started": "2026-12-15T07:54:37",
+ "finished": "2026-12-15T07:54:37"
+}

@@ -64,7 +64,42 @@ def check_gf05(f):
     legacy = [r for r in rows if r["metadata.source"] == "ledger_import_2017"]
     dollars = all("." in r["subtotal"] for r in legacy)
     want = int(re.search(r"\((\d+) rows", f["GF05"]["answer"]).group(1))
-    return len(legacy) == want and dollars, f"{len(legacy)} legacy rows, all with decimal dollars={dollars}"
+    # credit notes for refunded imported invoices keep the dollar strings too
+    notes = [r for r in rows if r["metadata.source"] == "credit_note" and "." in r["subtotal"]]
+    want_cn = int(re.search(r"The (\d+) credit_note rows", f["GF05"]["answer"]).group(1))
+    ok = len(legacy) == want and dollars and len(notes) == want_cn
+    return ok, f"{len(legacy)} legacy rows, all with decimal dollars={dollars}; {len(notes)} credit notes in dollars"
+
+
+def check_gf04(f):
+    """Board deck (contracted, rounded to $0.01M) vs finance close workbook (live ARR)."""
+    from openpyxl import load_workbook
+    from pptx import Presentation
+    deck = Presentation(RAW / "board_and_finance/Board_Deck_Q4_2019_FINAL.pptx")
+    text = " ".join(sh.text_frame.text for s in deck.slides for sh in s.shapes if sh.has_text_frame)
+    board = float(re.search(r"ARR: \$([\d.]+)M \(contracted\)", text).group(1)) * 1e6
+    ws = load_workbook(RAW / "board_and_finance/FY2019_ARR_close_finance.xlsx", data_only=True)["ARR bridge"]
+    live = next(r[1] for r in ws.iter_rows(values_only=True) if r[0] == "Live ARR 12/31/2019")
+    v = f["GF04"]["values"]
+    ok = abs(board - v["board"]) <= 5000 and abs(live - v["finance"]) < 0.01 and abs((board - live) - v["gap"]) / v["gap"] < 0.01
+    return ok, f"deck ${board / 1e6:.2f}M contracted, workbook ${live:,.2f} live, gap ~${board - live:,.0f}"
+
+
+def check_gf15(f):
+    """Count 2024 wo_created per tenant after dropping exact repeated deliveries."""
+    seen, n = set(), Counter()
+    for p in sorted((RAW / "product_events").glob("events_2024-*.jsonl.gz")):
+        for line in gzip.open(p, "rt"):
+            if not line.strip():
+                continue
+            x = json.loads(line)
+            if x.get("event_name", x.get("event")) != "wo_created" or line in seen:
+                continue
+            seen.add(line)
+            n[x.get("tenant_id", x.get("account_id"))] += 1
+    tenant, count = n.most_common(1)[0]
+    m = re.search(r"tenant (\S+), (\d+) wo_created", f["GF15"]["answer"])
+    return (tenant, count) == (m.group(1), int(m.group(2))), f"top {tenant} with {count} after removing repeats"
 
 
 def check_gf12(f):
@@ -108,7 +143,7 @@ def check_gf03(f):
     return len(hits) >= 1 and hits[0]["Name"] in f["GF03"]["answer"], f"SFDC says 004417 = {[h['Name'] for h in hits]}"
 
 
-CHECKS = [check_gf03, check_gf05, check_gf06, check_gf10, check_gf12, check_gf14]
+CHECKS = [check_gf03, check_gf04, check_gf05, check_gf06, check_gf10, check_gf12, check_gf14, check_gf15]
 
 
 # ----------------------------------------------------------------------------- round 2 checks

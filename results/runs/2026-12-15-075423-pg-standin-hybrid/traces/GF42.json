@@ -1,0 +1,77 @@
+{
+ "question": "How much did Fromagerie B\u00e9langer-C\u00f4t\u00e9 pay through the lockbox in 2023?",
+ "steps": [
+  {
+   "t": 0.0,
+   "kind": "setup",
+   "slot": "",
+   "parts": {
+    "llm": "stand_in_perfect",
+    "embedder": "hashed_words",
+    "tokenizer": "whitespace",
+    "chunker": "router",
+    "retriever": "hybrid",
+    "reranker": "none",
+    "store": "postgres",
+    "tools": "doc_tools",
+    "prompts": "minimal_v1",
+    "loop": "tool_loop",
+    "parser": "own_readers (vision=standin)"
+   },
+   "fingerprint": "af0f3d5b1cd6"
+  },
+  {
+   "t": 0.0,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "tool_use",
+   "tool_calls": [
+    "open_doc"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0002,
+   "kind": "tool",
+   "slot": "tools",
+   "name": "open_doc",
+   "path": "data/raw/ar_lockbox/lockbox_remittance_2022-2023.txt",
+   "passages": [
+    "data/raw/ar_lockbox/lockbox_remittance_2022-2023.txt#b0",
+    "data/raw/ar_lockbox/lockbox_remittance_2022-2023.txt#b1"
+   ]
+  },
+  {
+   "t": 0.0003,
+   "kind": "model",
+   "slot": "llm",
+   "model": "stand-in-perfect",
+   "stop": "end",
+   "tool_calls": [],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+   },
+   "cost_usd": 0.0
+  },
+  {
+   "t": 0.0006,
+   "kind": "rail",
+   "slot": "citations",
+   "kept": [
+    "data/raw/ar_lockbox/lockbox_remittance_2022-2023.txt#b0",
+    "data/raw/ar_lockbox/lockbox_remittance_2022-2023.txt#b1"
+   ],
+   "dropped": []
+  }
+ ]
+}

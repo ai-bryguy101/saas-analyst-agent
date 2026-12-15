@@ -220,6 +220,7 @@ def render_billing_v3(world, out, r):
         write_text(base / name, "\n".join(csv_line(x) for x in rows) + "\n")
     write_gz(base / "invoice_lines.csv.gz", "\n".join(csv_line(x) for x in lrow) + "\n")
     world.legacy_import_count = len(legacy)
+    world.legacy_credit_note_count = sum(1 for i in legacy if i.status == "refunded")
 
 
 # ----------------------------------------------------------------------------- NetSuite GL

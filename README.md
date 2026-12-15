@@ -20,13 +20,14 @@ citing the exact file it pulled each fact from.
 | `data/raw/` | The generated "proprietary" files, ~221 MB, ~8,300 files, 66 source folders |
 | `data/CATALOG.md` | Map of every source: format, era, encoding, quirks. Starts with what to review |
 | `data/GOLDEN_FACTS.yaml` | 52 answer-key questions and 4 planted cross-source patterns, each with a trail of files and the traps along the way |
+| `docs/answer-key-changelog.md` | Every change to the answer key after it was first written, and why |
 
 ## Regenerate and verify
 
 ```bash
 pip install -r requirements.txt
 python -m generator            # seed 42 -> data/raw/ and data/GOLDEN_FACTS.yaml (~80 s)
-python -m generator.verify     # re-derives 31 golden answers and 2 patterns by parsing the raw files
+python -m generator.verify     # re-derives 33 golden answers and 2 patterns by parsing the raw files
 ```
 
 The same seed gives byte-identical files on every run. Options:

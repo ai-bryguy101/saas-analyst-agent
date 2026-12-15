@@ -1,0 +1,55 @@
+name: pg-standin-hybrid
+description: Router chunks in Postgres; retriever hybrid; stand-in model and embedder.
+corpus:
+  root: data/raw
+  files: all
+  max_files: null
+  max_bytes_per_file: 200000
+budget:
+  monthly_cap_usd: 10.0
+  est_input_tokens_per_question: 12000
+  est_output_tokens_per_question: 1500
+run:
+  max_steps: 8
+  max_tokens: 1500
+  search_k: 8
+sql:
+  profiler: false
+  profile_tables: 0
+  tables: exam
+  find_tables: 6
+parts:
+  parser:
+    part: own_readers
+    settings:
+      vision: standin
+  llm:
+    part: stand_in_perfect
+    settings: {}
+  embedder:
+    part: hashed_words
+    settings: {}
+  tokenizer:
+    part: whitespace
+    settings: {}
+  chunker:
+    part: router
+    settings: {}
+  retriever:
+    part: hybrid
+    settings: {}
+  reranker:
+    part: none
+    settings: {}
+  store:
+    part: postgres
+    settings: {}
+  tools:
+    part: doc_tools
+    settings: {}
+  prompts:
+    part: minimal_v1
+    settings: {}
+  loop:
+    part: tool_loop
+    settings: {}

@@ -1,0 +1,40 @@
+{
+ "kind": "exam",
+ "setup": "pg-standin-hybrid",
+ "setup_id": "s-74d2e181",
+ "split": "all",
+ "fingerprint": "af0f3d5b1cd6",
+ "slots": {
+  "llm": "stand_in_perfect",
+  "embedder": "hashed_words",
+  "tokenizer": "whitespace",
+  "chunker": "router",
+  "retriever": "hybrid",
+  "reranker": "none",
+  "store": "postgres",
+  "tools": "doc_tools",
+  "prompts": "minimal_v1",
+  "loop": "tool_loop",
+  "parser": "own_readers (vision=standin)"
+ },
+ "model_ids": [
+  "stand-in-perfect"
+ ],
+ "prices": {
+  "stand-in-perfect": {
+   "input": 0,
+   "output": 0,
+   "source": "stand-in, no calls"
+  }
+ },
+ "budget_usd": 0.0,
+ "code_version": "unknown",
+ "python": "3.13.18",
+ "started": "2026-12-15T07:54:23",
+ "finished": "2026-12-15T07:54:24",
+ "index": {
+  "fingerprint": "af0f3d5b1cd6",
+  "reused": true,
+  "passages": 49816
+ }
+}

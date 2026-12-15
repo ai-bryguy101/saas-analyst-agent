@@ -120,7 +120,7 @@ First build (before user stories 6 to 8) in brackets.
 | Search probe (top 10) | BM25 168/171 (misses GF07, GF26, GF51), median ~2 ms; built-in 118/171, median ~17 ms |
 | Real-table SQL exam | 21 questions from 12 tables; gold 21/21; finder recall @1 71%, @3 95%, @6 100%; stand-in model 21/21 with and without the profiler |
 | Prompt size (SQL exam) | median 956, max 1,198 tokens; with profiler median 1,205, max 1,662 (4K budget) |
-| 52-fact exam | 39/52 on pg-standin-hybrid, 13 "why" waiting for Bryan's mark (as before) |
+| 52-fact exam | 50/52 on pg-standin-hybrid after merging main (answer key fix and Bryan's grades), 2 waiting for his mark |
 | Time | passages about 30 s with the stand-in embedder; tables about 2 min after a re-parse |
 | Size | whole database 1.5 GB: tables schema 1,174 MB, passages 243 MB (256-dim stand-in vectors) |
 | Size with voyage-4 (estimate) | under 2 GB in all (not measured) |
