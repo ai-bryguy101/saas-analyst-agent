@@ -32,6 +32,7 @@ Status values: **Proposed** (written, waiting on Bryan), **Accepted**,
 | [0021](0021-keyword-search-bm25-pg-search.md) | BM25 keyword search through pg_search; built-in ranking kept as an option | Accepted |
 | [0022](0022-logs-as-sql-rows.md) | Log files become SQL rows, with daily summary cards | Accepted |
 | [0023](0023-agent-sql-on-analytics-tables.md) | The agent's SQL reaches the loaded tables, read-only, through a table finder | Accepted |
+| [0024](0024-model-adapters.md) | Two model adapters: OpenAI-compatible (Llama on DeepInfra) and native Claude (Haiku) | Proposed |
 
 Hosting (D7) is deferred by Bryan (Dec 1) and gets the next free number once chosen.
 The harness's run-logger choices L1 to L3 are recorded in ADR-0012 and `specs/002-agent-harness/spec.md`.

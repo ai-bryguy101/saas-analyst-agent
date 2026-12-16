@@ -29,7 +29,7 @@ Input: [plan.md](plan.md), [spec.md](spec.md). `[P]` = can run in parallel.
 - [x] H019 [US4] Thumbs up or down at the end of `ask`; rating shown in `compare`
 
 ## O1 and O2 (decided Dec 1)
-- [ ] H020 Answering-model adapters (O1: b): native Claude adapter with prompt caching, OpenAI-compatible adapter for Ollama; price rows with source and date. Lands with 001 phase 3
+- [x] H020 Answering-model adapters (O1: b, ADR-0024): `claude` (native SDK, prompt caching, thinking replayed) and `openai_compat` (DeepInfra Llama 3.1 8B by default; Ollama with `key_env: null`); price rows with source and date; per-call prompt-size guard; fake-reply tests (`tests/test_model_adapters.py`); setups `trails-*` and `pg-voyage-hybrid-{llama,haiku}`
 - [x] H021 Written-answer grading by Bryan (O2): `harness grade` queue, marks reused for identical answers, scores and leaderboard recomputed from marks
 
 ## Phase H4: Run logger (L1 a, L2 c decided Dec 1; L3 narrowed Dec 2)
@@ -48,7 +48,7 @@ Input: [plan.md](plan.md), [spec.md](spec.md). `[P]` = can run in parallel.
 - [x] H035 [US8] Plan first, always on: exam prompt and `run_sql(plan, sql)`; plan check warns, never blocks
 - [x] H036 [US8] Automatic table profiler (`sql: {profiler: true}`), cached per database version, k nearest tables by embedder
 - [x] H037 [US8] Tests: grader catches common mistakes; stand-ins 20/20 and 0/20; switch changes the ID only when on; exam text never in prompts
-- [ ] H038 [US8] Real scores: Llama with the profiler on and off (waits on H020 and the DeepInfra key)
+- [ ] H038 [US8] Real scores: Llama with the profiler on and off (H020 done; waits on the DeepInfra key and the server run)
 - [ ] H039 SQL panel beside the answer on the website (spec 001 FR-014; waits on the website)
 
 ## Framework notes

@@ -14,45 +14,22 @@ Price (Voyage page, Dec 10): voyage-4 $0.06 per million tokens, the first
 """
 from __future__ import annotations
 
-import json
-import os
 import time
-import urllib.error
-import urllib.request
-from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from harness import net
 from harness.registry import Part, register
 
 URL = "https://api.voyageai.com/v1/embeddings"
 
 
 def api_key(env: str = "VOYAGE_API_KEY") -> str:
-    k = os.environ.get(env)
-    if k:
-        return k.strip()
-    here = Path(__file__).resolve()
-    for d in here.parents:
-        f = d / ".env"
-        if f.is_file():
-            for line in f.read_text().splitlines():
-                if line.strip().startswith(env + "="):
-                    return line.split("=", 1)[1].strip().strip('"').strip("'")
-    raise RuntimeError(f"No {env}. Put {env}=... in the repo's .env file (git-ignored) or the environment.")
+    return net.api_key(env)
 
 
-def urllib_post(url, body: dict, headers: dict, timeout: float) -> tuple[int, dict]:
-    req = urllib.request.Request(url, json.dumps(body).encode(), headers, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status, json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        try:
-            return e.code, json.loads(e.read() or b"{}")
-        except ValueError:
-            return e.code, {}
+urllib_post = net.post_json
 
 
 class TokenCap(RuntimeError):

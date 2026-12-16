@@ -59,6 +59,10 @@ class Message:
     text: str = ""
     tool_calls: list[ToolCall] = field(default_factory=list)
     tool_results: list[ToolResult] = field(default_factory=list)
+    # An adapter's own copy of an assistant turn, replayed unchanged on the
+    # next call (the Claude API needs its thinking blocks back as sent).
+    # Plain JSON data, keyed by adapter, e.g. {"anthropic": [...blocks]}.
+    raw: dict | None = field(default=None, repr=False, compare=False)
 
 
 @dataclass
@@ -84,6 +88,7 @@ class ModelReply:
     usage: Usage
     stop_reason: str               # end | tool_use | max_tokens | refusal
     model_id: str
+    raw: dict | None = field(default=None, repr=False, compare=False)   # see Message.raw
 
 
 @dataclass

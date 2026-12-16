@@ -87,7 +87,7 @@ def _gate(frame: Frame, n: int, budget: float) -> bool:
     print(f"Estimated cost: ${est:.4f} for {n} question(s) on {frame.model_id} "
           f"(my estimate from the setup's token guesses).")
     if budget < est:
-        print(f"Not running. Pass --budget {est * 1.5:.2f} (or more) to allow it.")
+        print(f"Not running. Pass --budget {max(est * 1.5, 0.01):.2f} (or more) to allow it.")
         return False
     return True
 

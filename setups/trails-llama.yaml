@@ -1,0 +1,17 @@
+# Smoke test for the DeepInfra key: Llama 3.1 8B over the small trail files,
+# held in memory. No database and no Voyage key needed. Try one question:
+#   ./harness ask setups/trails-llama.yaml "Why do customers churn?" --budget 0.05
+name: trails-llama
+description: "Llama 3.1 8B (DeepInfra) over the trail files in memory; a cheap first check."
+corpus: {files: trails}
+parts:
+  llm: openai_compat
+  embedder: hashed_words
+  tokenizer: whitespace
+  chunker: whole_file
+  retriever: keyword
+  reranker: none
+  store: memory
+  tools: doc_tools
+  prompts: minimal_v1
+  loop: tool_loop

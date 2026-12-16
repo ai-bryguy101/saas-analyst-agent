@@ -84,7 +84,7 @@ class LangGraphLoop(Part):
         def model_node(state: LoopState, runtime: Runtime[RunContext]) -> dict:
             rc = runtime.context
             reply = _call(rc.ctx, rc.system, state["messages"], rc.specs)
-            return {"messages": [Message("assistant", reply.text, reply.tool_calls)],
+            return {"messages": [Message("assistant", reply.text, reply.tool_calls, raw=reply.raw)],
                     "usage": state["usage"] + reply.usage,
                     "steps": state["steps"] + 1,
                     "stop_reason": reply.stop_reason,

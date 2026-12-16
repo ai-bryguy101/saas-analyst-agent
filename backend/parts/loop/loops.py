@@ -2,19 +2,23 @@
 baseline. The LangGraph loop (H023, ADR-0018) is in langgraph_loop.py."""
 from __future__ import annotations
 
+from harness.net import rough_tokens
 from harness.registry import Part, register
 from harness.types import LoopResult, Message, Usage
 
 
-def _approx_tokens(system: str, messages: list[Message]) -> int:
-    chars = len(system) + sum(len(m.text) + sum(len(r.content) for r in m.tool_results)
-                              for m in messages)
-    return chars // 4 + 1
+def _approx_tokens(system: str, messages: list[Message], tools=()) -> int:
+    """High guess of the prompt size for the spend check: every word sent,
+    tool definitions and tool-call arguments included (harness.net.rough_tokens)."""
+    return rough_tokens(system,
+                        [[m.text, [[c.name, c.args] for c in m.tool_calls],
+                          [r.content for r in m.tool_results]] for m in messages],
+                        [[t.name, t.description, t.input_schema] for t in tools])
 
 
 def _call(ctx, system, messages, tools):
     model = ctx.model
-    ctx.spend.check(model.model_id, _approx_tokens(system, messages), ctx.max_tokens)
+    ctx.spend.check(model.model_id, _approx_tokens(system, messages, tools), ctx.max_tokens)
     reply = model.complete(system, messages, tools, ctx.max_tokens)
     cost = ctx.spend.record(model.model_id, reply.usage, "exam/ask")
     ctx.trace.add("model", "llm", model=model.model_id, stop=reply.stop_reason,
@@ -36,7 +40,7 @@ class ToolLoop(Part):
         for step in range(1, ctx.max_steps + 1):
             reply = _call(ctx, system, messages, specs)
             usage = usage + reply.usage
-            messages.append(Message("assistant", reply.text, reply.tool_calls))
+            messages.append(Message("assistant", reply.text, reply.tool_calls, raw=reply.raw))
             if not reply.tool_calls:
                 return LoopResult(reply.text, fetched, usage, step, reply.model_id, reply.stop_reason)
             results = [ctx.tools.run(c, ctx.tool_ctx) for c in reply.tool_calls]

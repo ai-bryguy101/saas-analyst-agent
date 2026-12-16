@@ -147,8 +147,18 @@ differ only in the retriever (`bm25`, `fulltext`, `hybrid`).
 Built so far: the data generator, the swappable harness, the parser, chunking,
 Postgres loading with hybrid search, log files as SQL rows, and the SQL exam.
 Every slot can still run on free stand-in parts, so the whole pipeline is
-testable without API keys. Real model adapters (Llama 3.1 8B main, Claude Haiku
-backup, ADR-0014) are next, then a first real exam run and the analyst website.
+testable without API keys. The real model adapters are built (ADR-0024):
+Llama 3.1 8B on DeepInfra (main) and Claude Haiku 5.5 (backup). Next: a first
+real exam run on the server, then the analyst website.
+
+To try a real model, put its key in `.env` (see `.env.example`), then ask one
+question. The harness prints the estimate first and needs `--budget`:
+
+```
+./harness ask setups/trails-llama.yaml "Why do customers churn?" --budget 0.05
+pip install -e 'backend[claude]'      # Haiku only
+./harness ask setups/trails-haiku.yaml "Why do customers churn?" --budget 0.05
+```
 
 Decisions are recorded as we go using the Spec Kit workflow:
 

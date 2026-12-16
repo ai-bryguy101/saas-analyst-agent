@@ -19,6 +19,8 @@ parse = [
 ]
 # Only for `harness parse --vision haiku`: the image reader calls Claude Haiku.
 vision = ["anthropic>=1.0"]
+# Only for setups that pick `llm: claude` (Haiku; task H020, ADR-0024).
+claude = ["anthropic>=1.0"]
 
 [project.scripts]
 harness = "harness.cli:main"

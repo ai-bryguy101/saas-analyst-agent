@@ -21,10 +21,10 @@ check, SQL guard, spend meter, trace, grader) sit outside the slots.
 | Commands | `harness ask`, `harness exam`, `harness compare`, `harness parts` |
 | Results | `results/runs/<date>-<setup>/` with setup, answers, traces, scores; `results/leaderboard.csv` |
 | Index cache | One index per fingerprint of tokenizer + chunker + embedder + store settings |
-| Model access | O1 (Bryan, Dec 1): our own interface, native Claude adapter plus OpenAI-compatible adapter |
+| Model access | O1 (Bryan, Dec 1): our own interface, native Claude adapter plus OpenAI-compatible adapter. Built Dec 16 as parts `claude` and `openai_compat` (ADR-0024) |
 | Grader | O2 (Bryan, Dec 1): code checks for exact values; Bryan marks written answers with `harness grade`; marks stored in `results/grades.jsonl` |
 | Run log | User story 7: one SQLite file (L1 a), hash ID plus label with a key (L2 c), right or not, cost and seconds (L3, Dec 2) |
-| Cost | Price table per model in the repo, copied into every run record |
+| Cost | Price table per model in the repo, copied into every run record; each adapter also refuses a prompt above its `max_prompt_tokens` |
 
 ## How a question flows
 

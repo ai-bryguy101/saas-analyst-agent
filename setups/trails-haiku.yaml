@@ -1,0 +1,19 @@
+# Smoke test for the Claude key: Haiku 5.5 over the small trail files, held
+# in memory. No database and no Voyage key needed. Try one question:
+#   ./harness ask setups/trails-haiku.yaml "Why do customers churn?" --budget 0.05
+name: trails-haiku
+description: "Claude Haiku 5.5 over the trail files in memory; a cheap first check."
+corpus: {files: trails}
+run: {max_tokens: 4000}
+budget: {est_output_tokens_per_question: 4000}
+parts:
+  llm: {part: claude, settings: {effort: low}}
+  embedder: hashed_words
+  tokenizer: whitespace
+  chunker: whole_file
+  retriever: keyword
+  reranker: none
+  store: memory
+  tools: doc_tools
+  prompts: minimal_v1
+  loop: tool_loop

@@ -1,0 +1,22 @@
+# The backup model: Claude Haiku 5.5 (ADR-0014) over the same voyage-4 index
+# as pg-voyage-hybrid. Needs ANTHROPIC_API_KEY (or `ant auth login`) and
+# VOYAGE_API_KEY. Haiku thinks before it answers and thinking counts as
+# output, so max_tokens is higher than the default 1,500.
+# Paid: run with --budget; the harness prints its estimate first.
+name: pg-voyage-hybrid-haiku
+description: "Claude Haiku 5.5 over router chunks, voyage-4 vectors, BM25 + vector by rank."
+corpus: {files: all}
+run: {max_tokens: 4000}
+budget: {est_output_tokens_per_question: 4000}
+parts:
+  parser: {part: own_readers, settings: {vision: standin}}
+  llm: {part: claude, settings: {model: claude-haiku-5-5, effort: low}}
+  embedder: {part: voyage, settings: {model: voyage-4, dims: 1024}}
+  tokenizer: whitespace
+  chunker: router
+  retriever: hybrid
+  reranker: none
+  store: postgres
+  tools: doc_tools
+  prompts: minimal_v1
+  loop: tool_loop

@@ -1,0 +1,20 @@
+# The first real setup: Llama 3.1 8B Instruct on DeepInfra (ADR-0014) over
+# the voyage-4 index. Same index as pg-voyage-hybrid (the model is a
+# query-side slot), so `./harness ingest setups/pg-voyage-hybrid.yaml` once
+# serves both. Needs DEEPINFRA_API_KEY and VOYAGE_API_KEY in the repo's .env.
+# Paid: run with --budget; the harness prints its estimate first.
+name: pg-voyage-hybrid-llama
+description: "Llama 3.1 8B (DeepInfra) over router chunks, voyage-4 vectors, BM25 + vector by rank."
+corpus: {files: all}
+parts:
+  parser: {part: own_readers, settings: {vision: standin}}
+  llm: {part: openai_compat, settings: {model: meta-llama/Meta-Llama-3.1-8B-Instruct}}
+  embedder: {part: voyage, settings: {model: voyage-4, dims: 1024}}
+  tokenizer: whitespace
+  chunker: router
+  retriever: hybrid
+  reranker: none
+  store: postgres
+  tools: doc_tools
+  prompts: minimal_v1
+  loop: tool_loop
