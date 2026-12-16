@@ -1,5 +1,14 @@
 # saas-analyst-agent
 
+[![tests](https://github.com/ai-bryguy101/saas-analyst-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/ai-bryguy101/saas-analyst-agent/actions/workflows/tests.yml)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
+![Postgres + pgvector](https://img.shields.io/badge/store-Postgres%20%2B%20pgvector-336791)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+An AI analyst agent for a large, messy enterprise data estate. You ask a
+question in plain English. The agent searches documents and runs SQL, then
+answers with the exact file and line each fact came from.
+
 > **ALL DATA IN THIS REPOSITORY IS SYNTHETIC.** Brindlecove Software, its
 > customers, staff, emails, contracts and numbers are invented by a seeded
 > program. Any resemblance to real companies or people is coincidental. Phone
@@ -7,9 +16,29 @@
 > domain uses the reserved `.example` suffix. There are no real credentials;
 > anything that looks like a key is a placeholder such as `REDACTED`.
 
-A learning and portfolio project: build an AI analyst agent that can answer
-questions over a large, messy enterprise data estate, and show its work by
-citing the exact file it pulled each fact from.
+## At a glance
+
+```mermaid
+flowchart LR
+  A["data/raw<br/>~8,300 files, 66 sources<br/>PDF, Office, logs, Parquet, email"] --> B["Parser<br/>35 readers, type from first bytes"]
+  B --> C["Chunk router<br/>7 chunkers by block kind"]
+  B --> D["SQL tables<br/>rows keep source_file + source_line"]
+  C --> E["Postgres<br/>pgvector + BM25 + full text"]
+  E --> F["Agent harness<br/>11 swappable slots, one YAML per setup"]
+  D --> F
+  F --> G["Answer with citations"]
+  F --> H["Exam: 52 graded facts<br/>+ run log per setup ID"]
+```
+
+| | |
+|---|---|
+| **Data** | Seeded generator: ~221 MB, ~8,300 files, 52 answer-key facts, 4 hidden cross-source patterns |
+| **Ingest** | 35 file readers, chunk router with 7 chunkers, hybrid search (vector + BM25 + full text) |
+| **Agent** | 11 swappable slots (LLM, embedder, chunker, retriever, reranker, store, tools, prompts, loop, parser...) set in YAML |
+| **SQL** | Read-only role, table finder, and a separate SQL exam scored against gold rows |
+| **Evaluation** | Fixed 52-fact exam with code checks plus human grading; every run logged to SQLite by setup ID |
+| **Process** | GitHub Spec Kit specs (`specs/`) and 23 architecture decision records (`docs/adr/`) |
+| **Tests** | 196 unit tests (`backend/tests`), run on every push |
 
 ## What is here
 
@@ -115,10 +144,19 @@ differ only in the retriever (`bm25`, `fulltext`, `hybrid`).
 
 ## Status
 
-The data store and agent stack are not chosen yet. The raw data is
-deliberately store-agnostic. Decisions are recorded as we go using the
-Spec Kit workflow:
+Built so far: the data generator, the swappable harness, the parser, chunking,
+Postgres loading with hybrid search, log files as SQL rows, and the SQL exam.
+Every slot can still run on free stand-in parts, so the whole pipeline is
+testable without API keys. Real model adapters (Llama 3.1 8B main, Claude Haiku
+backup, ADR-0014) are next, then a first real exam run and the analyst website.
+
+Decisions are recorded as we go using the Spec Kit workflow:
 
 - Constitution (the project's rules): `.specify/memory/constitution.md`
 - Spec for the end-to-end analyst app: `specs/001-analyst-app/spec.md`
 - Decision records: `docs/adr/`
+
+## License
+
+Code is MIT licensed (see `LICENSE`). The generated data is synthetic and
+free to reuse with the code.

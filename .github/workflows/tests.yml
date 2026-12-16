@@ -1,0 +1,17 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the harness with its parser extras
+        # python-docx is only used by the tests to build sample Word files.
+        run: pip install -e 'backend[parse]' python-docx
+      - name: Run the unit tests (Postgres tests skip without a database)
+        run: PYTHONPATH=backend python -m unittest discover -s backend/tests
