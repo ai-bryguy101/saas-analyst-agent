@@ -30,6 +30,7 @@ Input: [plan.md](plan.md), [spec.md](spec.md). `[P]` = can run in parallel.
 
 ## O1 and O2 (decided Dec 1)
 - [x] H020 Answering-model adapters (O1: b, ADR-0024): `claude` (native SDK, prompt caching, thinking replayed) and `openai_compat` (DeepInfra Llama 3.1 8B by default; Ollama with `key_env: null`); price rows with source and date; per-call prompt-size guard; fake-reply tests (`tests/test_model_adapters.py`); setups `trails-*` and `pg-voyage-hybrid-{llama,haiku}`
+- [x] H040 Embedding and image-reading spend in the monthly ledger (ADR-0025): one meter for `llm`, `embed` and `vision` calls; worst-case check before each paid call, one ledger line after; `voyage-4` price row; monthly double count fixed; tests `tests/test_spend_kinds.py`
 - [x] H021 Written-answer grading by Bryan (O2): `harness grade` queue, marks reused for identical answers, scores and leaderboard recomputed from marks
 
 ## Phase H4: Run logger (L1 a, L2 c decided Dec 1; L3 narrowed Dec 2)

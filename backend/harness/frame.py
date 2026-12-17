@@ -14,7 +14,7 @@ from harness.context import LoopContext, ToolContext
 from harness.exam.facts import load_facts, resolve_trail
 from harness.paths import index_root, repo_root
 from harness.rails import citations
-from harness.rails.spend import SpendMeter, cost_of, load_prices
+from harness.rails.spend import SpendMeter, attach_spend, cost_of, load_prices
 from harness.rails.sql_guard import SqlGuard
 from harness.rails.trace import Trace
 from harness.setup import Setup
@@ -57,6 +57,11 @@ class Frame:
                       for slot, c in setup.parts.items()}
         self.spend = spend or SpendMeter(load_prices(), run_cap_usd=0.0,
                                          monthly_cap_usd=setup.budget.monthly_cap_usd)
+        # One meter for every paid call (ADR-0025): the embedder and the
+        # parser's image reader check and write the same ledger as the model.
+        # With no meter given, those parts keep their own real-ledger meter.
+        if spend is not None:
+            attach_spend(self.parts.values(), spend)
         # sql.tables picks what run_sql may read (ADR-0023): the SQL exam's
         # 10 tables, or every analytics table step 2 loaded. The analytics
         # allowlist needs the database, so it is read on the first question.

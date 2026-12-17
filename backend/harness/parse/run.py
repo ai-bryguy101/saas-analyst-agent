@@ -38,6 +38,7 @@ class RunResult:
     cost_usd: float = 0.0
     vision_calls: int = 0
     vision_cache_hits: int = 0
+    vision_stopped: str | None = None                        # why vision calls stopped early, if they did
 
 
 def store_path(root: Path, vision: str) -> Path:
@@ -50,10 +51,11 @@ def corpus(root: Path, base: str, only: str | None) -> list[str]:
 
 
 def run(root: Path, vision: str = "standin", only: str | None = None, force: bool = False,
-        base: str = "data/raw", cap_usd: float = 2.0, log=print) -> tuple[ParseStore, RunResult]:
+        base: str = "data/raw", cap_usd: float = 2.0, log=print,
+        spend=None) -> tuple[ParseStore, RunResult]:
     load_readers()
     store = ParseStore(store_path(root, vision))
-    images = make_image_reader(root, vision, cap_usd)
+    images = make_image_reader(root, vision, cap_usd, spend=spend)
     ctx = make_context(root, images)
     known = store.known()
     files = corpus(root, base, only)
@@ -100,6 +102,7 @@ def run(root: Path, vision: str = "standin", only: str | None = None, force: boo
     res.seconds = time.perf_counter() - t0
     if images is not None:
         res.vision_calls, res.vision_cache_hits = images.calls, images.cache_hits
+        res.vision_stopped = images.stopped
     return store, res
 
 

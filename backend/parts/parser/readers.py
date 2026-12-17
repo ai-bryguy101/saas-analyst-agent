@@ -39,6 +39,7 @@ class OwnReaders(Part):
         super().__init__(settings)
         self._images = None
         self._root = None
+        self.spend = None            # a SpendMeter for paid image reads (ADR-0025); the frame sets it
 
     def read(self, root: Path, rel: str, max_bytes: int) -> SourceDoc:
         # Whole files: a reader needs the end of a file as much as its start
@@ -48,7 +49,7 @@ class OwnReaders(Part):
         from harness.parse.vision import make_image_reader
         if self._root != root:
             self._root = root
-            self._images = make_image_reader(root, self.s.vision, self.s.vision_cap_usd)
+            self._images = make_image_reader(root, self.s.vision, self.s.vision_cap_usd, spend=self.spend)
         data = (root / rel).read_bytes()
         try:
             parsed, kind, reader, version = parse_bytes(data, rel, make_context(root, self._images))

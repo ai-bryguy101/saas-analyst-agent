@@ -9,8 +9,14 @@ failed request costs little, and wait and retry on 429 (too many requests)
 and 5xx answers. `cap_tokens` stops a run that would pass the budget before
 it sends anything more.
 
-Price (Voyage page, Dec 10): voyage-4 $0.06 per million tokens, the first
-200M tokens per account free. Our corpus is about 75M tokens by estimate.
+Price (Voyage page, checked Dec 17): voyage-4 $0.06 per million tokens, the
+first 200M tokens per account free. Our corpus is about 75M tokens by estimate.
+
+Money (ADR-0025): every batch goes through the spend meter. Before a batch is
+sent, the meter checks its worst case against the monthly cap; a budget stop
+raises BudgetExceeded and is never retried. After the batch, the meter writes
+one ledger line at list price (the free tier is not subtracted, so the cap
+counts high, never low). With no meter given, the part uses the real ledger.
 """
 from __future__ import annotations
 
@@ -20,7 +26,9 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from harness import net
+from harness.rails.spend import ledger_meter
 from harness.registry import Part, register
+from harness.types import Usage
 
 URL = "https://api.voyageai.com/v1/embeddings"
 
@@ -55,6 +63,7 @@ class Voyage(Part):
         super().__init__(settings)
         self.used_tokens = 0
         self._key = None
+        self.spend = None                  # a SpendMeter; the frame or the CLI sets it
 
     @property
     def name(self) -> str:
@@ -67,6 +76,17 @@ class Voyage(Part):
     @staticmethod
     def estimate(text: str) -> int:
         return int(len(text.split()) * 1.3) + 1
+
+    @staticmethod
+    def worst_tokens(text: str) -> int:
+        """Upper bound for the money check: never below the word estimate, and
+        at least one token per two characters."""
+        return max(Voyage.estimate(text), len(text) // 2 + 1)
+
+    def meter(self):
+        if self.spend is None:
+            self.spend = ledger_meter()
+        return self.spend
 
     def batches(self, texts):
         cur, n = [], 0
@@ -106,8 +126,13 @@ class Voyage(Part):
             if self.used_tokens + est > self.s.cap_tokens:
                 raise TokenCap(f"stopping: {self.used_tokens:,} tokens used, the next batch would pass "
                                f"cap_tokens {self.s.cap_tokens:,}")
+            meter = self.meter()
+            # Before the call: a budget stop raises here and nothing is sent.
+            meter.check(self.s.model, sum(self.worst_tokens(texts[i]) for i in idx), 0, kind="embed")
             data = self._call([texts[i] or " " for i in idx], kind)
-            self.used_tokens += int((data.get("usage") or {}).get("total_tokens", est))
+            used = int((data.get("usage") or {}).get("total_tokens", est))
+            self.used_tokens += used
+            meter.record(self.s.model, Usage(used, 0), f"embed/{kind}", kind="embed")
             for row in data["data"]:
                 out[idx[row["index"]]] = row["embedding"]
         return out

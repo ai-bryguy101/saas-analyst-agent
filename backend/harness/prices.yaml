@@ -30,3 +30,10 @@ models:
     cache_read: 0.01
     cache_write: 0.125
     source: https://platform.claude.com/docs/about-claude/pricing, checked 2026-12-16 (5-minute cache writes)
+  # Embedder (Nov 19 pick, part embedder/voyage). Embeddings have no output
+  # tokens. The first 200M tokens per account are free; the ledger still
+  # records list price, so the monthly cap counts high, never low (ADR-0025).
+  voyage-4:
+    input: 0.06
+    output: 0
+    source: https://docs.voyageai.com/docs/pricing, checked 2026-12-17 (first 200M tokens per account free)

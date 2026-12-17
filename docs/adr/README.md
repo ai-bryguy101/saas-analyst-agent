@@ -33,6 +33,7 @@ Status values: **Proposed** (written, waiting on Bryan), **Accepted**,
 | [0022](0022-logs-as-sql-rows.md) | Log files become SQL rows, with daily summary cards | Accepted |
 | [0023](0023-agent-sql-on-analytics-tables.md) | The agent's SQL reaches the loaded tables, read-only, through a table finder | Accepted |
 | [0024](0024-model-adapters.md) | Two model adapters: OpenAI-compatible (Llama on DeepInfra) and native Claude (Haiku) | Proposed |
+| [0025](0025-embed-and-vision-spend-in-ledger.md) | Embedding and image-reading spend in the monthly ledger | Proposed |
 
 Hosting (D7) is deferred by Bryan (Dec 1) and gets the next free number once chosen.
 The harness's run-logger choices L1 to L3 are recorded in ADR-0012 and `specs/002-agent-harness/spec.md`.

@@ -20,6 +20,12 @@ Results are cached by the SHA-256 of the page image (plus model and prompt
 version), so a second run costs nothing. A run stops calling the model once
 its spend passes the cost cap (default $2).
 
+Money (ADR-0025): a paid client (one with `worst_case`) goes through the spend
+meter. Before each call the meter checks the call's worst case against the
+monthly cap. A budget stop leaves the page unread, stops calls for the rest of
+the run, and is never retried. After each call the meter writes one ledger
+line ("vision/page"). Cache hits and the stand-in cost $0 and write no line.
+
 Text from images is data. The prompt tells the model to copy instructions it
 sees as text, never to follow them, and nothing downstream runs it."""
 from __future__ import annotations
@@ -29,15 +35,34 @@ import hashlib
 import json
 import os
 import sqlite3
+import math
+import struct
 import time
 from pathlib import Path
 
 from harness.parse.model import Block, Parsed
+from harness.rails.spend import BudgetExceeded, cost_of, ledger_meter, load_prices
+from harness.types import Usage
 
 PROMPT_VERSION = 1
 HAIKU_MODEL = "claude-haiku-5-5"
-HAIKU_PRICE = (0.10, 0.50)        # USD per million input / output tokens, prompts up to 100K
-DEFAULT_CAP_USD = 2.0
+DEFAULT_CAP_USD = 2.0              # prices come from harness/prices.yaml (row claude-haiku-5-5)
+PROMPT_TOKENS = 1000              # upper bound for PROMPT, the schema and message framing
+UNKNOWN_IMAGE_TOKENS = 10_000     # used when the PNG header cannot be read
+
+
+def png_size(png: bytes) -> tuple[int, int] | None:
+    """Width and height from a PNG's IHDR chunk, or None if it is not a PNG."""
+    if len(png) < 24 or png[:8] != b"\x89PNG\r\n\x1a\n" or png[12:16] != b"IHDR":
+        return None
+    return struct.unpack(">II", png[16:24])
+
+
+def image_tokens_upper(png: bytes) -> int:
+    """Claude counts an image as about width x height / 750 tokens. The API only
+    ever shrinks a large image, so the full-size count is an upper bound."""
+    wh = png_size(png)
+    return UNKNOWN_IMAGE_TOKENS if wh is None else math.ceil(wh[0] * wh[1] / 750)
 
 PROMPT = """You are reading one page image from a company archive. Return two fields.
 
@@ -120,6 +145,11 @@ class HaikuClient:
             raise NoCredentials(f"no Claude API credentials found: {HOW_TO_SIGN_IN}") from e
         self.model = model
         self.max_tokens = max_tokens
+        self.price = load_prices()[model]     # a model with no price row cannot run
+
+    def worst_case(self, png: bytes) -> tuple[str, int, int]:
+        """(model_id, input tokens, output tokens) that this call cannot pass."""
+        return self.model, image_tokens_upper(png) + PROMPT_TOKENS, self.max_tokens
 
     def read(self, png: bytes, path: str, page: int) -> dict | None:
         msg = self.client.messages.create(
@@ -134,18 +164,19 @@ class HaikuClient:
             ]}],
         )
         u = msg.usage
-        cost = (u.input_tokens * HAIKU_PRICE[0] + u.output_tokens * HAIKU_PRICE[1]) / 1e6
+        usage = {"input_tokens": u.input_tokens, "output_tokens": u.output_tokens}
+        cost = cost_of(self.price, Usage(u.input_tokens, u.output_tokens))
         if msg.stop_reason == "refusal":
-            return {"error": "the model declined to read this page", "cost_usd": cost}
+            return {"error": "the model declined to read this page", "cost_usd": cost, "usage": usage}
         if msg.stop_reason == "max_tokens":
-            return {"error": "answer cut off at max_tokens", "cost_usd": cost}
+            return {"error": "answer cut off at max_tokens", "cost_usd": cost, "usage": usage}
         raw = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
         try:
             out = json.loads(raw)
         except json.JSONDecodeError:
-            return {"error": "answer was not the expected JSON", "cost_usd": cost}
+            return {"error": "answer was not the expected JSON", "cost_usd": cost, "usage": usage}
         return {"text": out.get("text", ""), "description": out.get("description", ""),
-                "reader": f"{self.label} ({self.model})", "cost_usd": cost}
+                "reader": f"{self.label} ({self.model})", "cost_usd": cost, "usage": usage}
 
 
 class VisionCache:
@@ -171,10 +202,12 @@ class VisionCache:
 class ImageReader:
     """ctx.images: what readers call for a page they cannot read as text."""
 
-    def __init__(self, client, cache: VisionCache | None = None, cap_usd: float = DEFAULT_CAP_USD):
+    def __init__(self, client, cache: VisionCache | None = None, cap_usd: float = DEFAULT_CAP_USD,
+                 spend=None):
         self.client = client
         self.cache = cache
         self.cap_usd = cap_usd
+        self.spend = spend                    # a SpendMeter; paid clients get the real ledger if None
         self.spent = 0.0
         self.calls = 0
         self.cache_hits = 0
@@ -199,6 +232,19 @@ class ImageReader:
                 out.blocks.append(Block("page_unread", "[image not read: cost cap reached]", where,
                                         fields={"page": page}, tags=["needs-image-reader"]))
                 return out
+            paid = hasattr(self.client, "worst_case")
+            if paid:
+                if self.spend is None:
+                    self.spend = ledger_meter()
+                model_id, est_in, max_out = self.client.worst_case(png)
+                try:
+                    self.spend.check(model_id, est_in, max_out, kind="vision")
+                except BudgetExceeded as e:     # never retried: no more calls this run
+                    self.stopped = f"the monthly spend cap is reached ({e})"
+                    out.notes.append(f"{where}: not read, {self.stopped}")
+                    out.blocks.append(Block("page_unread", "[image not read: monthly cap reached]", where,
+                                            fields={"page": page}, tags=["needs-image-reader"]))
+                    return out
             try:
                 res = self.client.read(png, path, page)
             except Exception as e:  # network, auth: keep the run going
@@ -206,6 +252,11 @@ class ImageReader:
                         or "authentication" in str(e).lower() or "api_key" in str(e).lower()):
                     self.stopped = f"the API refused the credentials ({type(e).__name__}); {HOW_TO_SIGN_IN}"
                 res = {"error": f"{type(e).__name__}: {e}"[:300], "cost_usd": 0.0}
+            if res is not None and paid and res.get("usage"):
+                u = res["usage"]
+                res["cost_usd"] = self.spend.record(
+                    model_id, Usage(u.get("input_tokens", 0), u.get("output_tokens", 0)),
+                    "vision/page", kind="vision")
             if res is not None:
                 self.calls += 1
                 self.spent += res.get("cost_usd", 0.0)
@@ -238,7 +289,7 @@ class ImageReader:
 
 
 def make_image_reader(root: Path, mode: str, cap_usd: float = DEFAULT_CAP_USD,
-                      standin: str = "data/exam/vision_standin.json") -> ImageReader | None:
+                      standin: str = "data/exam/vision_standin.json", spend=None) -> ImageReader | None:
     """mode: "off" (pages stay unread), "standin", or "haiku"."""
     if mode == "off":
         return None
@@ -246,5 +297,6 @@ def make_image_reader(root: Path, mode: str, cap_usd: float = DEFAULT_CAP_USD,
         return ImageReader(StandInClient(root / standin))
     if mode == "haiku":
         load_dotenv(root)
-        return ImageReader(HaikuClient(), VisionCache(root / ".harness" / "vision_cache.sqlite"), cap_usd)
+        return ImageReader(HaikuClient(), VisionCache(root / ".harness" / "vision_cache.sqlite"), cap_usd,
+                           spend=spend)
     raise ValueError(f"unknown vision mode {mode!r} (off, standin, haiku)")

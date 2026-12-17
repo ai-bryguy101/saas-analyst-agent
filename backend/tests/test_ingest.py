@@ -8,7 +8,9 @@ and pg_search and HARNESS_PG_DSN set; without it those tests are skipped."""
 from __future__ import annotations
 
 import os
+import tempfile
 import unittest
+from pathlib import Path
 
 from harness.registry import build, load_all
 from harness.types import Hit, Passage
@@ -134,8 +136,12 @@ class RetrieverTests(unittest.TestCase):
 class VoyageTests(unittest.TestCase):
     def make(self, answers, **settings):
         from parts.embedder import voyage
+        from harness.rails.spend import SpendMeter, load_prices
         v = build("embedder", "voyage", settings)
         v._key = "test-key"
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        v.spend = SpendMeter(load_prices(), ledger=Path(tmp.name) / "spend-ledger.csv")   # never the real ledger
         calls = []
 
         def fake(url, body, headers, timeout):

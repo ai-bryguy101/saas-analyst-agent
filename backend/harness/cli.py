@@ -35,7 +35,8 @@ from harness.exam.gradebook import GradeBook, answer_sha
 from harness.exam.runner import new_run_dir, run_exam, write_meta
 from harness.frame import Frame, code_version
 from harness.paths import results_dir
-from harness.rails.spend import BudgetExceeded, SpendMeter, UnknownPrice, cost_of, load_prices
+from harness.rails.spend import (BudgetExceeded, SpendMeter, UnknownPrice, attach_spend, cost_of,
+                                 ledger_meter, load_prices)
 from harness import results as res
 from harness import runlog
 from harness.setup import SetupError, load_setup
@@ -366,7 +367,10 @@ def cmd_parse(a) -> int:
     print(f"Parsing data/raw with own_readers, vision={a.vision}"
           + (f", only {a.only}" if a.only else "") + (", forced" if a.force else ""))
     try:
-        store, rr = run(root, vision=a.vision, only=a.only, force=a.force, cap_usd=a.cap)
+        # Paid image reads count toward the monthly cap (ADR-0025). The
+        # setup files' default cap is $10, the same as Budget().
+        meter = ledger_meter() if a.vision == "haiku" else None
+        store, rr = run(root, vision=a.vision, only=a.only, force=a.force, cap_usd=a.cap, spend=meter)
     except NoCredentials as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
@@ -376,6 +380,8 @@ def cmd_parse(a) -> int:
     print(f"  This run   {ch}; {rr.seconds:.0f} s")
     print(f"  Kept       {s['blocks']:,} blocks, {s['tables']:,} tables, {s['rows']:,} rows")
     print(f"  Vision     ${rr.cost_usd:.4f} spent, {rr.vision_calls} calls, {rr.vision_cache_hits} from cache")
+    if rr.vision_stopped:
+        print(f"  STOPPED    vision calls stopped early: {rr.vision_stopped}")
     print(f"  Garbage    {len(s['garbage_over_2pct'])} files over {2}% bad characters")
     for f in s["failed"][:10]:
         print(f"  FAILED     {f['path']}: {f['error']}")
@@ -407,6 +413,8 @@ def cmd_ingest(a) -> int:
     root = repo_root()
     setup = load_setup(a.setup)
     parts = {slot: registry.build(slot, c.part, c.settings) for slot, c in setup.parts.items()}
+    # Paid embedding and image calls check and write the monthly ledger (ADR-0025).
+    attach_spend(parts.values(), ledger_meter(monthly_cap_usd=setup.budget.monthly_cap_usd))
     out = results_dir() / "ingest"
     out.mkdir(parents=True, exist_ok=True)
     try:
