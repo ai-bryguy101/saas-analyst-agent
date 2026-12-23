@@ -37,8 +37,8 @@ flowchart LR
 | **Agent** | 11 swappable slots (LLM, embedder, chunker, retriever, reranker, store, tools, prompts, loop, parser...) set in YAML |
 | **SQL** | Read-only role, table finder, and a separate SQL exam scored against gold rows |
 | **Evaluation** | Fixed 52-fact exam with code checks plus human grading; every run logged to SQLite by setup ID |
-| **Process** | GitHub Spec Kit specs (`specs/`) and 23 architecture decision records (`docs/adr/`) |
-| **Tests** | 196 unit tests (`backend/tests`), run on every push |
+| **Process** | GitHub Spec Kit specs (`specs/`) and 25 architecture decision records (`docs/adr/`) |
+| **Tests** | 237 unit tests (`backend/tests`), run on every push |
 
 ## What is here
 
@@ -66,8 +66,9 @@ The same seed gives byte-identical files on every run. Options:
 
 The agent is built inside a swappable frame (spec `specs/002-agent-harness`,
 ADR-0012): 11 slots, each holding one part named in a YAML setup file, with
-fixed rails for citations, SQL, spend and grading. Today every slot holds
-free stand-in parts; real parts arrive with the `001-analyst-app` phases.
+fixed rails for citations, SQL, spend and grading. Every slot can run on free
+stand-in parts, and the real model adapters (Llama 3.1 8B, Claude Haiku 5.5,
+ADR-0024) plug into the same slots.
 
 ```bash
 pip install pydantic PyYAML              # the harness needs only these two
